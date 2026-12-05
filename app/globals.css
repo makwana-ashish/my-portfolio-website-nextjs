@@ -187,3 +187,20 @@
 .contact-bottom a{display:inline-flex;align-items:baseline;gap:10px}
 .contact-bottom a>span{flex-shrink:0;margin-left:0}
 @media(max-width:480px){.contact-bottom a{font-size:clamp(14px,4vw,19px);gap:6px}}
+
+/* Adapted from the supplied signal SVG. Stable dimensions and a complete static fallback. */
+.brand-logo{display:inline-flex;align-items:center;flex:0 0 auto;width:86px;height:48px;letter-spacing:0;line-height:1}
+.brand-logo svg{display:block;width:100%;height:auto;overflow:visible}
+.brand-logo:hover{text-decoration:none}
+.brand-signal,.brand-ring{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.brand-logo-animated .brand-letters{stroke-dasharray:1;animation:brand-draw 1.6s .2s both cubic-bezier(.45,0,.25,1)}
+.brand-logo-animated .brand-dot{transform-box:fill-box;transform-origin:center;animation:brand-land .45s 1.85s both}
+.brand-logo-animated .brand-signal{offset-path:path('M29 19 V30 A11 11 0 1 0 7 30 A11 11 0 1 0 29 30 V41 M40 41 V27 A8 8 0 0 1 56 27 V41 M56 27 A8 8 0 0 1 72 27 V41 L82 38');animation:brand-trace 1.75s .2s both cubic-bezier(.45,0,.25,1)}
+.brand-logo-animated .brand-ring{transform-box:fill-box;transform-origin:center;animation:brand-pulse 2.6s 2.2s 2 both}
+@keyframes brand-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes brand-land{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes brand-trace{0%{offset-distance:0%;opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes brand-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.2);opacity:0}}
+}
+@media(max-width:760px){.brand-logo{width:64px;height:44px}.site-header nav{max-width:calc(100% - 84px)}}
