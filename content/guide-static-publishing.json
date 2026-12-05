@@ -1,0 +1,163 @@
+{
+  "path": "guides/static-publishing",
+  "title": "Next.js Static Publishing: GitHub Pages, SEO & AI Discovery",
+  "description": "Build a reliable Next.js publishing workflow for GitHub Pages: route generation, metadata, AI discovery, release checks, deployment boundaries and rollback.",
+  "label": "FIELD GUIDE / STATIC PUBLISHING",
+  "heading": "Publish with purpose.\nRelease with evidence.",
+  "type": "WebPage",
+  "answer": "A dependable static publishing workflow starts with useful source content, generates complete HTML for every published URL and checks the exported files before deployment. Use one canonical origin, explicit draft rules and a repeatable release process. Search and AI discovery depend on accessible, useful content; metadata alone cannot guarantee visibility.",
+  "guide": {
+    "published": "2026-12-05",
+    "updated": "2026-12-05",
+    "audience": "Engineers and independent authors publishing a portfolio or technical content site with Next.js.",
+    "outcomes": [
+      "A clear static-versus-server boundary",
+      "A consistent article and URL model",
+      "A release checklist for search and AI discovery",
+      "A deployment and recovery plan"
+    ]
+  },
+  "sections": [
+    {
+      "id": "choose-the-hosting-boundary",
+      "title": "1. Decide what the static host will serve",
+      "paragraphs": [
+        "Static export is a hosting decision: the host receives files rather than a running Next.js application server."
+      ],
+      "markdown": "According to the [Next.js static export documentation](https://nextjs.org/docs/app/guides/static-exports), build-time output can be hosted by a server that serves HTML, CSS and JavaScript. Features requiring request-time server behavior need another design.\n\n| Requirement | Approach to evaluate |\n|---|---|\n| Public articles known at build time | Export pages during the build |\n| Local menu or interactive calculator | Client-side behavior on the static page |\n| A contact submission | Separate form endpoint or a direct contact link |\n| Private account data or request-time personalization | An application backend with appropriate access control |\n| A secret API credential | Keep it out of the exported client assets |\n\nThe official guide lists Server Actions, ISR and the default image-optimization loader among unsupported static-export features. Verify the feature boundary before selecting a host, rather than discovering it during deployment."
+    },
+    {
+      "id": "design-the-content-contract",
+      "title": "2. Give every article a content contract",
+      "paragraphs": [
+        "The content model should make it difficult to publish an incomplete page accidentally."
+      ],
+      "markdown": "For a hypothetical engineering notebook, require these fields:\n\n```text\nslug              permanent URL segment\ntitle             the question or decision the page covers\ndescription       a concise account of the article’s value\npublished         actual first release date\nupdated           date of a meaningful content revision\ndraft             excluded from all public outputs when true\nauthor            a real, linked identity\nanswer            the short conclusion near the opening\nsections          explanations, examples and limitations\nreferences        primary sources supporting technical claims\n```\n\nKeep the article’s public URL independent from its headline. A clearer title does not necessarily require a new slug. Changing the URL creates a migration problem that a static host may not solve through Next.js redirect configuration.\n\nDraft status must affect every public output: HTML routes, index cards, feeds, sitemaps, text exports and generated assets. Removing a card from the index is not the same as withdrawing a page."
+    },
+    {
+      "id": "write-something-worth-finding",
+      "title": "3. Answer a specific problem before optimizing discovery",
+      "paragraphs": [
+        "A useful article helps a reader make or implement a decision."
+      ],
+      "markdown": "Replace a broad topic such as “SaaS tips” with a bounded question such as “Which access checks should a workspace export perform after membership is revoked?” Then write the answer and the example that supports it.\n\nUse a simple editorial sequence:\n\n1. State the problem and who it affects.\n2. Give the answer with its assumptions.\n3. Work through an example that changes the reader’s understanding.\n4. Explain a failure case or a limit.\n5. Link primary references and a useful next step.\n\n[Google’s helpful-content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) is a useful editorial reference. In this workflow, a reviewer should be able to point to what the article adds: a decision table, a tested observation, a worked scenario or a clearly explained tradeoff.\n\nAI can help draft or restructure prose, but the named author still needs to review the claims and examples. Do not present a generated scenario as a client result."
+    },
+    {
+      "id": "generate-complete-routes",
+      "title": "4. Build every published route into the artifact",
+      "paragraphs": [
+        "A direct article URL should return the article, not depend on arriving through the home page."
+      ],
+      "markdown": "A minimal export configuration for a root-hosted site can look like this:\n\n```ts\nconst nextConfig = {\n  output: 'export',\n  trailingSlash: true,\n  images: { unoptimized: true },\n};\nexport default nextConfig;\n```\n\nFor parameterized article routes, enumerate published slugs with `generateStaticParams`. This is a sketch of the route contract, not a complete application:\n\n```ts\nexport const dynamicParams = false;\nexport function generateStaticParams() {\n  return publishedPosts.map(post => ({ slug: post.slug }));\n}\n```\n\nThe export produces the content available during that build. A future date in an article does not schedule a deployment. If you want timed releases, the release workflow must run at the intended time and apply an explicit publication rule.\n\nPreview the exported directory as static files. Development mode can hide assumptions that do not hold on the final host."
+    },
+    {
+      "id": "keep-one-public-identity",
+      "title": "5. Keep URLs and metadata consistent",
+      "paragraphs": [
+        "Choose the public origin once, then use it consistently across the page and its discovery files."
+      ],
+      "markdown": "For a site on a custom domain, use that domain in the canonical URL, social metadata and sitemap. Keep repository-hosted preview URLs out of production metadata. [Google’s canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) explains how canonical signals help identify preferred URLs; a tag is not a replacement for checking the deployed domain behavior.\n\n| Output | What to verify |\n|---|---|\n| Title and description | Unique and faithful to the article |\n| Canonical | The intended public article URL |\n| Open Graph and Twitter | Correct title, description, image and image dimensions |\n| Structured data | The visible author, headline, dates and page type |\n| Sitemap | Published canonical HTML pages only |\n| RSS | Stable item URLs and actual publication dates |\n\nA project site beneath `/repository-name/` has different path requirements from a custom-domain site at `/`. Test asset links and direct navigation for the actual deployment shape."
+    },
+    {
+      "id": "ai-discovery-without-the-hype",
+      "title": "6. Make the same content useful to search and AI systems",
+      "paragraphs": [
+        "Readable explanations and reliable attribution matter more than decorating a page with an AI-focused acronym."
+      ],
+      "markdown": "[Google’s generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) continues to emphasize SEO fundamentals, useful content, accuracy and a clear technical structure. Eligibility does not guarantee indexing or appearance.\n\nApply that to the article itself: keep the main answer in accessible text, use descriptive headings, show the author, cite supporting references and make related pages discoverable through ordinary links.\n\nPlain-text or `llms.txt` exports can provide another representation of the site. Treat them as optional outputs that must agree with the HTML, not a guarantee of inclusion or citation by any service. An archived article should not survive in those files.\n\nFor the hypothetical notebook, test whether a reader can quote the opening answer without losing an essential limitation. If the limitation changes the recommendation, keep it next to the answer rather than hiding it in a footer."
+    },
+    {
+      "id": "test-the-release",
+      "title": "7. Validate the exported files, including removal",
+      "paragraphs": [
+        "A successful compilation does not prove the release contains the right pages."
+      ],
+      "markdown": "Create a release gate against the artifact:\n\n| Check | Failure it can catch |\n|---|---|\n| Every expected HTML path exists | Missing static parameters |\n| Withdrawn routes and assets are absent | Stale build or generated files |\n| Local links and section anchors resolve | Links to removed articles |\n| Main text exists without a browser fetch | An empty client-only shell |\n| Metadata points to the public origin | Preview-host URLs leaking into release |\n| Schema and visible dates agree | Inconsistent author or publication fields |\n| Images fit and tables scroll locally | Narrow-screen overflow |\n\nFor this repository, the release commands are:\n\n```sh\nnpm run build\nnpm run typecheck\nnpm run check:export\n```\n\nAlso open a direct article URL in the static preview. Check the important interaction with a keyboard. A machine check can confirm that a heading exists; it cannot decide whether the explanation is clear or accurate."
+    },
+    {
+      "id": "deploy-the-artifact",
+      "title": "8. Separate source, build and deployment",
+      "paragraphs": [
+        "The deployable object is the reviewed export, not the working directory that produced it."
+      ],
+      "markdown": "[GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) describes building a Pages artifact and deploying it through Actions. Keep the steps conceptually separate even when a single workflow runs them.\n\nFor this site, build inside the Next.js subfolder and publish the contents of `out/`. Keep the custom-domain configuration and hidden hosting files with the artifact. Do not overwrite the source tree with exported files as a development shortcut.\n\nA private source repository can protect source history and unpublished working material. The deployed HTML, JavaScript and public assets remain inspectable by visitors. If you use a separate public hosting repository, scope its deployment credential to the access actually required.\n\nBefore a release, identify the previous known-good export or commit and how to restore it. Keep the content revision and the deployment that published it traceable."
+    },
+    {
+      "id": "measure-and-maintain",
+      "title": "9. Review the live result and improve one thing at a time",
+      "paragraphs": [
+        "After deployment, check what the public host serves before evaluating traffic."
+      ],
+      "markdown": "Open the public article URL directly. Check domain redirects, canonical metadata, the missing-page response and one social-image URL. Then submit or monitor the sitemap in the relevant webmaster account.\n\nFor editorial improvement, record observations rather than attributing every movement to the last edit:\n\n- Which queries or referrals bring relevant readers?\n- Which landing page answers the intended question poorly?\n- Are users finding the guide or resource linked from the article?\n- Has a framework change made a command or explanation stale?\n\nKeep a small change log: what changed, why, when it shipped and what you will examine later. A newly deployed page may need time to be discovered; a finished checklist is not evidence of organic visibility."
+    },
+    {
+      "id": "repeatable-weekly-release",
+      "title": "10. Use a weekly routine with a stop condition",
+      "paragraphs": [
+        "The routine should protect editorial quality without turning every post into a platform project."
+      ],
+      "markdown": "**Draft:** choose one problem and produce the answer, example and references.\n\n**Review:** verify claims, dates, authorship and the limits of the recommendation.\n\n**Build:** generate the article and all discovery outputs from the same published-content list.\n\n**Inspect:** check direct navigation, a narrow screen and the release gate.\n\n**Deploy and verify:** publish the artifact and check the real URL.\n\nStop the release if the article’s central claim lacks support or the exported route is wrong. Resolve that issue instead of adding more keywords. Use the linked publishing checklist as a reusable review aid."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can a Next.js static blog run on GitHub Pages?",
+      "answer": "Yes, when its pages and assets are exported at build time. Features that require a Next.js application server need a different hosting design or a separate backend."
+    },
+    {
+      "question": "Does a new post require rebuilding a static site?",
+      "answer": "Yes. The static host serves the exported files. New content and meaningful edits need a new build and deployment."
+    },
+    {
+      "question": "Does llms.txt guarantee AI citations?",
+      "answer": "No. A text export is an optional representation of the content. It does not guarantee discovery, inclusion or citation by a search or AI service."
+    },
+    {
+      "question": "Should a private source repository contain the deployed site?",
+      "answer": "Keep the build and deployment boundaries clear. The source can be private, but anything shipped in the public artifact must be suitable for public access."
+    },
+    {
+      "question": "What should I test when removing an article?",
+      "answer": "Check that its route, generated assets, index links, sitemap entry, feed item and text exports are all absent, and verify the live host’s response after deployment."
+    }
+  ],
+  "references": [
+    {
+      "title": "Next.js: static exports",
+      "href": "https://nextjs.org/docs/app/guides/static-exports"
+    },
+    {
+      "title": "GitHub Pages: custom workflows",
+      "href": "https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages"
+    },
+    {
+      "title": "Google Search: generative AI guidance",
+      "href": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+      "title": "Google Search: helpful content",
+      "href": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    },
+    {
+      "title": "Google Search: canonical URLs",
+      "href": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    }
+  ],
+  "links": [
+    {
+      "title": "Weekly publishing checklist",
+      "href": "/resources/weekly-publishing-checklist/",
+      "description": "A repeatable review for content, metadata and the release artifact."
+    },
+    {
+      "title": "See a complete published article",
+      "href": "/blog/white-label-mental-health-platform/",
+      "description": "Explore the buyer guide’s answer, references and comparison tables."
+    },
+    {
+      "title": "Architecture decision record",
+      "href": "/resources/architecture-decision-template/",
+      "description": "Document the hosting choice and conditions for revisiting it."
+    }
+  ]
+}

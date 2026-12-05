@@ -1,0 +1,25 @@
+import ergoPost from '../content/amazon-ergo-bedrock-saas-evaluation.json' with { type: 'json' };
+import mentalHealthPost from '../content/white-label-mental-health-platform.json' with { type: 'json' };
+export type Post = {
+  slug: string; title: string; description: string; category: string;
+  published: string; updated: string; draft: boolean; takeaway: string;
+  sections: { id: string; title: string; tocLabel?: string; paragraphs: string[]; markdown?: string; bullets?: string[]; code?: string }[];
+  faqs: { question: string; answer: string }[];
+  socialImage?: string;
+  hero?: { src: string; alt: string; width: number; height: number };
+  sources: { title: string; url: string }[];
+  links?: { title: string; href: string }[];
+};
+// Only reviewed articles listed here are included in public outputs.
+// Earlier starter posts are archived in content/unpublished-posts.json.
+const articles: Post[] = [ergoPost as Post, mentalHealthPost as Post];
+export const posts = articles.filter(post => !post.draft).sort((a,b) => b.published.localeCompare(a.published));
+export function getPost(slug: string) { return posts.find(post => post.slug === slug); }
+export function readingMinutes(post: Post) {
+  const text = [post.takeaway, ...post.sections.flatMap(s => [s.title, ...s.paragraphs, s.markdown ?? '', ...(s.bullets ?? []), s.code ?? '']), ...post.faqs.flatMap(f => [f.question, f.answer])].join(' ');
+  return Math.max(1, Math.ceil(text.split(/\s+/).length / 200));
+}
+export function displayDate(date: string) { return new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`)); }
+export function postText(post: Post) {
+  return `# ${post.title}\n\nBy Ashish Makwana\nPublished: ${post.published}\nUpdated: ${post.updated}\n\n${post.description}\n\n## Key takeaway\n${post.takeaway}\n\n${post.sections.map(s => `## ${s.title}\n\n${s.paragraphs.join('\n\n')}${s.markdown ? '\n' + s.markdown : ''}\n${s.bullets ? '\n' + s.bullets.map(b => '- ' + b).join('\n') + '\n' : ''}${s.code ? '\n```\n' + s.code + '\n```\n' : ''}`).join('\n')}\n## Questions and answers\n${post.faqs.map(f => `### ${f.question}\n${f.answer}`).join('\n\n')}\n\n## References\n${post.sources.map(s => `- [${s.title}](${s.url})`).join('\n')}\n${post.links ? '\n## Related resources\n' + post.links.map(l => `- [${l.title}](${l.href})`).join('\n') : ''}\n`;
+}

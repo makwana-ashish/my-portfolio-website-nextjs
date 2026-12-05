@@ -1,0 +1,38 @@
+# Architecture decision record template
+
+A reusable architecture decision record template covering context, constraints, alternatives, consequences, ownership and the conditions for review.
+
+## Overview
+An architecture decision record captures the context, options, choice and consequences of a technical decision. Use the template below to make the reasoning visible and define when the team should revisit it.
+
+## Decision details
+Title: [the specific decision]. Status: [proposed, accepted or superseded]. Date: [YYYY-MM-DD]. Owner: [responsible person or team]. Reviewers: [people whose context is needed].
+
+
+## Context and constraints
+Problem: [what needs to change and why]. Users affected: [who experiences the outcome]. Constraints: [time, team, cost, data, dependencies and operations]. Evidence: [observations or measurements that inform the decision].
+
+
+## Options considered
+Option A: [approach, benefits, costs and risks]. Option B: [same comparison]. Existing approach: [what happens if you make no change]. Separate known facts from assumptions that still need validation.
+
+
+## Decision and consequences
+We choose [option] because [reason connected to the constraints]. We accept [tradeoffs]. We will mitigate [risks] through [actions and owners]. The next implementation step is [small, reviewable change].
+
+
+## Review trigger
+Revisit this choice when [observable condition]. Measure or observe [signal]. Record follow-up decisions rather than silently rewriting the original rationale. Link related discussions, diagrams and implementation work.
+
+
+## Worked example: keep a small publishing site static
+Hypothetical decision record: a small engineering team needs a public article archive. Content changes weekly, and readers do not need accounts. The team wants a simple hosting model.
+- Options: static export, a server-rendered application or a hosted publishing platform.
+- Decision: generate the public pages during the build and host the exported files.
+- Consequence: publishing an edit requires a new build; request-time application features need a separate design.
+- Review trigger: the product requires authenticated, personalised pages that the current publishing approach does not support.
+
+
+
+
+Canonical page: https://ashishmakwana.com/resources/architecture-decision-template/

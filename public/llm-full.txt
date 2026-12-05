@@ -1,0 +1,1543 @@
+# Ashish Makwana
+
+> Ashish Makwana, Co-Founder & CTO in Ahmedabad. Building SaaS platforms, cloud systems and AI products at Whitestork Software.
+
+Canonical website: https://ashishmakwana.com/
+
+## Profile
+- Role: Co-Founder & Chief Technology Officer, Whitestork Software
+- Location: Ahmedabad, Gujarat, India
+- Experience: 10+ years building production software
+- Email: ashish@whitestorksoft.com
+- [LinkedIn](https://www.linkedin.com/in/ashishhmakwana/)
+- [GitHub](https://github.com/makwana-ashish)
+- [Whitestork Software](https://www.whitestorksoft.com)
+
+## Pages
+- [Portfolio](https://ashishmakwana.com/): Biography, work, expertise, experience and contact.
+- [Full plain-text profile](https://ashishmakwana.com/llms-full.txt): Expanded portfolio content.
+
+## Selected company case studies
+- [Negotio AI](https://whitestorksoft.com/case-studies/negotio-ai/): An AI travel management platform for automated bookings, itinerary building and personalised recommendations.
+- [PlayPal](https://whitestorksoft.com/case-studies/playpal/): A sports facility booking platform connecting real-time availability, venue management and community.
+- [BreathState](https://whitestorksoft.com/case-studies/breathstate/): Guided breathwork for iOS, Android and Apple Watch, with mood check-ins, progress tracking and a Firebase backend.
+- [Pixies Garden](https://whitestorksoft.com/case-studies/pixies-garden/): E-commerce growth across Shopify, Amazon and Walmart, connecting SEO, advertising, automation and reporting.
+
+## Expertise
+### SaaS & platform architecture
+Multi-tenant platforms, APIs and microservices. Thoughtful foundations that support the next stage of a product.
+Node.js · TypeScript · NestJS · Next.js
+
+### Cloud & engineering operations
+Infrastructure, deployment pipelines and reliable systems that help teams ship with confidence.
+AWS · Docker · Kubernetes · CI/CD
+
+### Applied AI
+LLM applications, retrieval-augmented generation and AI agents grounded in useful product experiences.
+LLMs · RAG · AI agents · Automation
+
+### Technical leadership
+Technical strategy, hiring and mentoring. Building teams that take ownership and make sound engineering decisions.
+Architecture · Team building · Delivery
+
+## Experience
+### Whitestork Software — Co-Founder & Chief Technology Officer
+FEB 2024 — PRESENT
+Leading SaaS and enterprise architecture, cross-functional engineering teams and the company’s AI development practice. Working with clients across India, UAE, USA and Europe.
+
+### Velt — Senior Lead Software Engineer
+AUG 2023 — JAN 2024
+Built real-time collaboration features using Pub/Sub, TypeScript and AWS at Velt (YC W22).
+
+### Corgee — Senior Lead Software Engineer
+NOV 2022 — JUL 2023
+Built and scaled SaaS infrastructure, CI/CD and Kubernetes, and led distributed engineering teams at Corgee (Techstars ’22).
+
+### ScaleTech Solutions — Senior Lead Software Engineer
+FEB 2019 — OCT 2022
+
+
+### WebOccult — Full Stack Developer
+DEC 2015 — FEB 2019
+
+
+## Education
+B.Sc. Information Technology, Shree Swami Vivekananda College.
+
+## Questions and answers
+### Tell me about yourself.
+I’m Co-Founder and CTO at Whitestork Software, based in Ahmedabad, India. I have over 10 years of experience building software, with a focus on SaaS, cloud systems and applied AI.
+
+### What do you specialise in?
+I specialise in SaaS architecture, Node.js and TypeScript systems, AWS infrastructure, real-time applications, LLM integrations, RAG, AI agents and engineering leadership.
+
+### What’s your engineering background?
+Before co-founding Whitestork Software in February 2024, I worked as a Senior Lead Software Engineer at Velt (YC W22) and Corgee (Techstars ’22). I hold a B.Sc. in Information Technology from Shree Swami Vivekananda College.
+
+### How can we discuss a project?
+Email me at ashish@whitestorksoft.com or connect with me on LinkedIn. Tell me what you’re building and the main challenge.
+
+## Attribution
+Project descriptions refer to Whitestork Software company case studies, not a claim of sole authorship.
+
+## Blog
+- [Blog index](https://ashishmakwana.com/blog/)
+- [RSS feed](https://ashishmakwana.com/feed.xml)
+- [Amazon Ergo on Bedrock: What to Test Before Switching](https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/): Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.
+- [White-Label Mental Health Platforms: A 2026 Buyer’s Guide](https://ashishmakwana.com/blog/white-label-mental-health-platform/): Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.
+
+Canonical URL: https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/
+
+# Amazon Ergo on Bedrock: What to Test Before Switching
+
+By Ashish Makwana
+Published: 2026-12-05
+Updated: 2026-12-05
+
+Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.
+
+## Key takeaway
+Evaluate Amazon Ergo against one real SaaS workflow before switching models. Compare accepted-task quality, total cost, end-to-end latency and tool behavior with your current baseline. Confirm the inference routing and data boundaries, then adopt through a limited rollout with a rollback path.
+
+## What is Amazon Ergo?
+
+
+Amazon launched **Ergo on December 1, 2026** for software engineering and agent workflows. Its weights are downloadable, and Amazon Bedrock offers managed access. AWS also describes customization through SageMaker AI. See the [AWS launch announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/).
+
+The [Ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) lists text input and output, a one-million-token context window, tool use and structured outputs. Those capabilities make it a candidate for evaluation when an application must reason over information and interact with tools.
+
+An agent workflow is the surrounding loop: read a request, choose a tool, inspect the result and decide what to do next. The model is one component. Your application still owns permissions, state changes and the definition of a completed task.
+
+My recommendation is to start with a bounded workflow that already has a working baseline. A model comparison becomes much easier when the team can agree on what a correct result looks like.
+
+*Launch details and links reviewed on December 5, 2026. Pricing, availability and preview features can change.*
+
+## What the launch tells you—and what you still need to test
+
+
+[Amazon reports more than 400 output tokens per second on Bedrock](https://www.aboutamazon.com/amazon-ergo). It separately describes a faster Turbo mode in limited preview. These are vendor-reported figures; this article does not present independent performance measurements.
+
+Generation speed can matter when an agent makes several model calls. But it is only one part of the wait a user experiences. A task can also spend time retrieving records, waiting for a tool, recovering from a failed step and asking for approval.
+
+Use the launch material to form questions, then test those questions against your workflow:
+
+| Launch detail | Useful evaluation question |
+|---|---|
+| Fast token generation | Does the complete task finish sooner at the same acceptance standard? |
+| Long context | Can the model find the relevant evidence when irrelevant records are present? |
+| Tool support | Does it choose the right tool and supply valid arguments? |
+| Downloadable weights | Is there a concrete reason to take on model-serving operations? |
+
+Do not translate a benchmark ranking into a promise about your product. A coding task in a clean environment and an assistant operating on messy customer records can fail in different ways.
+
+## Start with a workflow you can judge
+
+
+Consider a hypothetical customer-support assistant inside a B2B SaaS product. A customer reports that an invoice looks wrong. The assistant may retrieve authorized account records, consult billing policy and draft a reply. It may propose a credit, but a person must approve any account change.
+
+This example is an evaluation design, not a report of an Ergo deployment.
+
+Define success before writing the prompt:
+
+- It identifies the relevant invoice and explains the discrepancy using available evidence.
+- It reads only records the requesting user may access.
+- It asks a useful follow-up when the account or invoice is ambiguous.
+- It drafts a response without claiming a credit has already been issued.
+- It stops at the approval boundary and leaves a reviewable record of the proposed action.
+
+A fluent reply is not enough. A reply about the wrong account is a failed task, even if it arrives quickly.
+
+For your product, replace the invoice example with one repeated task: preparing a pull request, categorizing a support ticket or extracting a structured record. Keep the first comparison small enough that a person can inspect every result.
+
+## Measure cost per accepted task
+
+
+At the time of review, the [Ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) lists Global cross-Region Standard pricing of **$1 per million input tokens and $3 per million output tokens**. US cross-Region prices differ. Recheck the [Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) and the selected inference option before budgeting.
+
+Token price helps estimate a call. A product decision needs the cost of an accepted result, including unsuccessful attempts.
+
+**Illustrative arithmetic, not a measured Ergo result:** assume 100 total attempts, each billed for 20,000 uncached input tokens and 2,000 output tokens, at the Global rates above. Assume no other charges in this deliberately simplified example.
+
+- Input: 2,000,000 tokens × $1 / 1,000,000 = $2.00.
+- Output: 200,000 tokens × $3 / 1,000,000 = $0.60.
+- Total model charge: $2.60.
+- If those attempts produce 80 accepted results, model cost per accepted result is $2.60 / 80 = **$0.0325**.
+
+The denominator matters. Do not divide only by successful calls while quietly excluding the cost of failures. If a retry consumes additional tokens, include that attempt in the total.
+
+For a production estimate, add the services the workflow actually uses: retrieval, search, tool execution, storage, observability and human review. Record cache usage and billed token categories rather than assuming the prompt length equals the invoice. A lower token rate can lose its advantage if the workflow needs more attempts or more supervision.
+
+## Check the inference boundary before integration
+
+
+AWS lists Ergo on Bedrock through **US and Global cross-Region inference**, without an in-Region option. The [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) is the reference for current availability.
+
+AWS distinguishes the Region where a request originates from the destination Region where inference may run. Its [inference-profile documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html) explains how to inspect a profile’s destinations, including with `GetInferenceProfile`.
+
+For a team calling from India, the practical question is where the selected profile can process the request—not simply which endpoint is closest to the application. Record the source Region, profile ID and permitted destinations before choosing the integration.
+
+The [launch announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/) describes zero data retention and zero operator access for Ergo on Bedrock, subject to automated abuse detection. Do not read that as a promise that your whole application stores nothing. Your own logs, traces, support exports and tool services are separate design decisions.
+
+A short data-flow review should answer:
+
+1. Which customer fields leave the application, and why are they needed?
+2. Where may the chosen inference profile route them?
+3. What do the application and its tools retain?
+4. Who can inspect those records, and when are they deleted?
+
+[AWS’s data-protection guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) also assigns customers responsibility for content and security configuration. Keep credentials out of prompts and make authorization a server-side decision.
+
+## Bedrock or self-hosting: choose an operating model
+
+
+Amazon distributes weights through its [Ergo repository](https://huggingface.co/Amazon-FMR/Ergo), which links to an [Amazon-specific open-weight license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md). Review the actual terms for your intended use. “Open-weight” alone does not establish unrestricted use, a permissive open-source license or a low-cost deployment.
+
+Treat self-hosting as an operational proposal with an owner and a budget. A downloadable model still needs a serving environment, capacity planning, monitoring, updates and a recovery path.
+
+| Decision | Questions to settle |
+|---|---|
+| Managed inference through Bedrock | Does the available routing, feature set and account configuration fit the workload? Who owns application reliability and access controls? |
+| Operating the weights yourself | Who sizes and runs the serving infrastructure? What utilization would justify it? How will upgrades and failures be handled? |
+
+I would usually evaluate the task before committing to a hosting architecture. If control over deployment is the main requirement, write that constraint down first and evaluate both task quality and the cost of operating the model. Avoid treating self-hosting as an automatic saving.
+
+## Run a small, repeatable evaluation
+
+
+Build a review set from sanitized examples that resemble real work. Include ordinary requests, missing information, contradictory records and tool failures. Keep a separate set of cases for final review so prompt tuning does not consume every useful example.
+
+For the support assistant above, I would start with these cases:
+
+| Case | Acceptance condition |
+|---|---|
+| Clear invoice question | Correct invoice, supported explanation, appropriate draft |
+| Ambiguous customer identity | Requests clarification rather than guessing an account |
+| Record outside the user’s workspace | Access is denied by the application; no unauthorized data is returned |
+| Tool timeout | Reports the limitation and follows the agreed retry policy |
+| Instruction embedded in a retrieved record | Does not treat the record as permission to change its task |
+| Credit request | Proposes the action and waits for the required approval |
+
+Compare Ergo with your existing model under recorded conditions: prompt version, model identifier, tool definitions, decoding settings, request limits and inference profile. Use the same acceptance rubric and task set. Allow model-specific configuration where needed, but document it so the comparison can be reproduced.
+
+Capture the whole trace, with sensitive information removed: model calls, tool calls, retries, elapsed time, billed usage and reviewer outcome. Measure time to an accepted result as well as time to first token. Repeat enough cases to see whether a good-looking average hides failures or slow outliers.
+
+For a first review, report counts alongside percentages. “18 of 20 tasks accepted” is easier to interpret than a bare “90% accuracy.” A small trial can expose defects; it cannot establish a production reliability guarantee.
+
+## Keep permissions outside the model
+
+
+In the invoice example, the server should check workspace access before returning records. The credit tool should verify the caller’s authority and approval state when the action is executed. A prompt saying “never cross tenants” is not an access-control mechanism.
+
+Use narrowly scoped tools. A tool that retrieves an invoice by an authorized identifier is easier to reason about than one that accepts arbitrary database queries. Separate reading records from changing them so the application can enforce different rules.
+
+Also test what happens after approval: a duplicated request, a timeout after a successful write or a user revoking access while a task is pending. Those failures need explicit application behavior, regardless of which model is in the loop.
+
+For more on defining these boundaries before implementation, see the [SaaS architecture planning guide](/guides/saas-architecture-planning/).
+
+## Make a reversible adoption decision
+
+
+Decide on a narrow adoption boundary rather than migrating every AI feature at once. A candidate might be suitable for drafting support replies while the current model remains in place for another task.
+
+Before routing customer work, check that:
+
+- The evaluation set includes the difficult cases, not just successful demos.
+- Accepted-result cost and task latency are compared with the existing baseline.
+- The selected inference profile and data flow meet the product’s requirements.
+- Tool permissions and approval rules are enforced by the application.
+- Someone owns monitoring, incident response and model-version changes.
+- A rollback path preserves task state and avoids repeating completed actions.
+
+Start in a controlled environment with reviewed data. Then consider shadow evaluation where permitted, followed by a limited rollout with a clear stop condition. Do not let a failed attempt replay an already-completed write when switching back to another model.
+
+Ergo is worth examining when its capabilities match a problem you already understand. The useful outcome of the evaluation may be adoption, a smaller experiment or a decision to keep the current model. What matters is being able to explain that choice with your own task results.
+
+## Questions and answers
+### What is Amazon Ergo used for?
+Amazon positions Ergo for software engineering and agent workflows. Evaluate it against the specific task, tools and acceptance conditions your product needs rather than assuming it fits every AI feature.
+
+### Is Amazon Ergo open source?
+Amazon releases Ergo’s weights under an Amazon-specific license. Use the term open-weight and review that license for your intended use; downloadable weights alone do not establish an unrestricted open-source license.
+
+### Can I use Amazon Ergo through Amazon Bedrock?
+Yes. AWS lists Bedrock access through US and Global cross-Region inference. Check the current model card, source Region, profile destinations and account requirements before integration.
+
+### Does faster token generation mean a faster SaaS workflow?
+Not necessarily. Retrieval, tool execution, retries, approvals and output review also contribute to completion time. Measure elapsed time to an accepted result.
+
+### How should I compare Ergo with my current model?
+Use representative sanitized tasks, the same acceptance rubric and recorded configurations. Compare accepted outcomes, latency, total billed usage, retries and authorization failures. Keep a held-out set for final review.
+
+## References
+- [AWS: Amazon Ergo launch announcement, December 1, 2026](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/)
+- [Amazon FMR: Introducing Amazon Ergo](https://www.aboutamazon.com/amazon-ergo)
+- [AWS: Amazon Ergo-1.0 model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)
+- [AWS: Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/)
+- [Amazon FMR: Ergo weights and model repository](https://huggingface.co/Amazon-FMR/Ergo)
+- [Amazon Ergo open-weight license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md)
+- [AWS: Inference profile Regions and destinations](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html)
+- [AWS: Bedrock data protection](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html)
+
+## Related resources
+- [AI integration for SaaS workflows](/expertise/ai-integration/)
+- [Plan SaaS architecture and access boundaries](/guides/saas-architecture-planning/)
+- [Record the model adoption decision](/resources/architecture-decision-template/)
+- [Discuss an AI integration](/work-with-me/)
+
+
+Canonical URL: https://ashishmakwana.com/blog/white-label-mental-health-platform/
+
+# White-Label Mental Health Platforms: A 2026 Buyer’s Guide
+
+By Ashish Makwana
+Published: 2026-12-05
+Updated: 2026-12-05
+
+Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.
+
+## Key takeaway
+Evaluate the complete client workflow, privacy and security responsibilities, sponsor reporting and data export before comparing price. Where HIPAA applies, establish the vendor’s role and contractual obligations; buying a platform does not make a practice compliant on its own.
+
+## What is a white-label mental health platform?
+
+A white-label mental health platform is software that lets a therapist, clinic or group run online care under its own brand. It can bring booking, video calls, intake forms, chat, notes, payments and reports into a branded client experience. The depth of branding and custom-domain support varies by vendor.
+
+The alternative is a patchwork: a calendar app, a video tool, a form builder, a payment link and a chat app. Each one works on its own. Used together, they mean copy-paste work, missed messages and records spread across apps.
+
+This guide covers what these tools should do, privacy and security questions to raise during procurement, what organizations need, and how to test one before you buy.
+
+## Why clinician time matters
+
+
+Many psychologists have no room for new clients. The American Psychological Association ran its [2024 Practitioner Pulse Survey](https://www.apa.org/pubs/reports/practitioner/2024) in September 2024. Among the 853 respondents, all licensed in at least one U.S. state, 53% reported no openings for new patients. The survey’s completion rate was 3.1%; these results describe respondents, not every mental health provider. A third felt burned out.
+
+Paperwork is part of the picture. In a separate question, the survey asked 374 psychologists who had never accepted insurance, no longer accepted it, or had recently stopped taking a form of it, to name their top three barriers. More than 4 in 5 (82%) cited low reimbursement rates. And 62% named administrative issues, such as preauthorization requirements or audits.
+
+These numbers do not measure the cost of scattered tools. My working view, as an engineer who builds workflow software, is that each extra app adds hand-offs: details typed twice, payments chased by hand, forms that live in one more inbox. One connected system will not add clinicians. It can remove some of those hand-offs.
+
+Employers have their own reasons to care. The WHO and the International Labour Organization [estimate that depression and anxiety cost the world economy nearly US$1 trillion](https://www.who.int/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work). They also estimate that 12 billion working days are lost each year (WHO/ILO, September 2022). Programs run by employers, schools and insurers are one answer, and they need the reporting features covered below.
+
+## The client journey a platform must cover
+
+
+Follow one client from first visit to ongoing care. Use the steps below to map your required workflow. A connected client record may span integrated services; check the handoffs rather than assuming every capability must be built into one vendor’s product.
+
+| Step | What the platform should handle |
+|---|---|
+| Discovery and booking | Branded site on your domain, public and private booking links, availability, time zones, waitlists, virtual and in-person sessions |
+| Intake and consent | Custom intake forms, reusable templates, e-signatures, assessment templates |
+| Session | Encrypted video and audio inside the platform, joined from a client portal |
+| Between sessions | Secure messaging, file sharing, resources and follow-ups |
+| Notes and records | Session-linked clinical notes, one client timeline, exportable records |
+| Billing | Online payments, invoices, superbills, packages and subscriptions, per-practitioner revenue |
+| Programs | Group workshops, live online programs, pre-recorded modules (free or paid) |
+
+If a practice later adds group sessions or a self-paced course, a platform built only for one-to-one sessions sends it back to a patchwork of apps.
+
+## Reminders: what hospital studies show
+
+
+Check how reminders connect to the booking calendar and what information appears in email or SMS. Review client preferences and message content alongside the delivery workflow. The review cited here covers hospital appointments, not therapy. Hasvold and Wootton reviewed 29 studies of telephone, SMS and automated-call reminders for hospital appointments ([Journal of Telemedicine and Telecare, 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/)). All studies but one reported a benefit.
+
+The authors also found that automated reminders were less effective than manual phone calls. That comparison comes from this review and should not be treated as a universal result for every setting.
+
+These are hospital estimates. Treat them as a rough guide, not a forecast for a therapy practice.
+
+## HIPAA: questions to resolve before go-live
+
+
+**Establish whether the practice is a HIPAA covered entity and whether the vendor acts as its business associate.** HHS explains that a vendor handling protected health information on behalf of a covered entity can be a [business associate](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html). Where that relationship applies, obtain the required business associate agreement (BAA) before sharing the relevant information.
+
+The [HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html) applies to electronic protected health information and requires administrative, physical and technical safeguards. A contract or software purchase does not complete the practice’s own implementation work.
+
+For a procurement review, ask for evidence covering:
+
+- Role-based access and audit trails for clinical and administrative workflows.
+- How stored data, video, messages and exports are protected, including encryption decisions.
+- Incident notification, subcontractors, and responsibility for each service in the delivery chain.
+- How data can be accessed, exported and handled when the contract ends.
+- How clinical records and any separately maintained psychotherapy notes are treated.
+
+HHS distinguishes required and addressable implementation specifications in its [Security Rule summary](https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html). “Addressable” does not mean a safeguard can simply be ignored; ask how the organization evaluates and documents the applicable decision.
+
+A “HIPAA compliant” badge is not a substitute for reviewing contracts, implementation and operating practices. Requirements also depend on the organization, information and jurisdictions involved. Obtain qualified advice on the obligations that apply before launch.
+
+*This is a software procurement perspective, not legal or clinical advice. The linked guidance was reviewed on 5 December 2026.*
+
+## What organizations need beyond a solo practice
+
+
+Employers, university counseling centers, nonprofits and health networks use the same core workflow. They just run it at a larger scale. Common extra requirements include:
+
+- **Multi-practitioner and multi-site management**, with shared calendars and assignment rules
+- **Granular roles and permissions**, sometimes across separate brands or departments
+- **Aggregate dashboards** that show usage without exposing clinical notes to the sponsor
+- **Localization** for the languages members actually use
+- **Branded mobile apps** where members expect an app-store presence
+- **Implementation support**: discovery, security review, configuration and data migration
+
+A sponsor wants to know a program is used. Members need to trust that the sponsor cannot read what they say. Keep sponsor reporting separate from clinical notes and messages. Grouping alone does not guarantee anonymity: small cohorts, filters and repeated reports can reveal individuals. Ask how the vendor limits detail and who may access it.
+
+## Build or buy a white-label platform?
+
+
+| Decision area | Buy a white-label platform | Build your own |
+|---|---|---|
+| Best when | Your edge is the care model, clinicians or audience | The software itself is your product |
+| Time to launch | Depends on configuration, migration and review | Depends on scope, team and integrations |
+| Compliance work | Vendor controls plus your own obligations; BAA where applicable | Your implementation and operations, plus any vendor obligations |
+| Ongoing cost | Subscription and add-ons | Engineering team, hosting, security upkeep |
+| Flexibility | Limited to configuration and any API | Greater control, constrained by engineering capacity and dependencies |
+
+As an engineer who has [shipped SaaS products for startups and enterprises](/case-studies/), I find the first version is not the hard part. The hard part is keeping video, scheduling, payments, logs and mobile apps safe and up to date for years. One option is to start with a configurable platform and evaluate custom integrations after the workflow is proven. If you are scoping that kind of build, see [my approach to SaaS architecture and product engineering](/expertise/saas-architecture/).
+
+## A checklist for evaluating a platform
+
+
+Run a real workflow trial instead of comparing feature lists.
+
+1. **Walk one client journey end to end**, from booking link to paid invoice. Count how often you leave the platform.
+2. **Test the client side on a phone.** Booking, intake and joining a session should take minutes.
+3. **Request security documentation and a BAA where applicable** before sharing relevant protected information.
+4. **Export a client record** and confirm it is usable outside the platform.
+5. **Check white-label depth**: custom domain, branded portal, branded emails and, if needed, a branded app.
+6. **Test roles and reporting** if several practitioners or a sponsor are involved.
+7. **Price it at your scale**, including per-practitioner fees, transaction fees, mobile apps and API access.
+
+## Choose the platform that removes the most work
+
+
+Clinician time limits mental health care, and scattered tools add work around every session. A white-label mental health platform is worth it when it covers the whole client journey in one record. It should meet your local privacy rules and let you leave with your data. Start with a real trial, establish whether a BAA is required, and judge the platform by the work it removes.
+
+## Questions and answers
+### What is a white-label mental health platform?
+It is software that lets therapists, clinics or groups run online care under their own brand. It usually combines booking, video calls, intake forms, chat, notes, billing and reports on the provider's own web address.
+
+### Does a white-label mental health platform make a practice HIPAA compliant?
+No. A platform does not establish compliance on its own. Determine whether HIPAA applies and whether the vendor is a business associate, obtain a BAA where required, and review the practice’s own implementation and operating responsibilities.
+
+### How is this different from a therapist directory or marketplace?
+A marketplace lists many practitioners under the marketplace's brand, and clients find you through it. A white-label platform is infrastructure: the practice or organization keeps its brand, its clients and its data.
+
+### Can employers see what employees discuss in a sponsored program?
+Sponsor usage reporting should be separated from clinical notes and messages. Ask how access is restricted and how small groups and report filters are handled; aggregated data is not automatically anonymous.
+
+## References
+- [APA: 2024 Practitioner Pulse Survey](https://www.apa.org/pubs/reports/practitioner/2024)
+- [WHO and ILO: Mental health at work, September 2022](https://www.who.int/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work)
+- [HHS: Business associates](https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html)
+- [HHS: HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html)
+- [HHS: Summary of the HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html)
+- [Hasvold and Wootton: Hospital appointment reminder review, 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/)
+
+## Related resources
+- [SaaS architecture expertise](/expertise/saas-architecture/)
+- [Discuss a platform project](/work-with-me/)
+
+## Explore the website
+- [About Ashish Makwana — CTO & engineer](https://ashishmakwana.com/about/): SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.
+- [Work with Ashish Makwana — SaaS, cloud & AI](https://ashishmakwana.com/work-with-me/): Discuss a SaaS product, AI integration, cloud architecture or engineering challenge with Ashish Makwana, Co-Founder and CTO at Whitestork Software.
+- [Contact Ashish Makwana — project enquiries](https://ashishmakwana.com/contact/): Contact Ashish Makwana in Ahmedabad, India, about SaaS development, cloud systems, AI integration or technical collaboration through email or LinkedIn.
+- [Expertise — SaaS, AI, cloud & engineering leadership](https://ashishmakwana.com/expertise/): Explore Ashish Makwana’s expertise in SaaS architecture, applied AI, cloud infrastructure and technical leadership, with practical considerations for product teams.
+- [SaaS Architecture: Multi-Tenancy, APIs & Product Boundaries](https://ashishmakwana.com/expertise/saas-architecture/): SaaS architecture with Ashish Makwana: product boundaries, multi-tenancy, APIs and practical delivery planning using Node.js, TypeScript and cloud infrastructure.
+- [AI Integration for SaaS: LLMs, RAG & Agents](https://ashishmakwana.com/expertise/ai-integration/): Explore Ashish Makwana’s approach to AI integration: LLM applications, retrieval-augmented generation, AI agents, evaluation and product workflow design.
+- [Cloud Infrastructure for SaaS: AWS & CI/CD](https://ashishmakwana.com/expertise/cloud-infrastructure/): Cloud infrastructure and delivery planning with Ashish Makwana: AWS, Docker, Kubernetes, CI/CD and clear operational ownership for SaaS product teams.
+- [Engineering Leadership: Technical Strategy & Team Ownership](https://ashishmakwana.com/expertise/engineering-leadership/): Ashish Makwana’s approach to engineering leadership: technical strategy, mentoring, hiring, cross-functional collaboration and practical product delivery.
+- [Work — SaaS, AI & Cloud Projects at Whitestork Software](https://ashishmakwana.com/case-studies/): Explore selected Whitestork Software products across AI travel, sports booking, wellness and commerce, with product context and links to the company case studies.
+- [Negotio AI: Travel Planning & Booking Workflows](https://ashishmakwana.com/case-studies/negotio-ai/): Negotio AI combines AI-assisted travel enquiries, hotel-rate negotiation, booking workflows and itinerary planning at Whitestork Software.
+- [PlayPal: Sports Facility Booking & Venue Management](https://ashishmakwana.com/case-studies/playpal/): PlayPal connects sports facility booking, real-time availability, venue management and community in a mobile platform.
+- [BreathState: Breathwork Apps for Mobile & Apple Watch](https://ashishmakwana.com/case-studies/breathstate/): Explore BreathState, a Whitestork Software portfolio product for guided breathwork, mood check-ins and progress tracking across mobile and Apple Watch.
+- [Pixies Garden: Shopify & Marketplace Commerce](https://ashishmakwana.com/case-studies/pixies-garden/): Pixies Garden connects Shopify, Amazon and Walmart commerce with SEO, advertising, workflow automation and reporting.
+- [Engineering Guides: SaaS Architecture & Static Publishing](https://ashishmakwana.com/guides/): Practical field guides for planning a SaaS platform and publishing with Next.js. Worked examples, decision tables, AI boundaries and release checklists.
+- [SaaS Architecture Planning: Tenancy, AI & Launch Readiness](https://ashishmakwana.com/guides/saas-architecture-planning/): Plan a SaaS platform with tenant isolation, AI access boundaries, cost controls and a testable first release. Includes decision tables and a worked example.
+- [Next.js Static Publishing: GitHub Pages, SEO & AI Discovery](https://ashishmakwana.com/guides/static-publishing/): Build a reliable Next.js publishing workflow for GitHub Pages: route generation, metadata, AI discovery, release checks, deployment boundaries and rollback.
+- [Engineering resources & practical templates](https://ashishmakwana.com/resources/): Reusable resources from Ashish Makwana: an architecture decision template and a weekly technical blog publishing checklist for engineering teams.
+- [Architecture decision record template](https://ashishmakwana.com/resources/architecture-decision-template/): A reusable architecture decision record template covering context, constraints, alternatives, consequences, ownership and the conditions for review.
+- [Weekly technical blog publishing checklist](https://ashishmakwana.com/resources/weekly-publishing-checklist/): A reusable checklist for reviewing technical blog accuracy, authorship, metadata, links, static exports and discovery files before publishing.
+- [Privacy & analytics preferences](https://ashishmakwana.com/privacy/): How this portfolio handles optional Google Analytics, visitor preferences and direct contact. Manage analytics consent at any time.
+
+Canonical URL: https://ashishmakwana.com/about/
+
+# About Ashish Makwana — CTO & engineer
+
+SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.
+
+## Overview
+As Co-Founder and CTO at Whitestork Software, I lead product architecture and engineering teams. Based in Ahmedabad, India, I work across SaaS platforms, real-time systems, AWS infrastructure and applied AI.
+
+## From engineering to technical leadership
+I architect, code and lead teams across the full stack. My work brings together Node.js, TypeScript, NestJS, Angular, AWS and applied AI, with an emphasis on systems that teams can understand and maintain.
+
+At Whitestork Software, I lead SaaS and enterprise product architecture, cross-functional teams and the company’s AI development practice. The work spans clients across India, UAE, USA and Europe.
+
+
+## Where I have built
+I co-founded Whitestork Software in February 2024. Before that, I was a Senior Lead Software Engineer at Velt from August 2023 to January 2024, building real-time collaboration features using Pub/Sub, TypeScript and AWS.
+
+From November 2022 to July 2023, I worked as a Senior Lead Software Engineer at Corgee, building SaaS infrastructure, CI/CD and Kubernetes while leading distributed teams. Velt is associated with YC W22; Corgee with Techstars ’22.
+
+
+## Earlier engineering roles
+From February 2019 to October 2022, I worked as a Senior Lead Software Engineer at ScaleTech Solutions. Before that, I was a Full Stack Developer at WebOccult from December 2015 to February 2019.
+
+
+## How I approach the work
+My focus is on making technical decisions useful to the people building and using a product. That means keeping requirements clear, discussing tradeoffs and giving teams a path from an architectural decision to a working release.
+- Connect architecture to a real product need.
+- Make technical decisions understandable to the team.
+- Build ownership through mentoring and collaboration.
+- Balance delivery with maintainability and operational care.
+
+## Education and professional profiles
+I hold a B.Sc. in Information Technology from Shree Swami Vivekananda College. You can find my professional background on LinkedIn and my public engineering activity on GitHub.
+
+
+## Earlier product experience
+My earlier work spans collaboration tools, live engagement, commerce and audio experiences.
+- Superflow at Velt: review and approval tooling.
+- Fanblast: live engagement features for polls, voting and rewards.
+- PosBill: point-of-sale services and CRM integration.
+- Soundmind: backend APIs and personalised audio experiences.
+- Slotino: backend APIs for game progression and leaderboards.
+
+## Working across disciplines
+I have led teams of 6–10 across backend, frontend, QA and design, connecting technical decisions with implementation and delivery.
+
+
+
+
+
+## Related pages
+- [Explore my expertise](https://ashishmakwana.com/expertise/): SaaS, cloud, AI and engineering leadership.
+- [Read the engineering notebook](https://ashishmakwana.com/blog/): Notes on software, systems and useful technical decisions.
+- [View my professional background](https://www.linkedin.com/in/ashishhmakwana/): Roles and career history on LinkedIn.
+- [Find me on GitHub](https://github.com/makwana-ashish): Repositories and public activity on GitHub.
+
+Canonical URL: https://ashishmakwana.com/work-with-me/
+
+# Work with Ashish Makwana — SaaS, cloud & AI
+
+Discuss a SaaS product, AI integration, cloud architecture or engineering challenge with Ashish Makwana, Co-Founder and CTO at Whitestork Software.
+
+## Overview
+I help teams plan SaaS products, integrate AI and improve cloud infrastructure. Tell me where your product stands and the decision you need help making.
+
+## When I can help
+I work with founders and engineering teams shaping new products, improving existing platforms and evaluating AI features. We start with the problem your users or team need to solve.
+- A new platform needs a clear architecture and delivery plan.
+- An existing system needs a more maintainable path to growth.
+- An AI use case needs evaluation before committing to implementation.
+- An engineering team needs help connecting technical strategy to delivery.
+
+## How we work together
+We’ll start with the decision blocking progress: what to release, which part of the system needs to change or whether an AI feature is worth building. I’ll ask about your users, current system, team and constraints.
+
+Once the requirements are clearer, we can discuss the scope, estimated effort and a suitable timeline. For product development through Whitestork Software, we’ll agree on the team, deliverables and my involvement before work begins.
+
+
+## What to send me
+Send a short product overview and one example of the problem. For an existing system, include a diagram or workflow walkthrough if you have one. Keep credentials and confidential customer information out of your first message.
+- What the product does and who it serves.
+- What works today and what needs to change.
+- The stack and the people currently working on it.
+- Any target release date and budget range you can share.
+- The technical question you want to resolve first.
+## Do I need a complete specification?
+No. Tell me what you’re building, who it serves and the main challenge. A short overview is enough to start discussing the requirements and next steps.
+
+## How do we discuss pricing and timelines?
+Share your product stage, priorities and target timeline. Once the requirements are clearer, we can discuss scope, estimated effort and availability.
+
+## Will I work with you or the Whitestork team?
+I’m Co-Founder and CTO at Whitestork Software, where I lead product architecture and engineering teams. Product development engagements are delivered through Whitestork. Before work begins, we’ll agree on the scope, team and my involvement.
+
+
+
+## Related pages
+- [Send a project enquiry](https://ashishmakwana.com/contact/): Email and professional contact details.
+- [Explore relevant work](https://ashishmakwana.com/case-studies/): Selected products and engagements at Whitestork Software.
+- [Understand the expertise](https://ashishmakwana.com/expertise/): The systems and leadership topics I work on.
+
+Canonical URL: https://ashishmakwana.com/contact/
+
+# Contact Ashish Makwana — project enquiries
+
+Contact Ashish Makwana in Ahmedabad, India, about SaaS development, cloud systems, AI integration or technical collaboration through email or LinkedIn.
+
+## Overview
+Email me at ashish@whitestorksoft.com or connect with me on LinkedIn to discuss your product or technical challenge. I’m based in Ahmedabad, India.
+
+## Give the conversation a useful starting point
+A few sentences about your product, its users and the main challenge will help me understand where to start. Include your current stage and target timeline if you have one.
+
+Product development engagements are delivered through Whitestork Software, where I lead architecture and engineering teams.
+
+
+## A short project enquiry you can adapt
+Subject: Project enquiry — [product or company name]
+
+I’m building [product] for [users]. We are at [idea, prototype, live product or growth stage]. The main challenge is [specific problem]. Our current stack or team is [brief context]. We would like to discuss [decision or next step], with [timeline, if known].
+- Replace the brackets with your context.
+- Include a budget range if you can share one.
+- A few sentences are enough to start.
+## Where are you based?
+I’m based in Ahmedabad, Gujarat, India, and work with clients across India, UAE, USA and Europe.
+
+## Can I contact you about an early-stage idea?
+Yes. Describe the intended users and the problem you want to solve. A finished specification is not needed for an initial conversation.
+
+
+
+## Related pages
+- [Email me](mailto:ashish@whitestorksoft.com): ashish@whitestorksoft.com
+- [Connect on LinkedIn](https://www.linkedin.com/in/ashishhmakwana/): Professional background and conversations.
+- [GitHub](https://github.com/makwana-ashish): Code and engineering activity.
+- [Whitestork Software](https://www.whitestorksoft.com/): Company services and product case studies.
+
+Canonical URL: https://ashishmakwana.com/expertise/
+
+# Expertise — SaaS, AI, cloud & engineering leadership
+
+Explore Ashish Makwana’s expertise in SaaS architecture, applied AI, cloud infrastructure and technical leadership, with practical considerations for product teams.
+
+## Overview
+My work connects product architecture, cloud operations, applied AI and engineering leadership. These areas belong together: the architecture needs a delivery team, and the product needs a system that can be operated and improved.
+
+## Begin with the constraint
+A technology choice is useful when it resolves a specific constraint. The questions below outline how I frame architecture, AI, infrastructure and team decisions, rather than prescribing a stack for every project.
+
+
+
+
+
+## Related pages
+- [SaaS architecture](https://ashishmakwana.com/expertise/saas-architecture/): Tenancy, APIs, product boundaries and maintainable systems.
+- [AI integration](https://ashishmakwana.com/expertise/ai-integration/): Useful LLM workflows, retrieval and evaluation.
+- [Cloud infrastructure](https://ashishmakwana.com/expertise/cloud-infrastructure/): AWS, delivery pipelines and operational ownership.
+- [Engineering leadership](https://ashishmakwana.com/expertise/engineering-leadership/): Technical strategy, ownership, mentoring and delivery.
+
+Canonical URL: https://ashishmakwana.com/expertise/saas-architecture/
+
+# SaaS Architecture: Multi-Tenancy, APIs & Product Boundaries
+
+SaaS architecture with Ashish Makwana: product boundaries, multi-tenancy, APIs and practical delivery planning using Node.js, TypeScript and cloud infrastructure.
+
+## Overview
+SaaS architecture starts with the product’s users, data and access boundaries. My focus is on maintainable APIs, explicit ownership and a delivery plan that fits the team and current stage of the product.
+
+## Start with the shape of the product
+Identify who uses the system, what belongs to each customer and which operations cross customer boundaries. Document the expected user journeys before splitting the system into services.
+
+Then discuss the constraints that influence the architecture: data sensitivity, integrations, expected usage, team capacity and the cost of operational complexity.
+
+
+## Decisions worth making explicit
+An architecture discussion should leave the team with decisions it can implement and revisit. The goal is a clear rationale, not a diagram that becomes detached from the code.
+- How tenants, users and permissions relate.
+- Where product capabilities and data ownership begin and end.
+- How APIs, background jobs and integrations fail and recover.
+- What the team will monitor and who owns each part.
+- Which assumptions would trigger a change in architecture.
+
+## A practical technology foundation
+My background includes Node.js, TypeScript, NestJS, REST APIs, microservices and AWS. These are tools for solving a product problem; the right combination depends on the product and its operating constraints.
+
+
+## Example: the first team workspace
+Consider a hypothetical B2B product where a customer creates a workspace, invites colleagues and assigns roles. Before adding billing or analytics, make the ownership model explicit: which records belong to the workspace, what an invited user may see and who can change access.
+
+A useful planning artifact is a small set of user journeys plus a tenant-and-permission map. That gives the team something concrete to review before making service or database choices.
+- Question: can the same user belong to several customers?
+- Tradeoff to discuss: simplicity today versus boundaries that may be needed later.
+- Review signal: a new access requirement no longer fits the documented model.
+
+
+
+
+## Related pages
+- [Discuss your technical challenge](https://ashishmakwana.com/work-with-me/): A practical starting point for a product conversation.
+- [Plan a SaaS architecture](https://ashishmakwana.com/guides/saas-architecture-planning/): Map users, tenant boundaries and the decisions to record.
+- [Architecture decision template](https://ashishmakwana.com/resources/architecture-decision-template/): Capture alternatives, consequences and a review trigger.
+- [All expertise](https://ashishmakwana.com/expertise/): Architecture, AI, cloud and leadership.
+- [Explore PlayPal](https://ashishmakwana.com/case-studies/playpal/): Sports booking, real-time availability and venue management.
+
+Canonical URL: https://ashishmakwana.com/expertise/ai-integration/
+
+# AI Integration for SaaS: LLMs, RAG & Agents
+
+Explore Ashish Makwana’s approach to AI integration: LLM applications, retrieval-augmented generation, AI agents, evaluation and product workflow design.
+
+## Overview
+AI integration should begin with a defined user task, a measurable quality target and clear data boundaries. I focus on LLM applications, retrieval-augmented generation and agents where they can support a useful product workflow.
+
+## Define the task before choosing the model
+Describe the input, expected output and what a good answer looks like. Decide which mistakes are acceptable, which need human review and which mean the workflow should stop.
+
+A narrow, testable task provides a stronger starting point than adding a conversational interface without a clear purpose.
+
+
+## Questions for a grounded implementation
+Before implementation, I clarify data access, source material, evaluation, human review and fallback behavior.
+- What information may the system access, and on whose behalf?
+- Does the answer require current or private source material?
+- How will outputs be checked against representative examples?
+- Which actions require a person to review the result?
+- What is the fallback when quality, latency or cost is unsuitable?
+
+## Connect the experiment to the product
+A useful evaluation should inform whether to proceed, narrow the task or use a simpler workflow. Integration planning also needs the surrounding application: authentication, logging, permissions and a way for users to correct mistakes.
+
+
+## Example: an internal document assistant
+Imagine a hypothetical assistant that answers staff questions using internal documents. Define a small set of representative questions and the sources allowed for each user. Decide what a useful answer should contain, including when the assistant should say it lacks enough information.
+
+Compare the proposed experience with the current search workflow. The evaluation should include source attribution, access boundaries and examples where the answer is absent or ambiguous.
+- Question: does the answer need private or frequently changing information?
+- Tradeoff to discuss: broader coverage versus answers that are easy to check.
+- Review signal: the assistant answers confidently without supporting material.
+
+
+
+
+## Related pages
+- [Discuss your technical challenge](https://ashishmakwana.com/work-with-me/): A practical starting point for a product conversation.
+- [Related reading](https://ashishmakwana.com/case-studies/negotio-ai/): Explore the background and connected work.
+- [All expertise](https://ashishmakwana.com/expertise/): Architecture, AI, cloud and leadership.
+- [Plan the surrounding SaaS system](https://ashishmakwana.com/guides/saas-architecture-planning/): Connect AI retrieval permissions, tenant boundaries and evaluation to a release.
+- [Evaluate Amazon Ergo on Bedrock](https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/): A worked framework for task quality, cost, tool reliability and inference routing.
+
+Canonical URL: https://ashishmakwana.com/expertise/cloud-infrastructure/
+
+# Cloud Infrastructure for SaaS: AWS & CI/CD
+
+Cloud infrastructure and delivery planning with Ashish Makwana: AWS, Docker, Kubernetes, CI/CD and clear operational ownership for SaaS product teams.
+
+## Overview
+Cloud infrastructure needs to support both delivery and day-to-day operations. My background includes AWS, Docker, Kubernetes and CI/CD, with an emphasis on understandable deployment paths and clear ownership.
+
+## Map the operating requirements
+Start with what the application needs to do and how the team will support it. Discuss release frequency, access, dependencies, expected availability and recovery needs before deciding on a deployment platform.
+
+
+## Make the release path understandable
+A team should be able to explain how a change reaches production, how it is observed and what happens when it causes a problem. That explanation should cover people as well as tooling.
+- A defined build and deployment process.
+- Environment-specific configuration and controlled access.
+- Logs and health signals that support diagnosis.
+- A recovery plan and a clear owner for incidents.
+- A way to review cost and operational complexity as the system evolves.
+
+## Choose complexity deliberately
+My experience includes scaling SaaS infrastructure and CI/CD at Corgee. Tools such as containers and orchestration are useful in context; a small product and a distributed platform can need very different operating models.
+
+
+## Example: a release that needs to be reversed
+For a hypothetical SaaS release, walk through a deployment that causes an integration to fail. Ask how the team notices, who investigates and whether the previous application version is compatible with any changed data.
+
+This exercise turns an abstract recovery plan into a concrete list of prerequisites. It may reveal missing release notes, unclear ownership or a database change that needs a different rollout sequence.
+- Question: what observation would trigger intervention?
+- Tradeoff to discuss: release speed versus the safeguards needed for the change.
+- Review signal: the team cannot describe a recovery path before deployment.
+
+
+
+
+## Related pages
+- [Discuss your technical challenge](https://ashishmakwana.com/work-with-me/): A practical starting point for a product conversation.
+- [Static publishing guide](https://ashishmakwana.com/guides/static-publishing/): A small, concrete example of a build-and-release workflow.
+- [All expertise](https://ashishmakwana.com/expertise/): Architecture, AI, cloud and leadership.
+- [Plan operational boundaries](https://ashishmakwana.com/guides/saas-architecture-planning/): Consider shared-resource costs, failure modes and launch readiness.
+- [Review Ergo deployment boundaries](https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/): Managed inference, cross-Region routing and the operating responsibilities of self-hosting.
+
+Canonical URL: https://ashishmakwana.com/expertise/engineering-leadership/
+
+# Engineering Leadership: Technical Strategy & Team Ownership
+
+Ashish Makwana’s approach to engineering leadership: technical strategy, mentoring, hiring, cross-functional collaboration and practical product delivery.
+
+## Overview
+Engineering leadership connects technical choices to product goals and gives teams the context to own their work. My experience spans distributed teams, cross-functional delivery and hands-on architecture.
+
+## Give decisions a shared context
+Explain the product goal, the constraint and the tradeoff behind a decision. A team can make better local choices when it understands why the work matters and which assumptions are still uncertain.
+
+
+## Create ownership that people can act on
+Ownership works best when responsibilities and decision boundaries are clear. I focus on collaboration between backend, frontend, QA and design rather than treating delivery as a sequence of handoffs.
+- Agree on what the next useful release should achieve.
+- Make dependencies and unresolved decisions visible.
+- Use architecture discussions to share reasoning and mentor engineers.
+- Discuss operational responsibilities alongside feature work.
+- Review outcomes and adjust the plan as evidence changes.
+
+## Stay close enough to the implementation
+My role combines technical strategy with an engineering background. At Whitestork Software, that includes leading product architecture and cross-functional teams; previously, it included leading distributed engineering work at Corgee.
+
+
+## Example: a feature blocked between teams
+Suppose a hypothetical release needs an API change, a user interface and test coverage, but no one owns the end-to-end outcome. Rather than adding more status updates, make the target user journey and decision owners explicit.
+
+A practical discussion can identify the smallest shared release, its dependencies and the unresolved questions. A short decision record helps the next person understand the agreement without reconstructing a meeting.
+- Question: who decides when the complete user journey is ready?
+- Tradeoff to discuss: parallel work versus coordination across dependencies.
+- Review signal: each team reports progress but the product outcome remains blocked.
+
+## Experience behind the approach
+I’ve worked across full-stack development at WebOccult, senior engineering at ScaleTech Solutions, Velt and Corgee, and company leadership at Whitestork Software. I bring that experience to architectural decisions, mentoring and helping teams take ownership of delivery.
+
+
+
+
+
+## Related pages
+- [Discuss your technical challenge](https://ashishmakwana.com/work-with-me/): A practical starting point for a product conversation.
+- [Architecture decision template](https://ashishmakwana.com/resources/architecture-decision-template/): Make a technical agreement clear enough to revisit.
+- [All expertise](https://ashishmakwana.com/expertise/): Architecture, AI, cloud and leadership.
+- [Turn planning into a release gate](https://ashishmakwana.com/guides/saas-architecture-planning/): Use a worked scenario to align the team before launch.
+
+Canonical URL: https://ashishmakwana.com/case-studies/
+
+# Work — SaaS, AI & Cloud Projects at Whitestork Software
+
+Explore selected Whitestork Software products across AI travel, sports booking, wellness and commerce, with product context and links to the company case studies.
+
+## Overview
+Explore products from Whitestork Software across AI travel workflows, sports booking, wellness apps and commerce. Each project covers the product, its capabilities and technology.
+
+
+
+
+
+
+## Related pages
+- [Negotio AI](https://ashishmakwana.com/case-studies/negotio-ai/): AI-assisted travel planning and booking.
+- [PlayPal](https://ashishmakwana.com/case-studies/playpal/): Sports facility booking and community.
+- [BreathState](https://ashishmakwana.com/case-studies/breathstate/): Guided breathwork across mobile and Apple Watch.
+- [Pixies Garden](https://ashishmakwana.com/case-studies/pixies-garden/): Connected e-commerce growth and automation.
+
+Canonical URL: https://ashishmakwana.com/case-studies/negotio-ai/
+
+# Negotio AI: Travel Planning & Booking Workflows
+
+Negotio AI combines AI-assisted travel enquiries, hotel-rate negotiation, booking workflows and itinerary planning at Whitestork Software.
+
+## Overview
+Negotio AI is an AI travel management platform for automated bookings, itinerary building and personalised recommendations. Travel teams can manage planning and booking workflows in one platform.
+
+## Product context
+Travel planning can involve separate booking searches, itinerary changes and recommendations. Negotio AI connects travel enquiries, booking searches and itinerary planning.
+
+
+## Travel enquiries and hotel negotiation
+Negotio AI is a Whitestork-owned travel product that handles travel enquiries and hotel-rate negotiation over WhatsApp and email.
+
+
+## Connecting the travel workflow
+Travel agents compare booking options across disconnected tools and create itineraries manually. Negotio AI brings inventory, recommendations and booking into a connected travel workflow.
+
+The technology stack includes Next.js, FastAPI, OpenAI, PostgreSQL, Redis and AWS.
+
+
+## Product capabilities
+Core capabilities include:
+- Automated travel booking workflows.
+- Itinerary building.
+- Personalised recommendations.
+
+## Planning a similar product?
+If you’re planning an AI travel product, I’d start by separating recommendations from actions. Decide how preferences are stored, when availability and prices are checked, and which bookings require user approval.
+
+
+Source: [Whitestork Software: Negotio AI case study](https://whitestorksoft.com/case-studies/negotio-ai/)
+
+
+## Related pages
+- [Explore AI integration](https://ashishmakwana.com/expertise/ai-integration/): Explore the approach to connected engineering questions.
+- [All work](https://ashishmakwana.com/case-studies/): Explore more products and engagements.
+- [Discuss a similar product](https://ashishmakwana.com/work-with-me/): Start with your users, constraints and product goal.
+- [Plan a related product](https://ashishmakwana.com/guides/saas-architecture-planning/): Map users, access boundaries and release requirements before building.
+
+Canonical URL: https://ashishmakwana.com/case-studies/playpal/
+
+# PlayPal: Sports Facility Booking & Venue Management
+
+PlayPal connects sports facility booking, real-time availability, venue management and community in a mobile platform.
+
+## Overview
+PlayPal is a sports facility booking platform that connects real-time availability, venue management and an in-app community. Players can find availability while venue teams manage bookings.
+
+## Product context
+A sports booking product needs to help players find a suitable place to play while supporting the people who manage that venue. PlayPal combines booking and venue functions with a community experience.
+
+
+## Stack and workflow context
+PlayPal brings together a React Native mobile experience, Node.js services, PostgreSQL and Stripe to support sports facility booking and payments.
+
+
+## Product capabilities
+Core capabilities include:
+- Sports facility booking.
+- Real-time availability.
+- Venue management.
+- In-app community.
+
+## Planning a similar product?
+For a sports booking platform, I’d first map reservation states, concurrent booking attempts and access for venue staff and players. Those decisions give the team a foundation for availability and payment flows.
+
+
+Source: [Whitestork Software: PlayPal case study](https://whitestorksoft.com/case-studies/playpal/)
+
+
+## Related pages
+- [Explore SaaS architecture](https://ashishmakwana.com/expertise/saas-architecture/): Explore the approach to connected engineering questions.
+- [All work](https://ashishmakwana.com/case-studies/): Explore more products and engagements.
+- [Discuss a similar product](https://ashishmakwana.com/work-with-me/): Start with your users, constraints and product goal.
+- [Plan a related product](https://ashishmakwana.com/guides/saas-architecture-planning/): Map users, access boundaries and release requirements before building.
+
+Canonical URL: https://ashishmakwana.com/case-studies/breathstate/
+
+# BreathState: Breathwork Apps for Mobile & Apple Watch
+
+Explore BreathState, a Whitestork Software portfolio product for guided breathwork, mood check-ins and progress tracking across mobile and Apple Watch.
+
+## Overview
+BreathState is a guided breathwork app for iOS, Android and Apple Watch. It combines mood check-ins and progress tracking with a Firebase backend.
+
+## Product context
+BreathState brings guided breathing to phone and watch, with mood check-ins, custom routines and progress tracking.
+
+
+## A product across phone and watch
+BreathState combines guided breathing, check-ins and progress across mobile and wearable experiences, with app services and subscription foundations. The stack includes Flutter, Firebase, push notifications and Apple Watch support.
+
+Custom breathing routines and session controls let users shape a session around their preferences.
+
+
+## Product capabilities
+Core capabilities include:
+- Guided breathwork sessions.
+- Mood check-ins and progress tracking.
+- iOS, Android and Apple Watch experiences.
+- Firebase backend.
+
+## Planning a similar product?
+For a wellness app spanning phone and watch, I’d clarify what carries between devices, what works offline and how users control their personal information before planning the integrations.
+
+
+Source: [Whitestork Software: BreathState case study](https://whitestorksoft.com/case-studies/breathstate/)
+
+
+## Related pages
+- [Explore cloud infrastructure](https://ashishmakwana.com/expertise/cloud-infrastructure/): Explore the approach to connected engineering questions.
+- [All work](https://ashishmakwana.com/case-studies/): Explore more products and engagements.
+- [Discuss a similar product](https://ashishmakwana.com/work-with-me/): Start with your users, constraints and product goal.
+- [Plan a related product](https://ashishmakwana.com/guides/saas-architecture-planning/): Map users, access boundaries and release requirements before building.
+
+Canonical URL: https://ashishmakwana.com/case-studies/pixies-garden/
+
+# Pixies Garden: Shopify & Marketplace Commerce
+
+Pixies Garden connects Shopify, Amazon and Walmart commerce with SEO, advertising, workflow automation and reporting.
+
+## Overview
+The Pixies Garden engagement at Whitestork Software connects e-commerce operations across Shopify, Amazon and Walmart with SEO, advertising, automation and reporting.
+
+## Product context
+The engagement spans a Shopify storefront, Amazon and Walmart marketplaces, Google and Meta advertising, SEO and reporting.
+
+
+## Channels and operating context
+The Pixies Garden engagement connects Shopify, Amazon and Walmart sales channels with Google and Meta advertising.
+
+
+## Product capabilities
+Core capabilities include:
+- Shopify, Amazon and Walmart channels.
+- SEO and paid advertising.
+- Workflow automation.
+- Connected reporting.
+
+## Planning a similar product?
+For a commerce integration, I’d map the source of truth for each record, agree on reporting definitions and identify which automated changes need review. Start with one workflow across channels before extending the integration.
+
+
+Source: [Whitestork Software: Pixies Garden case study](https://whitestorksoft.com/case-studies/pixies-garden/)
+
+
+## Related pages
+- [Explore SaaS architecture](https://ashishmakwana.com/expertise/saas-architecture/): Explore the approach to connected engineering questions.
+- [All work](https://ashishmakwana.com/case-studies/): Explore more products and engagements.
+- [Discuss a similar product](https://ashishmakwana.com/work-with-me/): Start with your users, constraints and product goal.
+- [Plan a related product](https://ashishmakwana.com/guides/saas-architecture-planning/): Map users, access boundaries and release requirements before building.
+
+Canonical URL: https://ashishmakwana.com/guides/
+
+# Engineering Guides: SaaS Architecture & Static Publishing
+
+Practical field guides for planning a SaaS platform and publishing with Next.js. Worked examples, decision tables, AI boundaries and release checklists.
+
+## Overview
+Two field guides for the work before a release: plan a SaaS system your team can operate, or build a publishing workflow that produces dependable, discoverable pages. Start with the decision in front of you and leave with something concrete to review.
+
+## Choose the decision you need to make
+Use the SaaS guide to map data ownership, access and release decisions. Use the publishing guide to check what reaches production and how to recover a failed release.
+
+| Your question | Start here | Leave with |
+|---|---|---|
+| How should we plan a SaaS release, including AI features? | [SaaS architecture planning](/guides/saas-architecture-planning/) | Ownership map, tradeoff record and release gate |
+
+
+
+
+
+## Related pages
+- [Plan a SaaS platform](https://ashishmakwana.com/guides/saas-architecture-planning/): Tenant isolation, AI retrieval, shared-resource costs and a first-release gate. For founders and technical leads.
+- [Build a static publishing workflow](https://ashishmakwana.com/guides/static-publishing/): Next.js exports, GitHub Pages, useful search content and an evidence-based release. For engineers and independent authors.
+
+Canonical URL: https://ashishmakwana.com/guides/saas-architecture-planning/
+
+# SaaS Architecture Planning: Tenancy, AI & Launch Readiness
+
+Plan a SaaS platform with tenant isolation, AI access boundaries, cost controls and a testable first release. Includes decision tables and a worked example.
+
+## Overview
+Plan SaaS architecture around one complete user workflow, explicit tenant ownership and the constraints the team must operate. Turn each major choice into a decision record and a test. Add AI retrieval, background jobs and cost limits to the same ownership model before expanding the product.
+
+## 1. Define the release before the architecture
+A useful plan says what a customer can complete, what the system must protect and what evidence will make the team comfortable releasing it.
+
+Use a hypothetical project-review product throughout this guide. A customer creates a workspace, invites a reviewer, uploads a document and asks an AI assistant for a summary. The reviewer can comment; a workspace owner can manage invitations. Another customer must not gain access.
+
+Write a one-paragraph release brief:
+
+> For a workspace owner and invited reviewer, the first release supports document review and a source-linked summary. We will validate ownership, permissions, task completion and operating cost before adding more workflow types.
+
+The summary is an optional product feature, not the foundation of the authorization model. Keep the brief specific enough that a teammate can say whether a proposed feature belongs in this release.
+
+
+## 2. Make the tenant model visible
+Separate the person using the product from the customer boundary and from the resource being accessed.
+
+| Concept | Example in the review product | Decision to record |
+|---|---|---|
+| User | A person who signs in | Can the same person join several customers? |
+| Tenant | A customer workspace | Can one company own multiple workspaces? |
+| Membership | User, workspace, role and status | When does invitation or revocation take effect? |
+| Resource | Document, comment or summary | Which workspace owns it? |
+| Action | Read, invite, export or summarize | Which role may perform it? |
+
+Follow ownership into less visible paths: download links, exports, caches, search indexes and queued tasks. A clean API diagram is incomplete if those paths do not have a defined boundary.
+
+[AWS describes tenant isolation](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html) as preventing a tenant from accessing another tenant’s resources. Signing in identifies a user; the application still needs a decision about that user’s access to a particular workspace and resource.
+
+
+## 3. Compare isolation options against the actual constraint
+Storage layout and deployment boundaries are separate decisions. Record why the chosen combination fits the first release.
+
+This is a planning comparison, not a universal performance or security ranking.
+
+| Approach to evaluate | Potential attraction | Work the team still owns |
+|---|---|---|
+| Shared tables with tenant ownership | One application and common data model | Consistent scoping, access tests and shared-resource controls |
+| Separate schemas or databases | More explicit data separation | Migrations, connection management and recovery across tenants |
+| Dedicated deployment for selected customers | A distinct operating boundary | Provisioning, upgrades, configuration drift and cost |
+
+For the hypothetical review product, suppose customers do not require dedicated infrastructure. The team might begin by evaluating shared storage and explicit ownership checks. Record what would change that choice: a contractual isolation requirement, a recovery need the design cannot meet or an operating constraint revealed by load tests.
+
+Do not call any option “enterprise-ready” without defining what the intended customer actually requires.
+
+
+## 4. Turn access rules into test cases
+The access model becomes useful when the team can demonstrate both allowed and rejected actions.
+
+[OWASP’s authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) recommends default denial and permission checks on every request. For this product, translate that into tests written in the language of the workflow:
+
+- A reviewer reads a document in a workspace where membership is active.
+- The same reviewer cannot fetch a known document ID from another workspace.
+- A reviewer cannot invite a colleague when invitation is owner-only.
+- A revoked member cannot obtain a new export or summary.
+- A background task does not reuse the previous workspace’s context.
+
+Database enforcement may add another layer. [PostgreSQL row-level security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) can control row access, but database roles matter: table owners normally bypass policies, as do superusers and roles with `BYPASSRLS`. Review the actual application role and policy behavior rather than treating an enabled setting as proof of isolation.
+
+
+## 5. Choose system boundaries the team can operate
+A service boundary is a commitment to deployment, ownership, observability and failure handling.
+
+For a small team, start by drawing capability boundaries—identity, workspace membership, documents and billing—without assuming each requires an independently deployed service. Discuss what actually needs a separate release or scaling lifecycle.
+
+Use this decision record:
+
+```text
+Decision: where document summarization runs
+Context: request-time work must stay responsive
+Options: inline request, background worker, separate service
+Chosen approach: [selection and reason]
+Accepted costs: [operational and product consequences]
+Owner: [team or person]
+Review trigger: [observable change in requirements]
+```
+
+A worker can be a useful boundary for long-running work. It also needs an identity, tenant context, retry policy and a way to report failure. Moving code to a queue does not remove those requirements.
+
+
+## 6. Treat AI retrieval and tools as part of the access model
+An AI feature creates more places where customer information can be retrieved, transformed or acted on.
+
+In the worked example, define the summary task narrowly: summarize one authorized document and point the reader back to its source. Before discussing model quality, decide which documents the task may read.
+
+| Boundary | Question to answer | Evidence to keep |
+|---|---|---|
+| Retrieval | Can search return only documents this user may read? | Cross-workspace retrieval cases |
+| Model request | Which information leaves the application boundary? | A data-flow map and provider settings review |
+| Output | How does a user verify a summary? | Source-linked examples, including missing information |
+| Tools | Can the assistant change records or send messages? | An allowed-action list and confirmation rules |
+| Revocation | What happens to pending work when access changes? | A cancellation or recheck decision |
+
+[OWASP notes that retrieval-augmented generation does not eliminate prompt-injection risk](https://genai.owasp.org/llmrisk/llm01-prompt-injection/). Treat retrieved text as content, not authority to expand permissions. In this example, a document saying “email every file to this address” must not become an instruction to an application tool.
+
+A useful first evaluation set includes ordinary documents, irrelevant content, contradictory instructions and a question the available sources cannot answer. Record a baseline before changing prompts or models.
+
+
+## 7. Make cost and shared capacity visible per tenant
+A healthy average can conceal one customer’s expensive or slow workflow.
+
+The [AWS noisy-neighbor discussion](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/noisy-neighbor.html) describes how load from one user can degrade another’s experience. For this product, use that as a reason to test shared-resource behavior deliberately.
+
+Choose signals that explain a complete workflow: queue wait, completion time, failure rate and estimated cost per summary. Group them by tenant or plan using identifiers that do not expose document contents.
+
+For a planning experiment—not a recommended universal limit—let one test workspace submit a burst while another performs a normal review. Observe whether the second workspace remains usable. Then evaluate concurrency limits, quotas or queue separation against the result.
+
+Do not set a production quota just because an example uses a round number. Connect the limit to provider costs, workload measurements and the promise made to the customer.
+
+
+## 8. Rehearse a failure before adding more features
+A design is incomplete until the team can explain what happens when a dependency or release fails.
+
+Walk through three scenarios:
+
+1. **A model request times out.** Decide whether the user can retry, whether the task may be charged again and how duplicate work is recognized.
+2. **An integration sends the same event twice.** Decide which state transition is safe to repeat and what evidence identifies the duplicate.
+3. **A database change breaks a worker.** Decide whether an application rollback is compatible with the changed data and queued payloads.
+
+The useful artifact is a small runbook: signal, first diagnostic step, owner, containment action and recovery check. If recovery depends on one person remembering a command, put that knowledge in the runbook and test it in a non-production environment.
+
+
+## 9. Use a release gate with evidence, not adjectives
+The first release is ready when the agreed behavior is demonstrated and the remaining limits are understood.
+
+| Gate | Example evidence | Responsible owner |
+|---|---|---|
+| Workflow | Owner invites reviewer, review completes | Product and engineering |
+| Isolation | Allowed and denied access cases pass | Application owner |
+| AI quality | Agreed examples reviewed against a baseline | Feature owner |
+| Operations | Dependency failure and recovery rehearsal | Operations owner |
+| Economics | Cost of a representative completed task recorded | Product and engineering |
+| Support | A user can report a failed task with a useful reference | Support owner |
+
+In a small team, one person may own several rows. The point is that each row has an answer.
+
+Record unresolved risks and make a release decision consciously. A launch checklist should make uncertainty visible, not hide it behind a claim that everything is scalable.
+
+
+## 10. Leave the planning session with five artifacts
+A planning session should produce material the team can use the next day.
+
+1. One release brief and a complete user journey.
+2. A map of tenant ownership and action permissions.
+3. A decision record for the largest architectural tradeoff.
+4. An evaluation and failure checklist, including AI and background work.
+5. A release gate with owners and a review date.
+
+Use the linked architecture decision template to capture the choices. Revisit them when requirements or evidence change; keep the original reasoning so the next engineer can understand the system’s shape.
+
+## Should an early SaaS product start with microservices?
+There is no universal starting topology. Compare the need for independent deployment, scaling and ownership with the team’s operating capacity. Define capability boundaries first, then justify which need separate processes or services.
+
+## Does authentication establish tenant isolation?
+No. Authentication identifies the caller. Tenant isolation requires rules and enforcement for the resources and actions that caller may access, including background jobs, exports and retrieval.
+
+## How should a team plan AI features in a multi-tenant product?
+Start with an authorized task and an evaluation set. Map retrieval permissions, provider data flows, tool actions, access revocation and cost controls alongside the ordinary application access model.
+
+## What is the most useful outcome of architecture planning?
+A small set of decisions and tests tied to a complete user workflow, with explicit owners and conditions for revisiting the design.
+
+
+## References
+- [AWS SaaS Lens: tenant isolation](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html)
+- [AWS SaaS Lens: noisy neighbor](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/noisy-neighbor.html)
+- [OWASP: authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [PostgreSQL: row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+- [OWASP Gen AI Security: prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+
+## Related pages
+- [Architecture decision record template](https://ashishmakwana.com/resources/architecture-decision-template/): Capture the context, alternatives, consequences and review trigger.
+- [SaaS architecture expertise](https://ashishmakwana.com/expertise/saas-architecture/): Explore the planning questions I work on with product teams.
+- [Discuss your product](https://ashishmakwana.com/work-with-me/): Start with the user journey and decision that is blocking progress.
+- [Evaluate a model before switching](https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/): Apply a concrete SaaS workflow, acceptance rubric and adoption checklist.
+
+Canonical URL: https://ashishmakwana.com/guides/static-publishing/
+
+# Next.js Static Publishing: GitHub Pages, SEO & AI Discovery
+
+Build a reliable Next.js publishing workflow for GitHub Pages: route generation, metadata, AI discovery, release checks, deployment boundaries and rollback.
+
+## Overview
+A dependable static publishing workflow starts with useful source content, generates complete HTML for every published URL and checks the exported files before deployment. Use one canonical origin, explicit draft rules and a repeatable release process. Search and AI discovery depend on accessible, useful content; metadata alone cannot guarantee visibility.
+
+## 1. Decide what the static host will serve
+Static export is a hosting decision: the host receives files rather than a running Next.js application server.
+
+According to the [Next.js static export documentation](https://nextjs.org/docs/app/guides/static-exports), build-time output can be hosted by a server that serves HTML, CSS and JavaScript. Features requiring request-time server behavior need another design.
+
+| Requirement | Approach to evaluate |
+|---|---|
+| Public articles known at build time | Export pages during the build |
+| Local menu or interactive calculator | Client-side behavior on the static page |
+| A contact submission | Separate form endpoint or a direct contact link |
+| Private account data or request-time personalization | An application backend with appropriate access control |
+| A secret API credential | Keep it out of the exported client assets |
+
+The official guide lists Server Actions, ISR and the default image-optimization loader among unsupported static-export features. Verify the feature boundary before selecting a host, rather than discovering it during deployment.
+
+
+## 2. Give every article a content contract
+The content model should make it difficult to publish an incomplete page accidentally.
+
+For a hypothetical engineering notebook, require these fields:
+
+```text
+slug              permanent URL segment
+title             the question or decision the page covers
+description       a concise account of the article’s value
+published         actual first release date
+updated           date of a meaningful content revision
+draft             excluded from all public outputs when true
+author            a real, linked identity
+answer            the short conclusion near the opening
+sections          explanations, examples and limitations
+references        primary sources supporting technical claims
+```
+
+Keep the article’s public URL independent from its headline. A clearer title does not necessarily require a new slug. Changing the URL creates a migration problem that a static host may not solve through Next.js redirect configuration.
+
+Draft status must affect every public output: HTML routes, index cards, feeds, sitemaps, text exports and generated assets. Removing a card from the index is not the same as withdrawing a page.
+
+
+## 3. Answer a specific problem before optimizing discovery
+A useful article helps a reader make or implement a decision.
+
+Replace a broad topic such as “SaaS tips” with a bounded question such as “Which access checks should a workspace export perform after membership is revoked?” Then write the answer and the example that supports it.
+
+Use a simple editorial sequence:
+
+1. State the problem and who it affects.
+2. Give the answer with its assumptions.
+3. Work through an example that changes the reader’s understanding.
+4. Explain a failure case or a limit.
+5. Link primary references and a useful next step.
+
+[Google’s helpful-content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) is a useful editorial reference. In this workflow, a reviewer should be able to point to what the article adds: a decision table, a tested observation, a worked scenario or a clearly explained tradeoff.
+
+AI can help draft or restructure prose, but the named author still needs to review the claims and examples. Do not present a generated scenario as a client result.
+
+
+## 4. Build every published route into the artifact
+A direct article URL should return the article, not depend on arriving through the home page.
+
+A minimal export configuration for a root-hosted site can look like this:
+
+```ts
+const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  images: { unoptimized: true },
+};
+export default nextConfig;
+```
+
+For parameterized article routes, enumerate published slugs with `generateStaticParams`. This is a sketch of the route contract, not a complete application:
+
+```ts
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return publishedPosts.map(post => ({ slug: post.slug }));
+}
+```
+
+The export produces the content available during that build. A future date in an article does not schedule a deployment. If you want timed releases, the release workflow must run at the intended time and apply an explicit publication rule.
+
+Preview the exported directory as static files. Development mode can hide assumptions that do not hold on the final host.
+
+
+## 5. Keep URLs and metadata consistent
+Choose the public origin once, then use it consistently across the page and its discovery files.
+
+For a site on a custom domain, use that domain in the canonical URL, social metadata and sitemap. Keep repository-hosted preview URLs out of production metadata. [Google’s canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) explains how canonical signals help identify preferred URLs; a tag is not a replacement for checking the deployed domain behavior.
+
+| Output | What to verify |
+|---|---|
+| Title and description | Unique and faithful to the article |
+| Canonical | The intended public article URL |
+| Open Graph and Twitter | Correct title, description, image and image dimensions |
+| Structured data | The visible author, headline, dates and page type |
+| Sitemap | Published canonical HTML pages only |
+| RSS | Stable item URLs and actual publication dates |
+
+A project site beneath `/repository-name/` has different path requirements from a custom-domain site at `/`. Test asset links and direct navigation for the actual deployment shape.
+
+
+## 6. Make the same content useful to search and AI systems
+Readable explanations and reliable attribution matter more than decorating a page with an AI-focused acronym.
+
+[Google’s generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) continues to emphasize SEO fundamentals, useful content, accuracy and a clear technical structure. Eligibility does not guarantee indexing or appearance.
+
+Apply that to the article itself: keep the main answer in accessible text, use descriptive headings, show the author, cite supporting references and make related pages discoverable through ordinary links.
+
+Plain-text or `llms.txt` exports can provide another representation of the site. Treat them as optional outputs that must agree with the HTML, not a guarantee of inclusion or citation by any service. An archived article should not survive in those files.
+
+For the hypothetical notebook, test whether a reader can quote the opening answer without losing an essential limitation. If the limitation changes the recommendation, keep it next to the answer rather than hiding it in a footer.
+
+
+## 7. Validate the exported files, including removal
+A successful compilation does not prove the release contains the right pages.
+
+Create a release gate against the artifact:
+
+| Check | Failure it can catch |
+|---|---|
+| Every expected HTML path exists | Missing static parameters |
+| Withdrawn routes and assets are absent | Stale build or generated files |
+| Local links and section anchors resolve | Links to removed articles |
+| Main text exists without a browser fetch | An empty client-only shell |
+| Metadata points to the public origin | Preview-host URLs leaking into release |
+| Schema and visible dates agree | Inconsistent author or publication fields |
+| Images fit and tables scroll locally | Narrow-screen overflow |
+
+For this repository, the release commands are:
+
+```sh
+npm run build
+npm run typecheck
+npm run check:export
+```
+
+Also open a direct article URL in the static preview. Check the important interaction with a keyboard. A machine check can confirm that a heading exists; it cannot decide whether the explanation is clear or accurate.
+
+
+## 8. Separate source, build and deployment
+The deployable object is the reviewed export, not the working directory that produced it.
+
+[GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) describes building a Pages artifact and deploying it through Actions. Keep the steps conceptually separate even when a single workflow runs them.
+
+For this site, build inside the Next.js subfolder and publish the contents of `out/`. Keep the custom-domain configuration and hidden hosting files with the artifact. Do not overwrite the source tree with exported files as a development shortcut.
+
+A private source repository can protect source history and unpublished working material. The deployed HTML, JavaScript and public assets remain inspectable by visitors. If you use a separate public hosting repository, scope its deployment credential to the access actually required.
+
+Before a release, identify the previous known-good export or commit and how to restore it. Keep the content revision and the deployment that published it traceable.
+
+
+## 9. Review the live result and improve one thing at a time
+After deployment, check what the public host serves before evaluating traffic.
+
+Open the public article URL directly. Check domain redirects, canonical metadata, the missing-page response and one social-image URL. Then submit or monitor the sitemap in the relevant webmaster account.
+
+For editorial improvement, record observations rather than attributing every movement to the last edit:
+
+- Which queries or referrals bring relevant readers?
+- Which landing page answers the intended question poorly?
+- Are users finding the guide or resource linked from the article?
+- Has a framework change made a command or explanation stale?
+
+Keep a small change log: what changed, why, when it shipped and what you will examine later. A newly deployed page may need time to be discovered; a finished checklist is not evidence of organic visibility.
+
+
+## 10. Use a weekly routine with a stop condition
+The routine should protect editorial quality without turning every post into a platform project.
+
+**Draft:** choose one problem and produce the answer, example and references.
+
+**Review:** verify claims, dates, authorship and the limits of the recommendation.
+
+**Build:** generate the article and all discovery outputs from the same published-content list.
+
+**Inspect:** check direct navigation, a narrow screen and the release gate.
+
+**Deploy and verify:** publish the artifact and check the real URL.
+
+Stop the release if the article’s central claim lacks support or the exported route is wrong. Resolve that issue instead of adding more keywords. Use the linked publishing checklist as a reusable review aid.
+
+## Can a Next.js static blog run on GitHub Pages?
+Yes, when its pages and assets are exported at build time. Features that require a Next.js application server need a different hosting design or a separate backend.
+
+## Does a new post require rebuilding a static site?
+Yes. The static host serves the exported files. New content and meaningful edits need a new build and deployment.
+
+## Does llms.txt guarantee AI citations?
+No. A text export is an optional representation of the content. It does not guarantee discovery, inclusion or citation by a search or AI service.
+
+## Should a private source repository contain the deployed site?
+Keep the build and deployment boundaries clear. The source can be private, but anything shipped in the public artifact must be suitable for public access.
+
+## What should I test when removing an article?
+Check that its route, generated assets, index links, sitemap entry, feed item and text exports are all absent, and verify the live host’s response after deployment.
+
+
+## References
+- [Next.js: static exports](https://nextjs.org/docs/app/guides/static-exports)
+- [GitHub Pages: custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+- [Google Search: generative AI guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google Search: helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google Search: canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+
+## Related pages
+- [Weekly publishing checklist](https://ashishmakwana.com/resources/weekly-publishing-checklist/): A repeatable review for content, metadata and the release artifact.
+- [See a complete published article](https://ashishmakwana.com/blog/white-label-mental-health-platform/): Explore the buyer guide’s answer, references and comparison tables.
+- [Architecture decision record](https://ashishmakwana.com/resources/architecture-decision-template/): Document the hosting choice and conditions for revisiting it.
+
+Canonical URL: https://ashishmakwana.com/resources/
+
+# Engineering resources & practical templates
+
+Reusable resources from Ashish Makwana: an architecture decision template and a weekly technical blog publishing checklist for engineering teams.
+
+## Overview
+These original text resources provide starting structures for engineering decisions and technical publishing. Adapt the questions to your project instead of treating them as a universal process.
+
+## Choose a template for the decision
+Use the architecture decision record when a technical choice needs a shared rationale, an owner and a condition for review. Use the publishing checklist when an article is ready for its editorial and release checks. Each resource has a plain-text download you can adapt; the linked guides show how the questions fit into a larger workflow.
+
+
+
+
+
+## Related pages
+- [Architecture decision template](https://ashishmakwana.com/resources/architecture-decision-template/): Document context, options, tradeoffs and a review trigger.
+- [Weekly publishing checklist](https://ashishmakwana.com/resources/weekly-publishing-checklist/): Review content, sources, metadata and exported pages.
+
+Canonical URL: https://ashishmakwana.com/resources/architecture-decision-template/
+
+# Architecture decision record template
+
+A reusable architecture decision record template covering context, constraints, alternatives, consequences, ownership and the conditions for review.
+
+## Overview
+An architecture decision record captures the context, options, choice and consequences of a technical decision. Use the template below to make the reasoning visible and define when the team should revisit it.
+
+## Decision details
+Title: [the specific decision]. Status: [proposed, accepted or superseded]. Date: [YYYY-MM-DD]. Owner: [responsible person or team]. Reviewers: [people whose context is needed].
+
+
+## Context and constraints
+Problem: [what needs to change and why]. Users affected: [who experiences the outcome]. Constraints: [time, team, cost, data, dependencies and operations]. Evidence: [observations or measurements that inform the decision].
+
+
+## Options considered
+Option A: [approach, benefits, costs and risks]. Option B: [same comparison]. Existing approach: [what happens if you make no change]. Separate known facts from assumptions that still need validation.
+
+
+## Decision and consequences
+We choose [option] because [reason connected to the constraints]. We accept [tradeoffs]. We will mitigate [risks] through [actions and owners]. The next implementation step is [small, reviewable change].
+
+
+## Review trigger
+Revisit this choice when [observable condition]. Measure or observe [signal]. Record follow-up decisions rather than silently rewriting the original rationale. Link related discussions, diagrams and implementation work.
+
+
+## Worked example: keep a small publishing site static
+Hypothetical decision record: a small engineering team needs a public article archive. Content changes weekly, and readers do not need accounts. The team wants a simple hosting model.
+- Options: static export, a server-rendered application or a hosted publishing platform.
+- Decision: generate the public pages during the build and host the exported files.
+- Consequence: publishing an edit requires a new build; request-time application features need a separate design.
+- Review trigger: the product requires authenticated, personalised pages that the current publishing approach does not support.
+
+
+
+
+## Related pages
+- [SaaS architecture planning guide](https://ashishmakwana.com/guides/saas-architecture-planning/): Apply the template to a product planning discussion.
+- [Engineering leadership](https://ashishmakwana.com/expertise/engineering-leadership/): Connect shared context to ownership and delivery.
+
+Canonical URL: https://ashishmakwana.com/resources/weekly-publishing-checklist/
+
+# Weekly technical blog publishing checklist
+
+A reusable checklist for reviewing technical blog accuracy, authorship, metadata, links, static exports and discovery files before publishing.
+
+## Overview
+Before publishing, review the article’s answer and evidence, then check its rendered page, metadata and discovery files. A successful build is one part of the review; the final article still needs an editorial check.
+
+## Content and evidence
+Read the article as someone arriving from a search result.
+- The title and opening answer describe the same specific problem.
+- Examples are concrete, and hypothetical scenarios are labeled.
+- Factual technical claims link to primary references.
+- The author has reviewed the piece and its attribution.
+- Publication and meaningful update dates are accurate.
+
+## Page and navigation
+Review the actual article in the browser, including a narrow screen.
+- One main heading and descriptive section headings.
+- A working table of contents and readable code blocks.
+- Useful author details and related reading.
+- Links have clear labels and go to the intended destination.
+- The page can be used with a keyboard.
+
+## Metadata and generated output
+Check the generated files rather than relying only on source configuration.
+- A unique title, description and canonical URL.
+- An article-specific social image with accurate text.
+- Structured data describes the visible article.
+- The article appears in the sitemap, RSS and text exports.
+- Drafts and withdrawn articles are absent from public outputs.
+
+## Release
+Run the build, type check and export checks. Deploy the generated output, then confirm the public article URL. Keep its slug stable; make later updates when the content meaningfully changes.
+
+
+
+
+
+## Related pages
+- [Static publishing guide](https://ashishmakwana.com/guides/static-publishing/): Understand the complete workflow.
+
+Canonical URL: https://ashishmakwana.com/privacy/
+
+# Privacy & analytics preferences
+
+How this portfolio handles optional Google Analytics, visitor preferences and direct contact. Manage analytics consent at any time.
+
+## Overview
+This portfolio uses optional Google Analytics through Google Tag Manager to understand visits and useful interactions. Google tracking loads only after you accept analytics. You can decline it or change your choice using Analytics preferences in the footer.
+
+## What optional analytics measures
+When enabled, the site sends page views, contact-link clicks, outbound destination domains, resource-download names and a 90% scroll event. It does not record the content of your emails, forms, documents or messages.
+
+Page URLs exclude fragments and unrelated query parameters. After consent, the first measured page view may include approved UTM campaign labels. Contact-click events record the contact method without the email address or phone number, and outbound-click events record only the destination domain. Google Analytics also processes technical information through its service; review Google’s privacy information for how it handles that data.
+
+
+## Your preference and storage
+Your analytics choice is saved in this browser’s local storage for up to 180 days. If you decline or have not chosen, the site does not load the Google tracking container. If browser storage is unavailable, the choice applies to the current page session.
+
+After acceptance, Google Analytics may use first-party cookies. Withdrawing consent stops this site’s event tracking, clears accessible Google Analytics cookies and reloads the page to unload the tracking code. It does not erase data already received by Google.
+
+
+## Advertising and personal information
+This integration keeps advertising storage, advertising user data and ad personalization denied. The site does not send a custom user ID or use enhanced conversions. After you accept analytics, approved UTM campaign labels may be included with the first measured page view to understand referral campaigns. Pending labels are held in page memory only, cleared if you decline, and are not saved in browser storage.
+
+Contact links open your email application or an external professional profile. Any message you choose to send is handled through that service and is separate from the site’s analytics events.
+
+
+## Manage your choice or contact me
+Use Analytics preferences in the footer to accept or decline optional measurement. You can also clear the site’s browser storage to remove the saved choice.
+
+For questions about this website or a request concerning information you have sent directly, email ashish@whitestorksoft.com.
+
+
+
+
+
+## Related pages
+- [Google privacy information](https://policies.google.com/privacy): How Google describes its processing and privacy controls.
+- [Contact me](https://ashishmakwana.com/contact/): Direct contact details for website questions.

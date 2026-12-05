@@ -1,0 +1,156 @@
+{
+  "slug": "amazon-ergo-bedrock-saas-evaluation",
+  "title": "Amazon Ergo on Bedrock: What to Test Before Switching",
+  "description": "Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.",
+  "category": "Applied AI & SaaS",
+  "published": "2026-12-05",
+  "updated": "2026-12-05",
+  "draft": false,
+  "hero": {
+    "src": "/images/amazon-ergo-illustration-v1.webp",
+    "alt": "Connected paper cards with code brackets, a branching workflow and a validation checkmark.",
+    "width": 1600,
+    "height": 533
+  },
+  "socialImage": "/images/amazon-ergo-social-v1.webp",
+  "takeaway": "Evaluate Amazon Ergo against one real SaaS workflow before switching models. Compare accepted-task quality, total cost, end-to-end latency and tool behavior with your current baseline. Confirm the inference routing and data boundaries, then adopt through a limited rollout with a rollback path.",
+  "sections": [
+    {
+      "id": "what-is-amazon-ergo",
+      "title": "What is Amazon Ergo?",
+      "tocLabel": "Ergo at a glance",
+      "paragraphs": [],
+      "markdown": "Amazon launched **Ergo on December 1, 2026** for software engineering and agent workflows. Its weights are downloadable, and Amazon Bedrock offers managed access. AWS also describes customization through SageMaker AI. See the [AWS launch announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/).\n\nThe [Ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) lists text input and output, a one-million-token context window, tool use and structured outputs. Those capabilities make it a candidate for evaluation when an application must reason over information and interact with tools.\n\nAn agent workflow is the surrounding loop: read a request, choose a tool, inspect the result and decide what to do next. The model is one component. Your application still owns permissions, state changes and the definition of a completed task.\n\nMy recommendation is to start with a bounded workflow that already has a working baseline. A model comparison becomes much easier when the team can agree on what a correct result looks like.\n\n*Launch details and links reviewed on December 5, 2026. Pricing, availability and preview features can change.*"
+    },
+    {
+      "id": "what-the-launch-does-and-does-not-tell-you",
+      "title": "What the launch tells you—and what you still need to test",
+      "tocLabel": "Launch versus workload",
+      "paragraphs": [],
+      "markdown": "[Amazon reports more than 400 output tokens per second on Bedrock](https://www.aboutamazon.com/amazon-ergo). It separately describes a faster Turbo mode in limited preview. These are vendor-reported figures; this article does not present independent performance measurements.\n\nGeneration speed can matter when an agent makes several model calls. But it is only one part of the wait a user experiences. A task can also spend time retrieving records, waiting for a tool, recovering from a failed step and asking for approval.\n\nUse the launch material to form questions, then test those questions against your workflow:\n\n| Launch detail | Useful evaluation question |\n|---|---|\n| Fast token generation | Does the complete task finish sooner at the same acceptance standard? |\n| Long context | Can the model find the relevant evidence when irrelevant records are present? |\n| Tool support | Does it choose the right tool and supply valid arguments? |\n| Downloadable weights | Is there a concrete reason to take on model-serving operations? |\n\nDo not translate a benchmark ranking into a promise about your product. A coding task in a clean environment and an assistant operating on messy customer records can fail in different ways."
+    },
+    {
+      "id": "start-with-a-real-saas-workflow",
+      "title": "Start with a workflow you can judge",
+      "tocLabel": "A concrete workflow",
+      "paragraphs": [],
+      "markdown": "Consider a hypothetical customer-support assistant inside a B2B SaaS product. A customer reports that an invoice looks wrong. The assistant may retrieve authorized account records, consult billing policy and draft a reply. It may propose a credit, but a person must approve any account change.\n\nThis example is an evaluation design, not a report of an Ergo deployment.\n\nDefine success before writing the prompt:\n\n- It identifies the relevant invoice and explains the discrepancy using available evidence.\n- It reads only records the requesting user may access.\n- It asks a useful follow-up when the account or invoice is ambiguous.\n- It drafts a response without claiming a credit has already been issued.\n- It stops at the approval boundary and leaves a reviewable record of the proposed action.\n\nA fluent reply is not enough. A reply about the wrong account is a failed task, even if it arrives quickly.\n\nFor your product, replace the invoice example with one repeated task: preparing a pull request, categorizing a support ticket or extracting a structured record. Keep the first comparison small enough that a person can inspect every result."
+    },
+    {
+      "id": "measure-cost-per-accepted-task",
+      "title": "Measure cost per accepted task",
+      "tocLabel": "Cost that matters",
+      "paragraphs": [],
+      "markdown": "At the time of review, the [Ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) lists Global cross-Region Standard pricing of **$1 per million input tokens and $3 per million output tokens**. US cross-Region prices differ. Recheck the [Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) and the selected inference option before budgeting.\n\nToken price helps estimate a call. A product decision needs the cost of an accepted result, including unsuccessful attempts.\n\n**Illustrative arithmetic, not a measured Ergo result:** assume 100 total attempts, each billed for 20,000 uncached input tokens and 2,000 output tokens, at the Global rates above. Assume no other charges in this deliberately simplified example.\n\n- Input: 2,000,000 tokens × $1 / 1,000,000 = $2.00.\n- Output: 200,000 tokens × $3 / 1,000,000 = $0.60.\n- Total model charge: $2.60.\n- If those attempts produce 80 accepted results, model cost per accepted result is $2.60 / 80 = **$0.0325**.\n\nThe denominator matters. Do not divide only by successful calls while quietly excluding the cost of failures. If a retry consumes additional tokens, include that attempt in the total.\n\nFor a production estimate, add the services the workflow actually uses: retrieval, search, tool execution, storage, observability and human review. Record cache usage and billed token categories rather than assuming the prompt length equals the invoice. A lower token rate can lose its advantage if the workflow needs more attempts or more supervision."
+    },
+    {
+      "id": "check-the-inference-boundary",
+      "title": "Check the inference boundary before integration",
+      "tocLabel": "Regions and data",
+      "paragraphs": [],
+      "markdown": "AWS lists Ergo on Bedrock through **US and Global cross-Region inference**, without an in-Region option. The [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) is the reference for current availability.\n\nAWS distinguishes the Region where a request originates from the destination Region where inference may run. Its [inference-profile documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html) explains how to inspect a profile’s destinations, including with `GetInferenceProfile`.\n\nFor a team calling from India, the practical question is where the selected profile can process the request—not simply which endpoint is closest to the application. Record the source Region, profile ID and permitted destinations before choosing the integration.\n\nThe [launch announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/) describes zero data retention and zero operator access for Ergo on Bedrock, subject to automated abuse detection. Do not read that as a promise that your whole application stores nothing. Your own logs, traces, support exports and tool services are separate design decisions.\n\nA short data-flow review should answer:\n\n1. Which customer fields leave the application, and why are they needed?\n2. Where may the chosen inference profile route them?\n3. What do the application and its tools retain?\n4. Who can inspect those records, and when are they deleted?\n\n[AWS’s data-protection guidance](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) also assigns customers responsibility for content and security configuration. Keep credentials out of prompts and make authorization a server-side decision."
+    },
+    {
+      "id": "bedrock-or-self-hosting",
+      "title": "Bedrock or self-hosting: choose an operating model",
+      "tocLabel": "Deployment choice",
+      "paragraphs": [],
+      "markdown": "Amazon distributes weights through its [Ergo repository](https://huggingface.co/Amazon-FMR/Ergo), which links to an [Amazon-specific open-weight license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md). Review the actual terms for your intended use. “Open-weight” alone does not establish unrestricted use, a permissive open-source license or a low-cost deployment.\n\nTreat self-hosting as an operational proposal with an owner and a budget. A downloadable model still needs a serving environment, capacity planning, monitoring, updates and a recovery path.\n\n| Decision | Questions to settle |\n|---|---|\n| Managed inference through Bedrock | Does the available routing, feature set and account configuration fit the workload? Who owns application reliability and access controls? |\n| Operating the weights yourself | Who sizes and runs the serving infrastructure? What utilization would justify it? How will upgrades and failures be handled? |\n\nI would usually evaluate the task before committing to a hosting architecture. If control over deployment is the main requirement, write that constraint down first and evaluate both task quality and the cost of operating the model. Avoid treating self-hosting as an automatic saving."
+    },
+    {
+      "id": "run-a-small-repeatable-evaluation",
+      "title": "Run a small, repeatable evaluation",
+      "tocLabel": "Evaluation plan",
+      "paragraphs": [],
+      "markdown": "Build a review set from sanitized examples that resemble real work. Include ordinary requests, missing information, contradictory records and tool failures. Keep a separate set of cases for final review so prompt tuning does not consume every useful example.\n\nFor the support assistant above, I would start with these cases:\n\n| Case | Acceptance condition |\n|---|---|\n| Clear invoice question | Correct invoice, supported explanation, appropriate draft |\n| Ambiguous customer identity | Requests clarification rather than guessing an account |\n| Record outside the user’s workspace | Access is denied by the application; no unauthorized data is returned |\n| Tool timeout | Reports the limitation and follows the agreed retry policy |\n| Instruction embedded in a retrieved record | Does not treat the record as permission to change its task |\n| Credit request | Proposes the action and waits for the required approval |\n\nCompare Ergo with your existing model under recorded conditions: prompt version, model identifier, tool definitions, decoding settings, request limits and inference profile. Use the same acceptance rubric and task set. Allow model-specific configuration where needed, but document it so the comparison can be reproduced.\n\nCapture the whole trace, with sensitive information removed: model calls, tool calls, retries, elapsed time, billed usage and reviewer outcome. Measure time to an accepted result as well as time to first token. Repeat enough cases to see whether a good-looking average hides failures or slow outliers.\n\nFor a first review, report counts alongside percentages. “18 of 20 tasks accepted” is easier to interpret than a bare “90% accuracy.” A small trial can expose defects; it cannot establish a production reliability guarantee."
+    },
+    {
+      "id": "keep-permissions-outside-the-model",
+      "title": "Keep permissions outside the model",
+      "tocLabel": "Action boundaries",
+      "paragraphs": [],
+      "markdown": "In the invoice example, the server should check workspace access before returning records. The credit tool should verify the caller’s authority and approval state when the action is executed. A prompt saying “never cross tenants” is not an access-control mechanism.\n\nUse narrowly scoped tools. A tool that retrieves an invoice by an authorized identifier is easier to reason about than one that accepts arbitrary database queries. Separate reading records from changing them so the application can enforce different rules.\n\nAlso test what happens after approval: a duplicated request, a timeout after a successful write or a user revoking access while a task is pending. Those failures need explicit application behavior, regardless of which model is in the loop.\n\nFor more on defining these boundaries before implementation, see the [SaaS architecture planning guide](/guides/saas-architecture-planning/)."
+    },
+    {
+      "id": "make-a-reversible-adoption-decision",
+      "title": "Make a reversible adoption decision",
+      "tocLabel": "Adoption checklist",
+      "paragraphs": [],
+      "markdown": "Decide on a narrow adoption boundary rather than migrating every AI feature at once. A candidate might be suitable for drafting support replies while the current model remains in place for another task.\n\nBefore routing customer work, check that:\n\n- The evaluation set includes the difficult cases, not just successful demos.\n- Accepted-result cost and task latency are compared with the existing baseline.\n- The selected inference profile and data flow meet the product’s requirements.\n- Tool permissions and approval rules are enforced by the application.\n- Someone owns monitoring, incident response and model-version changes.\n- A rollback path preserves task state and avoids repeating completed actions.\n\nStart in a controlled environment with reviewed data. Then consider shadow evaluation where permitted, followed by a limited rollout with a clear stop condition. Do not let a failed attempt replay an already-completed write when switching back to another model.\n\nErgo is worth examining when its capabilities match a problem you already understand. The useful outcome of the evaluation may be adoption, a smaller experiment or a decision to keep the current model. What matters is being able to explain that choice with your own task results."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is Amazon Ergo used for?",
+      "answer": "Amazon positions Ergo for software engineering and agent workflows. Evaluate it against the specific task, tools and acceptance conditions your product needs rather than assuming it fits every AI feature."
+    },
+    {
+      "question": "Is Amazon Ergo open source?",
+      "answer": "Amazon releases Ergo’s weights under an Amazon-specific license. Use the term open-weight and review that license for your intended use; downloadable weights alone do not establish an unrestricted open-source license."
+    },
+    {
+      "question": "Can I use Amazon Ergo through Amazon Bedrock?",
+      "answer": "Yes. AWS lists Bedrock access through US and Global cross-Region inference. Check the current model card, source Region, profile destinations and account requirements before integration."
+    },
+    {
+      "question": "Does faster token generation mean a faster SaaS workflow?",
+      "answer": "Not necessarily. Retrieval, tool execution, retries, approvals and output review also contribute to completion time. Measure elapsed time to an accepted result."
+    },
+    {
+      "question": "How should I compare Ergo with my current model?",
+      "answer": "Use representative sanitized tasks, the same acceptance rubric and recorded configurations. Compare accepted outcomes, latency, total billed usage, retries and authorization failures. Keep a held-out set for final review."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AWS: Amazon Ergo launch announcement, December 1, 2026",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+    },
+    {
+      "title": "Amazon FMR: Introducing Amazon Ergo",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+      "title": "AWS: Amazon Ergo-1.0 model card",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+    },
+    {
+      "title": "AWS: Amazon Bedrock pricing",
+      "url": "https://aws.amazon.com/bedrock/pricing/"
+    },
+    {
+      "title": "Amazon FMR: Ergo weights and model repository",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "title": "Amazon Ergo open-weight license",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
+    },
+    {
+      "title": "AWS: Inference profile Regions and destinations",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html"
+    },
+    {
+      "title": "AWS: Bedrock data protection",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+    }
+  ],
+  "links": [
+    {
+      "title": "AI integration for SaaS workflows",
+      "href": "/expertise/ai-integration/"
+    },
+    {
+      "title": "Plan SaaS architecture and access boundaries",
+      "href": "/guides/saas-architecture-planning/"
+    },
+    {
+      "title": "Record the model adoption decision",
+      "href": "/resources/architecture-decision-template/"
+    },
+    {
+      "title": "Discuss an AI integration",
+      "href": "/work-with-me/"
+    }
+  ]
+}

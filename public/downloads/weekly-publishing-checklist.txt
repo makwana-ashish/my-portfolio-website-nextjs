@@ -1,0 +1,39 @@
+# Weekly technical blog publishing checklist
+
+A reusable checklist for reviewing technical blog accuracy, authorship, metadata, links, static exports and discovery files before publishing.
+
+## Overview
+Before publishing, review the article’s answer and evidence, then check its rendered page, metadata and discovery files. A successful build is one part of the review; the final article still needs an editorial check.
+
+## Content and evidence
+Read the article as someone arriving from a search result.
+- The title and opening answer describe the same specific problem.
+- Examples are concrete, and hypothetical scenarios are labeled.
+- Factual technical claims link to primary references.
+- The author has reviewed the piece and its attribution.
+- Publication and meaningful update dates are accurate.
+
+## Page and navigation
+Review the actual article in the browser, including a narrow screen.
+- One main heading and descriptive section headings.
+- A working table of contents and readable code blocks.
+- Useful author details and related reading.
+- Links have clear labels and go to the intended destination.
+- The page can be used with a keyboard.
+
+## Metadata and generated output
+Check the generated files rather than relying only on source configuration.
+- A unique title, description and canonical URL.
+- An article-specific social image with accurate text.
+- Structured data describes the visible article.
+- The article appears in the sitemap, RSS and text exports.
+- Drafts and withdrawn articles are absent from public outputs.
+
+## Release
+Run the build, type check and export checks. Deploy the generated output, then confirm the public article URL. Keep its slug stable; make later updates when the content meaningfully changes.
+
+
+
+
+
+Canonical page: https://ashishmakwana.com/resources/weekly-publishing-checklist/

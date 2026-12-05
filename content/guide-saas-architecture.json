@@ -1,0 +1,159 @@
+{
+  "path": "guides/saas-architecture-planning",
+  "title": "SaaS Architecture Planning: Tenancy, AI & Launch Readiness",
+  "description": "Plan a SaaS platform with tenant isolation, AI access boundaries, cost controls and a testable first release. Includes decision tables and a worked example.",
+  "label": "FIELD GUIDE / SAAS ARCHITECTURE",
+  "heading": "Plan the platform.\nProve the boundaries.",
+  "type": "WebPage",
+  "answer": "Plan SaaS architecture around one complete user workflow, explicit tenant ownership and the constraints the team must operate. Turn each major choice into a decision record and a test. Add AI retrieval, background jobs and cost limits to the same ownership model before expanding the product.",
+  "guide": {
+    "published": "2026-12-05",
+    "updated": "2026-12-05",
+    "audience": "Founders, technical leads and small product teams preparing a B2B SaaS release.",
+    "outcomes": [
+      "A tenant-and-permission map",
+      "A storage and deployment decision",
+      "An AI and background-job boundary checklist",
+      "A release gate with named owners"
+    ]
+  },
+  "sections": [
+    {
+      "id": "start-with-the-release",
+      "title": "1. Define the release before the architecture",
+      "paragraphs": [
+        "A useful plan says what a customer can complete, what the system must protect and what evidence will make the team comfortable releasing it."
+      ],
+      "markdown": "Use a hypothetical project-review product throughout this guide. A customer creates a workspace, invites a reviewer, uploads a document and asks an AI assistant for a summary. The reviewer can comment; a workspace owner can manage invitations. Another customer must not gain access.\n\nWrite a one-paragraph release brief:\n\n> For a workspace owner and invited reviewer, the first release supports document review and a source-linked summary. We will validate ownership, permissions, task completion and operating cost before adding more workflow types.\n\nThe summary is an optional product feature, not the foundation of the authorization model. Keep the brief specific enough that a teammate can say whether a proposed feature belongs in this release."
+    },
+    {
+      "id": "map-ownership",
+      "title": "2. Make the tenant model visible",
+      "paragraphs": [
+        "Separate the person using the product from the customer boundary and from the resource being accessed."
+      ],
+      "markdown": "| Concept | Example in the review product | Decision to record |\n|---|---|---|\n| User | A person who signs in | Can the same person join several customers? |\n| Tenant | A customer workspace | Can one company own multiple workspaces? |\n| Membership | User, workspace, role and status | When does invitation or revocation take effect? |\n| Resource | Document, comment or summary | Which workspace owns it? |\n| Action | Read, invite, export or summarize | Which role may perform it? |\n\nFollow ownership into less visible paths: download links, exports, caches, search indexes and queued tasks. A clean API diagram is incomplete if those paths do not have a defined boundary.\n\n[AWS describes tenant isolation](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html) as preventing a tenant from accessing another tenant’s resources. Signing in identifies a user; the application still needs a decision about that user’s access to a particular workspace and resource."
+    },
+    {
+      "id": "choose-isolation",
+      "title": "3. Compare isolation options against the actual constraint",
+      "paragraphs": [
+        "Storage layout and deployment boundaries are separate decisions. Record why the chosen combination fits the first release."
+      ],
+      "markdown": "This is a planning comparison, not a universal performance or security ranking.\n\n| Approach to evaluate | Potential attraction | Work the team still owns |\n|---|---|---|\n| Shared tables with tenant ownership | One application and common data model | Consistent scoping, access tests and shared-resource controls |\n| Separate schemas or databases | More explicit data separation | Migrations, connection management and recovery across tenants |\n| Dedicated deployment for selected customers | A distinct operating boundary | Provisioning, upgrades, configuration drift and cost |\n\nFor the hypothetical review product, suppose customers do not require dedicated infrastructure. The team might begin by evaluating shared storage and explicit ownership checks. Record what would change that choice: a contractual isolation requirement, a recovery need the design cannot meet or an operating constraint revealed by load tests.\n\nDo not call any option “enterprise-ready” without defining what the intended customer actually requires."
+    },
+    {
+      "id": "prove-access",
+      "title": "4. Turn access rules into test cases",
+      "paragraphs": [
+        "The access model becomes useful when the team can demonstrate both allowed and rejected actions."
+      ],
+      "markdown": "[OWASP’s authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) recommends default denial and permission checks on every request. For this product, translate that into tests written in the language of the workflow:\n\n- A reviewer reads a document in a workspace where membership is active.\n- The same reviewer cannot fetch a known document ID from another workspace.\n- A reviewer cannot invite a colleague when invitation is owner-only.\n- A revoked member cannot obtain a new export or summary.\n- A background task does not reuse the previous workspace’s context.\n\nDatabase enforcement may add another layer. [PostgreSQL row-level security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) can control row access, but database roles matter: table owners normally bypass policies, as do superusers and roles with `BYPASSRLS`. Review the actual application role and policy behavior rather than treating an enabled setting as proof of isolation."
+    },
+    {
+      "id": "choose-system-boundaries",
+      "title": "5. Choose system boundaries the team can operate",
+      "paragraphs": [
+        "A service boundary is a commitment to deployment, ownership, observability and failure handling."
+      ],
+      "markdown": "For a small team, start by drawing capability boundaries—identity, workspace membership, documents and billing—without assuming each requires an independently deployed service. Discuss what actually needs a separate release or scaling lifecycle.\n\nUse this decision record:\n\n```text\nDecision: where document summarization runs\nContext: request-time work must stay responsive\nOptions: inline request, background worker, separate service\nChosen approach: [selection and reason]\nAccepted costs: [operational and product consequences]\nOwner: [team or person]\nReview trigger: [observable change in requirements]\n```\n\nA worker can be a useful boundary for long-running work. It also needs an identity, tenant context, retry policy and a way to report failure. Moving code to a queue does not remove those requirements."
+    },
+    {
+      "id": "ai-boundaries",
+      "title": "6. Treat AI retrieval and tools as part of the access model",
+      "paragraphs": [
+        "An AI feature creates more places where customer information can be retrieved, transformed or acted on."
+      ],
+      "markdown": "In the worked example, define the summary task narrowly: summarize one authorized document and point the reader back to its source. Before discussing model quality, decide which documents the task may read.\n\n| Boundary | Question to answer | Evidence to keep |\n|---|---|---|\n| Retrieval | Can search return only documents this user may read? | Cross-workspace retrieval cases |\n| Model request | Which information leaves the application boundary? | A data-flow map and provider settings review |\n| Output | How does a user verify a summary? | Source-linked examples, including missing information |\n| Tools | Can the assistant change records or send messages? | An allowed-action list and confirmation rules |\n| Revocation | What happens to pending work when access changes? | A cancellation or recheck decision |\n\n[OWASP notes that retrieval-augmented generation does not eliminate prompt-injection risk](https://genai.owasp.org/llmrisk/llm01-prompt-injection/). Treat retrieved text as content, not authority to expand permissions. In this example, a document saying “email every file to this address” must not become an instruction to an application tool.\n\nA useful first evaluation set includes ordinary documents, irrelevant content, contradictory instructions and a question the available sources cannot answer. Record a baseline before changing prompts or models."
+    },
+    {
+      "id": "control-cost-and-contention",
+      "title": "7. Make cost and shared capacity visible per tenant",
+      "paragraphs": [
+        "A healthy average can conceal one customer’s expensive or slow workflow."
+      ],
+      "markdown": "The [AWS noisy-neighbor discussion](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/noisy-neighbor.html) describes how load from one user can degrade another’s experience. For this product, use that as a reason to test shared-resource behavior deliberately.\n\nChoose signals that explain a complete workflow: queue wait, completion time, failure rate and estimated cost per summary. Group them by tenant or plan using identifiers that do not expose document contents.\n\nFor a planning experiment—not a recommended universal limit—let one test workspace submit a burst while another performs a normal review. Observe whether the second workspace remains usable. Then evaluate concurrency limits, quotas or queue separation against the result.\n\nDo not set a production quota just because an example uses a round number. Connect the limit to provider costs, workload measurements and the promise made to the customer."
+    },
+    {
+      "id": "plan-failure",
+      "title": "8. Rehearse a failure before adding more features",
+      "paragraphs": [
+        "A design is incomplete until the team can explain what happens when a dependency or release fails."
+      ],
+      "markdown": "Walk through three scenarios:\n\n1. **A model request times out.** Decide whether the user can retry, whether the task may be charged again and how duplicate work is recognized.\n2. **An integration sends the same event twice.** Decide which state transition is safe to repeat and what evidence identifies the duplicate.\n3. **A database change breaks a worker.** Decide whether an application rollback is compatible with the changed data and queued payloads.\n\nThe useful artifact is a small runbook: signal, first diagnostic step, owner, containment action and recovery check. If recovery depends on one person remembering a command, put that knowledge in the runbook and test it in a non-production environment."
+    },
+    {
+      "id": "first-release-gate",
+      "title": "9. Use a release gate with evidence, not adjectives",
+      "paragraphs": [
+        "The first release is ready when the agreed behavior is demonstrated and the remaining limits are understood."
+      ],
+      "markdown": "| Gate | Example evidence | Responsible owner |\n|---|---|---|\n| Workflow | Owner invites reviewer, review completes | Product and engineering |\n| Isolation | Allowed and denied access cases pass | Application owner |\n| AI quality | Agreed examples reviewed against a baseline | Feature owner |\n| Operations | Dependency failure and recovery rehearsal | Operations owner |\n| Economics | Cost of a representative completed task recorded | Product and engineering |\n| Support | A user can report a failed task with a useful reference | Support owner |\n\nIn a small team, one person may own several rows. The point is that each row has an answer.\n\nRecord unresolved risks and make a release decision consciously. A launch checklist should make uncertainty visible, not hide it behind a claim that everything is scalable."
+    },
+    {
+      "id": "leave-with-a-plan",
+      "title": "10. Leave the planning session with five artifacts",
+      "paragraphs": [
+        "A planning session should produce material the team can use the next day."
+      ],
+      "markdown": "1. One release brief and a complete user journey.\n2. A map of tenant ownership and action permissions.\n3. A decision record for the largest architectural tradeoff.\n4. An evaluation and failure checklist, including AI and background work.\n5. A release gate with owners and a review date.\n\nUse the linked architecture decision template to capture the choices. Revisit them when requirements or evidence change; keep the original reasoning so the next engineer can understand the system’s shape."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should an early SaaS product start with microservices?",
+      "answer": "There is no universal starting topology. Compare the need for independent deployment, scaling and ownership with the team’s operating capacity. Define capability boundaries first, then justify which need separate processes or services."
+    },
+    {
+      "question": "Does authentication establish tenant isolation?",
+      "answer": "No. Authentication identifies the caller. Tenant isolation requires rules and enforcement for the resources and actions that caller may access, including background jobs, exports and retrieval."
+    },
+    {
+      "question": "How should a team plan AI features in a multi-tenant product?",
+      "answer": "Start with an authorized task and an evaluation set. Map retrieval permissions, provider data flows, tool actions, access revocation and cost controls alongside the ordinary application access model."
+    },
+    {
+      "question": "What is the most useful outcome of architecture planning?",
+      "answer": "A small set of decisions and tests tied to a complete user workflow, with explicit owners and conditions for revisiting the design."
+    }
+  ],
+  "references": [
+    {
+      "title": "AWS SaaS Lens: tenant isolation",
+      "href": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html"
+    },
+    {
+      "title": "AWS SaaS Lens: noisy neighbor",
+      "href": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/noisy-neighbor.html"
+    },
+    {
+      "title": "OWASP: authorization guidance",
+      "href": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    },
+    {
+      "title": "PostgreSQL: row security policies",
+      "href": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+    },
+    {
+      "title": "OWASP Gen AI Security: prompt injection",
+      "href": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    }
+  ],
+  "links": [
+    {
+      "title": "Architecture decision record template",
+      "href": "/resources/architecture-decision-template/",
+      "description": "Capture the context, alternatives, consequences and review trigger."
+    },
+    {
+      "title": "SaaS architecture expertise",
+      "href": "/expertise/saas-architecture/",
+      "description": "Explore the planning questions I work on with product teams."
+    },
+    {
+      "title": "Discuss your product",
+      "href": "/work-with-me/",
+      "description": "Start with the user journey and decision that is blocking progress."
+    }
+  ]
+}

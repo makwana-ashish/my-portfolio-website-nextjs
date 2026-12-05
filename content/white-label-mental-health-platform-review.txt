@@ -1,0 +1,45 @@
+Editorial integration review — 5 December 2026
+
+Source draft
+_drafts/white-label-mental-health-platform/white-label-mental-health-platform.md
+The original draft, HTML, PDF, cover and review files are untouched.
+
+Prepared article
+/blog/white-label-mental-health-platform/
+Editable content: content/white-label-mental-health-platform.json
+Status: included in the local static export; not deployed.
+Publication metadata: 5 December 2026, the preparation date. The original 24 November date described a draft, so the article was not backdated to a public release that did not happen. Set the date to the actual first release when deploying later.
+
+Preserved
+- Author's buyer-guide structure and practical evaluation focus.
+- Client journey and build-versus-buy tables.
+- Visible source links, questions and answers, and end-to-end evaluation checklist.
+- Original 1200x630 cover supplied with the draft and its credit.
+
+Changes
+- BAA wording now depends on the covered-entity/business-associate relationship, rather than treating every provider/vendor arrangement identically.
+- Security review asks for applicable controls and operating evidence. It does not treat a software badge or contract as complete compliance.
+- Removed the pandemic exception history and broad statutory checklist to keep the legal section focused on procurement questions supported by the checked HHS guidance.
+- Added nuance that addressable specifications require an evaluated decision and are not simply optional.
+- Removed fixed launch-time estimates and the claim that buying transfers compliance responsibility. Custom development is described as constrained by capacity and dependencies.
+- Clarified that grouped sponsor reports are not automatically anonymous.
+- Kept the hospital-reminder evidence separate from therapy-specific claims.
+- Added the APA survey's 3.1% completion-rate context and kept its historical date explicit.
+- Replaced unverified first-person implementation-history language with an option a buyer can evaluate.
+- Fixed /#services and related internal links; the shared author bio replaces the draft's outdated eight-years biography.
+- Added safe server-rendered Markdown support for citations, lists and responsive tables; raw HTML is not enabled.
+- Added the article to the index, homepage, RSS, sitemap, social-card generation and AI-readable exports.
+
+Primary references checked
+https://www.apa.org/pubs/reports/practitioner/2024
+https://www.who.int/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work
+https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html
+https://www.hhs.gov/hipaa/for-professionals/security/index.html
+https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/
+
+Before a future release
+Review the named author's editorial position and the actual publication date. Recheck legal references and the year-specific title if the release moves into a later year. This engineering review is not a legal or clinical certification.
+
+Cover redesign — 5 December 2026
+Replaced the published-page cover reference with an original image generated using the built-in OpenAI image tool. The new editorial illustration uses the site's ivory/forest-green/sage palette and sans/italic-serif pairing. Master artwork and the exact prompt are stored in assets/covers/. The web page uses an optimized 1600x840 WebP, and the build derives a matching 1200x630 PNG social card. The original draft's blue graphic remains untouched under _drafts/.

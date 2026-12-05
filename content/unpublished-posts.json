@@ -1,0 +1,277 @@
+[
+  {
+    "slug": "tenant-boundaries-before-database-design",
+    "links": [
+      {
+        "title": "SaaS architecture planning guide",
+        "href": "/guides/saas-architecture-planning/"
+      },
+      {
+        "title": "Architecture decision record template",
+        "href": "/resources/architecture-decision-template/"
+      }
+    ],
+    "title": "Define tenant boundaries before designing the database",
+    "description": "Work through a B2B SaaS workspace example to define tenant ownership, membership, permissions and access tests before committing to a database design.",
+    "category": "SaaS architecture",
+    "published": "2026-12-05",
+    "updated": "2026-12-05",
+    "draft": true,
+    "takeaway": "Start with who owns each resource and who may act on it. Map users, workspaces, memberships and resource ownership, then write allowed and denied scenarios. Database layout follows those requirements; a tenant ID by itself is not an access-control policy.",
+    "sections": [
+      {
+        "id": "start-with-a-workflow",
+        "title": "Start with one complete workspace workflow",
+        "paragraphs": [
+          "Consider a hypothetical B2B planning app. A customer creates a workspace, invites an analyst and creates a project. The analyst may read the project but may not invite another user. Another customer has a separate workspace.",
+          "This example is a design exercise, not a description of a client system. Its purpose is to make access questions concrete before discussing tables or services. The first artifact is a short list of actions and their expected outcomes."
+        ],
+        "bullets": [
+          "The owner may invite someone to their workspace.",
+          "An analyst may read projects in a workspace where they have an active membership.",
+          "A user from another workspace may not read those projects.",
+          "A revoked member may not continue using previous access."
+        ]
+      },
+      {
+        "id": "separate-the-concepts",
+        "title": "Separate identity, membership and ownership",
+        "paragraphs": [
+          "A user is an identity. A membership connects that identity to a workspace and a role. A project belongs to a workspace. Those concepts answer different questions and should remain explicit even if the implementation stores them together.",
+          "Ask whether one person can join multiple customers. If the answer is yes, a single global role on the user may not express the intended access rules. The person could own one workspace and be an analyst in another."
+        ],
+        "code": "Design sketch — not an implementation\n\nUser: identity\nWorkspace: customer boundary\nMembership: user + workspace + role + status\nProject: resource + owning workspace\n\nDecision to record:\nCan a user hold different roles in different workspaces?"
+      },
+      {
+        "id": "make-the-decision-explicit",
+        "title": "Write the access rule before the query",
+        "paragraphs": [
+          "For this example, a project read requires an authenticated identity, an active membership in the owning workspace and permission to read projects. The workspace requested by the browser is a claim to check, not proof of membership.",
+          "OWASP recommends denying access by default and validating permissions on every request. Apply that principle at the place where the resource is accessed, rather than relying on a hidden button or a navigation choice."
+        ],
+        "code": "Illustrative decision flow — not production code\n\nRead project request\n  -> establish authenticated identity\n  -> resolve the resource and its owning workspace\n  -> check active membership in that workspace\n  -> check permission for this action\n  -> allow only when all required checks pass\n\nOtherwise: reject without returning the project."
+      },
+      {
+        "id": "database-enforcement",
+        "title": "Where can the database help?",
+        "paragraphs": [
+          "An application may enforce access rules in its service and query layers. PostgreSQL also supports row-level security policies, which can restrict row visibility and modification. Its documentation notes that table owners normally bypass these policies, as do superusers and roles with BYPASSRLS.",
+          "That means choosing a database feature is only one design decision. If the team adopts row-level security, review the application database role, policy behavior and how request context reaches the query. Do not assume enabling a feature establishes the correct tenant boundary automatically.",
+          "The appropriate storage layout depends on requirements that this small example does not decide: operational isolation, recovery needs, customer constraints and the team’s ability to run the system. Write those constraints down before selecting a shared or separated design."
+        ]
+      },
+      {
+        "id": "test-the-denied-paths",
+        "title": "Test denied paths as deliberately as happy paths",
+        "paragraphs": [
+          "An access design is easier to review when the tests describe the product rules. Use the workspace example to list the cases below. These are proposed review cases, not evidence that a particular implementation has passed a security assessment."
+        ],
+        "bullets": [
+          "An active analyst can read a project in their own workspace.",
+          "The same analyst cannot read a known project ID from another workspace.",
+          "A revoked membership cannot read a previously accessible project.",
+          "An analyst cannot invite a user when that action is owner-only.",
+          "Switching workspace context does not retain privileges from the previous workspace.",
+          "Background jobs and exports apply the intended workspace boundary."
+        ]
+      },
+      {
+        "id": "leave-a-decision-record",
+        "title": "Leave the team a decision it can revisit",
+        "paragraphs": [
+          "Finish with a small access map and a decision record: what owns each resource, which memberships permit which actions, where enforcement happens and which tests represent the boundary. Link that record to implementation work.",
+          "Then define a review trigger. For example, a customer requesting cross-workspace reporting may introduce a new access relationship. That is a reason to revisit the model explicitly, not to scatter exceptions through unrelated endpoints."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is adding tenant_id to every table enough?",
+        "answer": "No. A tenant identifier can represent ownership, but the system still needs rules and enforcement for who may access that tenant’s resources and which actions they may perform."
+      },
+      {
+        "question": "Does every SaaS product need PostgreSQL row-level security?",
+        "answer": "No universal choice is made here. Row-level security is one available enforcement mechanism. Select and test an approach against the product’s access model, database roles and operating constraints."
+      },
+      {
+        "question": "Should this example be copied into production?",
+        "answer": "The sketches describe review questions and decision flow, not a complete implementation. Production authorization also needs design and testing for the actual framework, resource lifecycle and operating environment."
+      }
+    ],
+    "sources": [
+      {
+        "title": "OWASP: Authorization Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+      },
+      {
+        "title": "PostgreSQL: Row security policies",
+        "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+      }
+    ]
+  },
+  {
+    "slug": "nextjs-static-export-github-pages",
+    "title": "A Next.js portfolio that ships as static files",
+    "description": "How to structure a Next.js portfolio and blog for GitHub Pages, with static routes, clear hosting boundaries and a repeatable publishing workflow.",
+    "category": "Engineering",
+    "published": "2026-12-05",
+    "updated": "2026-12-05",
+    "draft": true,
+    "takeaway": "A portfolio and content-led blog can use Next.js at build time and ship plain HTML, CSS and JavaScript to GitHub Pages. Every article needs a known route at build time, and every content update needs a new build.",
+    "sections": [
+      {
+        "id": "choose-the-boundary",
+        "title": "What should be static?",
+        "paragraphs": [
+          "A personal website has a simple core: introduce the author, explain their work and make their writing easy to read. Those pages rarely need a server to create a different response for every visitor.",
+          "A static export is a useful fit when the content is available during the build. Next.js creates a directory of files that a static host can serve. Browser interactions can still run after the page loads, but features that depend on a Next.js server need a different hosting plan."
+        ]
+      },
+      {
+        "id": "configure-the-export",
+        "title": "How do you configure the export?",
+        "paragraphs": [
+          "Set the export mode in the Next.js configuration. This site also uses trailing slashes so article URLs map cleanly to directories, and unoptimized images because the default image optimization service needs a server.",
+          "After a successful build, publish the contents of out/. Keep the source repository separate from the deployment artifact, even when both are managed in one repository."
+        ],
+        "code": "const nextConfig = {\n  output: 'export',\n  trailingSlash: true,\n  images: { unoptimized: true },\n};\n\nexport default nextConfig;"
+      },
+      {
+        "id": "generate-article-routes",
+        "title": "How does a weekly blog work without a server?",
+        "paragraphs": [
+          "Each post has a stable slug, a publication date, a description and its article content. The article route uses generateStaticParams to list the published slugs, so the build can create an HTML page for each one.",
+          "Adding a weekly post means committing content and running the build again. A date in the content is metadata; it does not make a static site publish itself later. For scheduled releases, a deployment must run at the intended time."
+        ],
+        "bullets": [
+          "Use a permanent slug so existing links remain useful.",
+          "Keep drafts out of route generation, the sitemap, feeds and AI-readable exports.",
+          "Include the article body in the generated HTML, rather than fetching it only in the browser.",
+          "Verify the exported article URL before publishing the artifact."
+        ]
+      },
+      {
+        "id": "source-and-secrets",
+        "title": "Does a private source repository hide the website code?",
+        "paragraphs": [
+          "A private repository keeps repository contents and development history private. It does not make the exported website private. Visitors can inspect the HTML, CSS, browser JavaScript and any data published with those files.",
+          "The deployment artifact should contain only information intended for public access. Secrets belong in a server-side system or build environment and must never be embedded in the exported pages."
+        ]
+      },
+      {
+        "id": "publishing-checklist",
+        "title": "What should you check before each release?",
+        "paragraphs": [
+          "Start with the actual output. A correct component is only useful if the exported file has the expected content and metadata. Open the article directly, follow a link from the blog index and inspect the title, canonical URL and social preview.",
+          "Then verify that discovery files reference the new article. A repeatable build check makes weekly publishing less dependent on remembering every supporting file."
+        ],
+        "bullets": [
+          "Build and type-check the site.",
+          "Confirm the new article has one main heading and useful section headings.",
+          "Check author details, publication date, source links and a unique description.",
+          "Verify sitemap, RSS and AI-readable content, then deploy out/ including hidden hosting files."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can GitHub Pages host a Next.js blog?",
+        "answer": "Yes, when the blog is exported to static files. Article routes must be generated at build time, and server-dependent features require a separate service."
+      },
+      {
+        "question": "Do I need a rebuild for every new post?",
+        "answer": "Yes. A static host serves the exported files. New posts and edits become visible after a new build is deployed."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Next.js: Static exports",
+        "url": "https://nextjs.org/docs/app/guides/static-exports"
+      }
+    ]
+  },
+  {
+    "slug": "writing-technical-articles-for-people-and-search",
+    "title": "Write technical articles that are easy to find and cite",
+    "description": "A practical publishing checklist for clear technical answers, trustworthy attribution and consistent SEO metadata on a personal engineering blog.",
+    "category": "Technical writing",
+    "published": "2026-12-05",
+    "updated": "2026-12-05",
+    "draft": true,
+    "takeaway": "Start with a specific question and a direct answer. Support the explanation with useful detail, clear authorship and source links, then make the page crawlable with consistent metadata and structured data.",
+    "sections": [
+      {
+        "id": "answer-first",
+        "title": "What should the opening answer?",
+        "paragraphs": [
+          "A reader should quickly understand the problem the article solves, who it is for and what conclusion it reaches. A short answer near the top helps someone decide whether to keep reading.",
+          "Treat each section as a useful unit: a descriptive heading, a clear point and the explanation needed to act on it. Avoid repeating keywords when a concrete example would be more helpful."
+        ]
+      },
+      {
+        "id": "evidence-and-context",
+        "title": "How do you make a technical answer trustworthy?",
+        "paragraphs": [
+          "Separate a documented feature from an engineering recommendation. Link to primary documentation for framework behavior. Explain the assumptions behind a recommendation so readers can judge whether it applies to their system.",
+          "Do not invent benchmarks, client results or personal experience to make an argument stronger. If an example is hypothetical, label it. If a constraint changes the conclusion, put it close to the recommendation."
+        ],
+        "bullets": [
+          "Name the author and link to a real profile.",
+          "Show publication and meaningful update dates.",
+          "Use specific examples with explicit assumptions.",
+          "Link supporting documentation close to the claim or in a clearly labeled references section."
+        ]
+      },
+      {
+        "id": "metadata-and-structure",
+        "title": "Which SEO details belong on every article?",
+        "paragraphs": [
+          "Give each article a unique title, a concise description and its own canonical URL. Use an article-specific social image and include the full article in the generated HTML.",
+          "BlogPosting structured data should describe the page people can actually read: the same headline, author, dates and image. Breadcrumb markup should match the visible path from the home page to the blog and article. Structured data provides context; it is not a promise of a special search presentation."
+        ]
+      },
+      {
+        "id": "ai-discovery",
+        "title": "What changes for answer and generative engines?",
+        "paragraphs": [
+          "The practical focus remains useful, accessible content: clear answers, logical sections, visible sources and consistent facts. AI-readable text exports can offer another representation of the same content, but they should not introduce claims that the page does not support.",
+          "AEO and GEO are useful descriptions of a publishing goal, not a guaranteed ranking formula. This blog uses readable HTML, concise takeaways and source attribution as an editorial baseline. Google’s linked guidance is the reference for its own generative search features; other services may behave differently."
+        ]
+      },
+      {
+        "id": "weekly-routine",
+        "title": "What does a sustainable weekly routine look like?",
+        "paragraphs": [
+          "Pick one question from actual engineering work. Draft the answer, add a concrete example and check the technical claims. Review the title and summary after the article is complete so they describe the final piece.",
+          "Before deployment, preview the article on a narrow screen and run the export checks. After publication, preserve the URL and update the content when the answer materially changes."
+        ],
+        "bullets": [
+          "One focused problem per post.",
+          "One direct takeaway before the longer explanation.",
+          "Primary references for factual claims.",
+          "A final review of accuracy, accessibility and generated outputs."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does adding AI-readable text guarantee AI citations?",
+        "answer": "No. Text exports are optional discovery aids. Selection and attribution depend on the service, query and content, and cannot be guaranteed by a file or metadata tag."
+      },
+      {
+        "question": "Should every article include FAQs?",
+        "answer": "Only when the questions add useful answers. Keep the visible content and any structured data consistent, and avoid repeating the article merely to add more markup."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Google Search: Article structured data",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/article"
+      },
+      {
+        "title": "Google Search: Optimizing for generative AI features",
+        "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      }
+    ]
+  }
+]

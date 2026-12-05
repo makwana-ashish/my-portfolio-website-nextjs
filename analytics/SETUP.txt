@@ -1,0 +1,101 @@
+Google Analytics and Tag Manager setup — ashishmakwana.com
+
+Site IDs
+Container: GTM-MXRRGLKB
+GA4 measurement ID: G-2VTPJ15491
+GA4 stream ID: 16483562741
+
+Architecture
+The website loads GTM only after explicit analytics consent. GA4 is configured inside that container. Do not install an additional gtag.js snippet, Google Analytics Next.js component or GTM noscript iframe. Page views are sent manually from Next.js pathname changes and deduplicated; automatic page-view collection must be disabled in the Google tag configuration and history-based enhanced measurement.
+
+Google tag
+Create a Google tag (or the equivalent Google Analytics destination in the current GTM UI) for G-2VTPJ15491.
+Use Initialization - All Pages.
+Configuration settings:
+  send_page_view = false
+  allow_google_signals = false
+  allow_ad_personalization_signals = false
+  page_location = {{DLV - page_location}}
+  page_title = {{DLV - page_title}}
+  page_referrer = {{DLV - page_referrer}}
+Require analytics_storage consent. Advertising consent remains denied by the website.
+
+Data Layer Variables
+Create Version 2 data-layer variables with the following names:
+DLV - page_location -> page_location
+DLV - page_title -> page_title
+DLV - page_referrer -> page_referrer
+DLV - page_path -> page_path
+DLV - contact_method -> contact_method
+DLV - file_name -> file_name
+DLV - file_extension -> file_extension
+DLV - link_url -> link_url
+DLV - link_domain -> link_domain
+DLV - percent_scrolled -> percent_scrolled
+
+GA4 event tags
+For each row below, use a GA4 Event tag for G-2VTPJ15491 and a Custom Event trigger matching the exact website event. Each tag should require analytics_storage and send sanitized page_location and page_title from the matching DLV variables.
+
+Website event                 GA4 event          Additional parameters
+portfolio_page_view           page_view          page_referrer, page_path
+portfolio_contact_click       contact_click      contact_method, page_path
+portfolio_file_download       file_download      file_name, file_extension, link_url, page_path
+portfolio_outbound_click      outbound_click     link_domain, page_path
+portfolio_scroll              scroll             percent_scrolled, page_path
+
+Do not forward free-form link text, mailto/tel destinations, document referrers with query strings, user IDs or form/email contents.
+Contact clicks represent intent, not a completed enquiry. Do not label them generate_lead or purchase.
+
+GA4 web-stream settings
+Turn off enhanced-measurement history-based page changes, outbound clicks, downloads, form interactions, site search and scroll for this stream: the application provides the controlled events above. Set send_page_view=false in the Google tag so its initial automatic page view is disabled too. Keep Google Signals, user-provided data and advertising personalization off. Review data-sharing and retention preferences in Admin; do not claim settings were changed until checked in the account.
+
+Optional reporting setup
+Create event-scoped custom dimensions for contact_method, page_path and link_domain if needed in reports. Mark contact_click as a key event only if an intent click is the outcome you want to count; it is not proof of a submitted message.
+
+Validation before release
+1. Run npm run test:analytics, npm run build, npm run typecheck and npm run check:export.
+2. Preview the container in Tag Assistant and check the production hostname condition.
+3. With no saved preference, no Google container or measurement should load.
+4. Decline: no Google container, Analytics requests or GA cookies.
+5. Accept: one GTM container, analytics_storage granted; all advertising consent denied.
+6. Load one public URL: exactly one page_view; navigate with Next.js links and back/forward: one per changed pathname. Hash-only changes do not count as new pages.
+7. Verify contact_click, resource file_download, outbound_click and a single 90%-scroll event per page in DebugView. Check that query/hash/email values are absent from event payloads.
+8. Withdraw from footer Analytics preferences: event dispatch stops, accessible _ga cookies expire, page reloads with Google blocked.
+9. Check GA4 Realtime receives a consented production visit after the site and container are published.
+
+Local previews
+Normal localhost previews never load Google or send measurement. For UI/event QA, build with NEXT_PUBLIC_ANALYTICS_LOCAL_DEBUG=true. That setting permits a local first-party dataLayer simulation only, with no Google script loading. Rebuild without this flag for the release artifact. The live container and GA4 receiving path cannot be verified with this simulation alone.
+
+Current completion boundary — 5 December 2026
+Published GTM container version 2: "Portfolio analytics with explicit consent" at 12:24 PM IST.
+Container GTM-MXRRGLKB, account 6435351357, container 326222262; GA4 stream 16483562741 / G-2VTPJ15491.
+GTM visibly confirmed "Version 2 is Live": 6 tags, 5 custom triggers, 10 user-defined variables and 2 settings.
+Verified the published gtm.js resource contains all five portfolio event names, the GA4 destination, consent checks, production hostname filter, sanitized DLV mappings, send_page_view=false, advertising flags=false, automatic event detection=false and user-provided data collection=false.
+The importable configuration is GTM-MXRRGLKB-portfolio-import.json; the original backup is GTM-MXRRGLKB-before-portfolio.json. Keep both local, outside the public static artifact.
+GA4: Enhanced Measurement is off for the new .com stream. Google Signals and user-provided data collection were already off. Disabled property ads personalization in all 307 regions and verified 0 of 307 allowed.
+Reviewed retention: event data 2 months, user data 14 months, reset on new activity on; left these existing values unchanged. Property-level advertising settings also apply to the older .in stream; its stream configuration was not changed.
+No new terms were accepted, no measurement secrets created, and no completed-enquiry conversion was invented.
+The website analytics export remains local and has not been deployed or pushed. Live event receipt, exact page-view counts, Tag Assistant and DebugView require deployment of the updated website and a consented production visit. A published container alone does not prove that GA4 is receiving website data.
+
+Official references
+https://developers.google.com/tag-platform/security/guides/consent?consentmode=basic
+https://developers.google.com/analytics/devguides/collection/ga4/views
+https://developers.google.com/tag-platform/tag-manager/datalayer
+https://support.google.com/tagmanager/answer/9442095?hl=en
+
+Reporting and Search Console setup — 5 December 2026
+- Submitted https://ashishmakwana.com/sitemap.xml in Search Console; Google reported "Sitemap processed successfully" with 23 discovered pages. Discovery is not confirmation of indexing.
+- Core Web Vitals reports "Not enough usage data in the last 90 days for this device type" for both mobile and desktop. No enablement switch is missing. Field-data availability depends on real Chrome usage; a fixed date for report appearance cannot be promised.
+- Search Console performance, indexing and experience overview were still processing data.
+- GA4 Realtime visibly received page_view, scroll, contact_click and outbound_click events. During the check it showed 1 active user, 8 page_view, 6 scroll, 3 contact_click and 2 outbound_click; these included owner/test activity and are not organic growth results. file_download receipt was not separately verified in this session.
+- Selected User behavior as the Reports snapshot template.
+- Created event-scoped custom dimensions Contact method (contact_method) and Outbound domain (link_domain). Allow processing time before expecting historical reporting; these definitions do not backfill old custom-dimension values.
+- Linked the verified https://ashishmakwana.com/ Search Console property to web stream 16483562741. GA4 confirmed Link created successfully. The Search Console collection was published to all and its Queries and Google organic search traffic reports appeared in navigation.
+- Saved Portfolio interactions, report ID 16483781155. Metrics: event count, total users, event count per active user. Dimensions: event name, Contact method, Outbound domain, file name, page path and screen class. Filter: ^(page_view|contact_click|file_download|outbound_click|scroll)$. No completed-lead conversion was created.
+- Report opens directly at https://analytics.google.com/analytics/web/#/a68419149p373784604/reports/explorer?params=_u..nav%3Dmaui&collectionId=10557635668&r=16483781155
+- The custom report is saved in Library and accessible through that link. Native drag-and-drop did not insert it into the Engagement navigation; the existing Life cycle collection was left unchanged.
+- Standard report date range was Last 28 days ending yesterday, excluding today's test events. Use Realtime for current activity, and allow 24–48 hours for processed reports and new custom dimensions.
+
+Campaign attribution update
+Six allowed UTM labels (source, medium, campaign, id, term, content) are included in the sanitized page_location before GTM boots and on the first measured page view. No GTM import is required when the live container uses DLV - page_location as configured. Later page views use clean URLs; GA4 owns session attribution. Labels are memory-only until consent and cleared on decline. Full reloads before acceptance do not retain labels if the new URL lacks them. Use short ASCII campaign labels (letters, numbers, spaces, underscore, hyphen, dot; max100characters). Never place personal data in campaign parameters.
+After deployment test a fresh consenting visit with ?utm_source=linkedin&utm_medium=social&utm_campaign=ergo_launch in Tag Assistant/GA4 DebugView, then inspect session source/medium and campaign after processing. Live delivery and reporting remain a post-deployment check.

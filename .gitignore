@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+
+.cache/
+
+# Local reports and account administration records
+analytics/REPORTING-LINKS.txt
+analytics/SEO-AUDIT-REVIEW.txt
+analytics/GTM-MXRRGLKB-before-portfolio.json
+CONTENT-AUDIT.txt
+.DS_Store
+_backup/
+*.log
+
+# Reproducible draft previews; retain draft content and artwork masters
+_drafts/*/index.html
+_drafts/*/globals.css
+_drafts/*/tokens.css
+_drafts/*/publication-metadata.json
