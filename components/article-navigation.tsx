@@ -38,8 +38,8 @@ export function ArticleNavigation({ items, slug }: { items: Item[]; slug: string
     <aside className="article-toc">
       <div className="article-toc-desktop"><p className="eyebrow">ON THIS PAGE</p><nav aria-label="Table of contents">{links}</nav></div>
       <details className="article-toc-mobile"><summary>On this page <span aria-hidden="true">＋</span></summary><nav aria-label="Table of contents">{links}</nav></details>
-      <a className="text-link article-plain" href={`/blog/${slug}.txt`}>Read as plain text ↗</a>
-      <div className="article-sidebar-note"><p className="eyebrow">FROM IDEA TO BUILD</p><p>Evaluating a SaaS platform?</p><a className="text-link" href="/work-with-me/">Discuss the architecture ↗</a></div>
+      <a className="text-link article-plain" href={`/blog/${slug}.txt`}>Read as plain text ↗</a>
+      <div className="article-sidebar-note"><p className="eyebrow">FROM IDEA TO BUILD</p><p>Evaluating a SaaS platform?</p><a className="text-link" href="/work-with-me/">Discuss the architecture ↗</a></div>
     </aside>
   </>;
 }

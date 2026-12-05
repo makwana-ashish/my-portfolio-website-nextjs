@@ -161,3 +161,29 @@
 .button:hover,.button:active,.blog-card-arrow:hover,.project-art:hover .round-arrow{transform:none}
 *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* Give the engagement card room before the desktop sidebar becomes cramped. */
+@media(min-width:761px) and (max-width:1000px){
+.content-layout:has(>.work-sidebar){grid-template-columns:minmax(0,1fr);gap:32px}
+.work-sidebar{position:static;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1fr);gap:20px 32px;padding:24px}
+.work-profile{align-self:start}
+.work-nav-desktop{display:none}
+.work-nav-mobile{display:block;grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);padding-top:16px}
+.work-nav-mobile summary{display:flex;justify-content:space-between;cursor:pointer;font-size:14px;font-weight:600}
+.work-nav-mobile[open] summary{margin-bottom:12px}
+.work-sidebar-action{margin:0;padding:0;border:0;align-self:center}
+}
+@media(max-width:360px){.site-header nav{gap:8px 10px}.hero h1{font-size:clamp(38px,12vw,44px)}}
+
+/* Labels wrap independently; directional icons keep a dedicated, stable slot. */
+.text-link{max-width:100%;min-width:0}
+.text-link>span[aria-hidden="true"],.button>span[aria-hidden="true"],.content-links h2 a>span{flex:0 0 auto;white-space:nowrap;line-height:1}
+.text-link>span[aria-hidden="true"]{margin-left:0}
+.blog-intro-bottom>.text-link,.section-heading>.text-link{flex-shrink:0;white-space:nowrap}
+.expertise-grid h3 a{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.expertise-grid h3 a>span:first-child{min-width:0}
+.expertise-grid h3 a>span[aria-hidden="true"]{flex:0 0 auto;font-size:20px;line-height:1}
+.content-links h2 a{align-items:baseline}
+.content-links h2 a>span{flex-shrink:0}
+.contact-bottom a{display:inline-flex;align-items:baseline;gap:10px}
+.contact-bottom a>span{flex-shrink:0;margin-left:0}
+@media(max-width:480px){.contact-bottom a{font-size:clamp(14px,4vw,19px);gap:6px}}
