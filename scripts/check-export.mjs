@@ -223,3 +223,28 @@ for (const page of pages) {
   assert.equal(heading,page.heading.replaceAll('\n',' '),'Multi-line headings need textual whitespace');
 }
 console.log('PASS: responsive image budgets, hero priority, readable headings and direct expertise discovery.');
+
+// Validate the actual raster images, not just the existence of favicon links.
+const faviconPng = await readFile(new URL('favicon-96.png',out));
+const pngMetadata = await sharp(faviconPng).metadata();
+assert.equal(pngMetadata.width,96);
+assert.equal(pngMetadata.height,96);
+const faviconIco = await readFile(new URL('favicon.ico',out));
+assert.equal(faviconIco.readUInt16LE(0),0);
+assert.equal(faviconIco.readUInt16LE(2),1);
+assert.equal(faviconIco.readUInt16LE(4),4);
+for (const [index,size] of [16,32,48,96].entries()) {
+  const offset=6+index*16;
+  assert.equal(faviconIco[offset],size);
+  assert.equal(faviconIco[offset+1],size);
+  const length=faviconIco.readUInt32LE(offset+8),start=faviconIco.readUInt32LE(offset+12);
+  assert.ok(start+length<=faviconIco.length);
+  const image=await sharp(faviconIco.subarray(start,start+length)).metadata();
+  assert.equal(image.width,size);
+  assert.equal(image.height,size);
+}
+for (const path of ['', 'blog/', ...pages.map(p=>`${p.path}/`), ...posts.map(p=>`blog/${p.slug}/`)]) {
+  const html=await readFile(new URL(`${path}index.html`,out),'utf8');
+  assert.ok(/<link rel="icon" href="\/favicon-96\.png"[^>]*sizes="96x96"/.test(html),`Missing raster favicon: /${path}`);
+}
+console.log('PASS: 96px PNG and valid 16/32/48/96px ICO images, with raster favicon discovery across all pages.');

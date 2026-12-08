@@ -23,10 +23,25 @@ await sharp(new URL('portrait.png',dir).pathname).resize(128,128).webp({quality:
 
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" rx="105" fill="${colors['accent']}"/><text x="58" y="334" font-family="Arial" font-size="260" font-weight="bold" letter-spacing="-24" fill="${colors['paper']}">am</text><circle cx="430" cy="324" r="20" fill="${colors['accent-soft']}"/></svg>`;
 await writeFile(new URL('icon.svg', dir), icon);
-for (const [name, size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512]]) await sharp(Buffer.from(icon)).resize(size,size).png().toFile(new URL(name,dir).pathname);
-const png = await sharp(Buffer.from(icon)).resize(32,32).png().toBuffer();
-const ico = Buffer.alloc(22); ico.writeUInt16LE(1,2); ico.writeUInt16LE(1,4); ico[6]=32;ico[7]=32;ico.writeUInt16LE(1,10);ico.writeUInt16LE(32,12);ico.writeUInt32LE(png.length,14);ico.writeUInt32LE(22,18);
-await writeFile(new URL('favicon.ico',dir),Buffer.concat([ico,png]));
+for (const [name, size] of [['favicon-96.png',96],['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512]]) await sharp(Buffer.from(icon)).resize(size,size).png().toFile(new URL(name,dir).pathname);
+// Include several raster sizes so legacy clients and search crawlers have a suitable image.
+const faviconSizes = [16, 32, 48, 96];
+const faviconImages = await Promise.all(faviconSizes.map(size => sharp(Buffer.from(icon)).resize(size,size).png().toBuffer()));
+const icoHeader = Buffer.alloc(6 + 16 * faviconSizes.length);
+icoHeader.writeUInt16LE(1,2);
+icoHeader.writeUInt16LE(faviconSizes.length,4);
+let imageOffset = icoHeader.length;
+for (const [index, size] of faviconSizes.entries()) {
+  const entryOffset = 6 + index * 16;
+  icoHeader[entryOffset] = size;
+  icoHeader[entryOffset + 1] = size;
+  icoHeader.writeUInt16LE(1,entryOffset + 4);
+  icoHeader.writeUInt16LE(32,entryOffset + 6);
+  icoHeader.writeUInt32LE(faviconImages[index].length,entryOffset + 8);
+  icoHeader.writeUInt32LE(imageOffset,entryOffset + 12);
+  imageOffset += faviconImages[index].length;
+}
+await writeFile(new URL('favicon.ico',dir),Buffer.concat([icoHeader,...faviconImages]));
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="${colors['paper']}"/><rect width="22" height="630" fill="${colors['accent']}"/><text x="80" y="105" font-family="Arial" font-size="25" fill="${colors['accent']}">ASHISH MAKWANA / CO-FOUNDER &amp; CTO</text><text x="80" y="245" font-family="Arial" font-size="76" fill="${colors['ink']}">Good products.</text><text x="80" y="335" font-family="Arial" font-size="76" fill="${colors['ink']}">Strong systems.</text><text x="80" y="430" font-family="Georgia" font-style="italic" font-size="82" fill="${colors['accent']}">People first.</text><text x="82" y="555" font-family="Arial" font-size="23" fill="${colors['muted']}">SaaS · Cloud · AI</text><text x="850" y="555" font-family="Arial" font-size="21" fill="${colors['muted']}">ashishmakwana.com</text></svg>`;
 await sharp(Buffer.from(og)).png().toFile(new URL('og-image.png',dir).pathname);
 // Reflect the newest recorded editorial change, never the time this build ran.
