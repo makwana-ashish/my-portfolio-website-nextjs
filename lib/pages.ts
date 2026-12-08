@@ -14,7 +14,7 @@ export type ContentPage = {
 };
 export const pages: ContentPage[] = [
   {
-    path: 'about', updatedAt: '2026-12-05', title: 'About Ashish Makwana — CTO & engineer', description: 'SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.', label: 'THE PERSON BEHIND THE PRODUCTS', heading: 'Engineer at heart.\nPeople at the centre.', type: 'AboutPage',
+    path: 'about', updatedAt: '2026-12-08', title: 'About Ashish Makwana — CTO & engineer', description: 'SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.', label: 'THE PERSON BEHIND THE PRODUCTS', heading: 'Engineer at heart.\nPeople at the centre.', type: 'AboutPage',
     answer: 'As Co-Founder and CTO at Whitestork Software, I lead product architecture and engineering teams. Based in Ahmedabad, India, I work across SaaS platforms, real-time systems, AWS infrastructure and applied AI.',
     sections: [
       { title: 'From engineering to technical leadership', paragraphs: ['I architect, code and lead teams across the full stack. My work brings together Node.js, TypeScript, NestJS, Angular, AWS and applied AI, with an emphasis on systems that teams can understand and maintain.', 'At Whitestork Software, I lead SaaS and enterprise product architecture, cross-functional teams and the company’s AI development practice. The work spans clients across India, UAE, USA and Europe.'] },

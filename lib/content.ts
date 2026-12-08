@@ -1,7 +1,7 @@
 import { identity } from './identity.ts';
 export const site = {
   url: identity.site,
-  updatedAt: '2026-12-05',
+  updatedAt: '2026-12-08',
   name: identity.name,
   title: 'Ashish Makwana | Co-Founder & CTO · SaaS, Cloud & AI',
   description: 'Ashish Makwana, Co-Founder & CTO in Ahmedabad. Building SaaS platforms, cloud systems and AI products at Whitestork Software.',

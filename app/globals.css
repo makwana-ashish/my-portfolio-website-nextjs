@@ -229,3 +229,15 @@
 .blog-breadcrumbs{padding-top:28px;margin-bottom:0}
 .blog-breadcrumbs+.blog-intro{padding-top:38px}
 @media(max-width:760px){.blog-breadcrumbs{padding-top:22px}.blog-breadcrumbs+.blog-intro{padding-top:28px}}
+
+/* Compact profile facts, using the existing Ink & Clay tokens. */
+.identity-panel{margin-top:36px;padding:28px 32px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.identity-panel h2{font-size:22px;line-height:1.3;letter-spacing:-.4px;margin:0 0 22px;font-weight:500}
+.identity-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin:0}
+.identity-facts>div{min-width:0}
+.identity-facts dt{font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:6px}
+.identity-facts dd{font-size:15px;line-height:1.65;color:var(--text);margin:0;overflow-wrap:anywhere}
+.identity-facts ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin:0}
+.identity-facts a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
+.identity-facts a:hover{text-decoration-color:var(--accent);color:var(--accent-strong)}
+@media(max-width:767px){.identity-panel{margin-top:28px;padding:24px}.identity-facts{grid-template-columns:1fr;gap:20px}.identity-panel h2{font-size:21px}}
