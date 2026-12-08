@@ -1,5 +1,6 @@
 export const site = {
   url: 'https://ashishmakwana.com',
+  updatedAt: '2026-12-05',
   name: 'Ashish Makwana',
   title: 'Ashish Makwana | Co-Founder & CTO · SaaS, Cloud & AI',
   description: 'Ashish Makwana, Co-Founder & CTO in Ahmedabad. Building SaaS platforms, cloud systems and AI products at Whitestork Software.',

@@ -159,5 +159,6 @@
       "href": "/resources/architecture-decision-template/",
       "description": "Document the hosting choice and conditions for revisiting it."
     }
-  ]
+  ],
+  "updatedAt": "2026-12-05"
 }

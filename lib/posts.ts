@@ -2,7 +2,7 @@ import ergoPost from '../content/amazon-ergo-bedrock-saas-evaluation.json' with 
 import mentalHealthPost from '../content/white-label-mental-health-platform.json' with { type: 'json' };
 export type Post = {
   slug: string; title: string; description: string; category: string;
-  published: string; updated: string; draft: boolean; takeaway: string;
+  published: string; updated: string; updatedAt?: string; draft: boolean; takeaway: string;
   sections: { id: string; title: string; tocLabel?: string; paragraphs: string[]; markdown?: string; bullets?: string[]; code?: string }[];
   faqs: { question: string; answer: string }[];
   socialImage?: string;
@@ -23,3 +23,6 @@ export function displayDate(date: string) { return new Intl.DateTimeFormat('en',
 export function postText(post: Post) {
   return `# ${post.title}\n\nBy Ashish Makwana\nPublished: ${post.published}\nUpdated: ${post.updated}\n\n${post.description}\n\n## Key takeaway\n${post.takeaway}\n\n${post.sections.map(s => `## ${s.title}\n\n${s.paragraphs.join('\n\n')}${s.markdown ? '\n' + s.markdown : ''}\n${s.bullets ? '\n' + s.bullets.map(b => '- ' + b).join('\n') + '\n' : ''}${s.code ? '\n```\n' + s.code + '\n```\n' : ''}`).join('\n')}\n## Questions and answers\n${post.faqs.map(f => `### ${f.question}\n${f.answer}`).join('\n\n')}\n\n## References\n${post.sources.map(s => `- [${s.title}](${s.url})`).join('\n')}\n${post.links ? '\n## Related resources\n' + post.links.map(l => `- [${l.title}](${l.href})`).join('\n') : ''}\n`;
 }
+
+// Meaningful blog-index navigation update; never derived from build time.
+export const blogIndex = { updatedAt: '2026-12-08' };
