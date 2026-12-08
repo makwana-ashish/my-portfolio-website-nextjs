@@ -1,3 +1,4 @@
+import { identity } from './identity.ts';
 import saasGuide from '../content/guide-saas-architecture.json' with { type: 'json' };
 import publishingGuide from '../content/guide-static-publishing.json' with { type: 'json' };
 export type ContentPage = {
@@ -15,7 +16,7 @@ export type ContentPage = {
 export const pages: ContentPage[] = [
   {
     path: 'about', updatedAt: '2026-12-08', title: 'About Ashish Makwana — CTO & engineer', description: 'SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.', label: 'THE PERSON BEHIND THE PRODUCTS', heading: 'Engineer at heart.\nPeople at the centre.', type: 'AboutPage',
-    answer: 'As Co-Founder and CTO at Whitestork Software, I lead product architecture and engineering teams. Based in Ahmedabad, India, I work across SaaS platforms, real-time systems, AWS infrastructure and applied AI.',
+    answer: `As ${identity.role.replace(' & ', ' and ')} at ${identity.company}, I lead product architecture and engineering teams. Based in ${identity.city}, ${identity.country}, I work across SaaS platforms, real-time systems, AWS infrastructure and applied AI.`,
     sections: [
       { title: 'From engineering to technical leadership', paragraphs: ['I architect, code and lead teams across the full stack. My work brings together Node.js, TypeScript, NestJS, Angular, AWS and applied AI, with an emphasis on systems that teams can understand and maintain.', 'At Whitestork Software, I lead SaaS and enterprise product architecture, cross-functional teams and the company’s AI development practice. The work spans clients across India, UAE, USA and Europe.'] },
       { title: 'Where I have built', paragraphs: ['I co-founded Whitestork Software in February 2024. Before that, I was a Senior Lead Software Engineer at Velt from August 2023 to January 2024, building real-time collaboration features using Pub/Sub, TypeScript and AWS.', 'From November 2022 to July 2023, I worked as a Senior Lead Software Engineer at Corgee, building SaaS infrastructure, CI/CD and Kubernetes while leading distributed teams. Velt is associated with YC W22; Corgee with Techstars ’22.'] },
