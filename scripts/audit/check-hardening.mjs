@@ -9,6 +9,12 @@ for(const route of routes){
  const html=await readFile(new URL(route==='/'?'index.html':route.slice(1)+'index.html',out),'utf8');
  const graphs=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1])['@graph']??[]);
  const person=graphs.find(n=>n['@type']==='Person'&&n['@id']===site.url+'/#person');
+ assert.ok(person,route+' shared Person ID');
+ assert.equal(person.mainEntityOfPage,site.url+'/about/');
+ assert.equal(person.hasOccupation?.name,'Chief Technology Officer');
+ assert.ok(person.sameAs.every(url=>new URL(url).protocol==='https:'));
+ assert.equal(new Set(person.sameAs).size,person.sameAs.length);
+ if(route==='/about/')assert.ok(graphs.some(node=>node['@type']==='AboutPage'&&node.mainEntity?.['@id']===person['@id']));
  assert.equal(person?.worksFor?.['@id'],`${site.company}/#organization`,route);
  assert.ok(graphs.some(n=>n['@type']==='Organization'&&n['@id']===person.worksFor['@id']),route);
  if(route==='/blog/'){assert.ok(html.includes('aria-label="Breadcrumb"'));assert.ok(graphs.some(n=>n['@type']==='BreadcrumbList'));}

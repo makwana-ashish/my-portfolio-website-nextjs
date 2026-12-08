@@ -1,13 +1,14 @@
+import { identity } from './identity.ts';
 export const site = {
-  url: 'https://ashishmakwana.com',
+  url: identity.site,
   updatedAt: '2026-12-05',
-  name: 'Ashish Makwana',
+  name: identity.name,
   title: 'Ashish Makwana | Co-Founder & CTO · SaaS, Cloud & AI',
   description: 'Ashish Makwana, Co-Founder & CTO in Ahmedabad. Building SaaS platforms, cloud systems and AI products at Whitestork Software.',
-  email: 'ashish@whitestorksoft.com',
-  linkedin: 'https://www.linkedin.com/in/ashishhmakwana/',
-  github: 'https://github.com/makwana-ashish',
-  company: 'https://www.whitestorksoft.com',
+  email: identity.email,
+  linkedin: identity.profiles[0].url,
+  github: identity.profiles[1].url,
+  company: identity.companyUrl,
 };
 export const projects = [
   { name: 'Negotio AI', category: '01 / AI & TRAVEL', slug: 'negotio-ai', description: 'Less searching. More going.', detail: 'An AI travel management platform for automated bookings, itinerary building and personalised recommendations.', tags: ['AI workflows', 'Travel technology'], mark: 'n', style: 'travel' },
