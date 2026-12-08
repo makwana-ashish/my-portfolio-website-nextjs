@@ -190,7 +190,7 @@ console.log('PASS: IndexNow ownership key is included in the static export.');
 for (const path of ['', 'blog/', ...pages.map(p=>`${p.path}/`), ...posts.map(p=>`blog/${p.slug}/`)]) {
   const pageHtml = await readFile(new URL(`${path}index.html`, out), 'utf8');
   const documentTitle = pageHtml.match(/<title>(.*?)<\/title>/s)?.[1] ?? '';
-  assert.equal(documentTitle.split(site.name).length - 1, 1, `Author branding should appear once in title: /${path}`);
+  assert.equal(documentTitle.split(site.name).length - 1, posts.some(p => path === `blog/${p.slug}/`) ? 0 : 1, `Author branding should appear once in title: /${path}`);
 }
 for (const file of ['404.html', '404/index.html', '_not-found/index.html']) {
   const errorHtml = await readFile(new URL(file, out), 'utf8');
@@ -199,7 +199,7 @@ for (const file of ['404.html', '404/index.html', '_not-found/index.html']) {
   assert.ok(!/<meta[^>]+property="og:url"/.test(errorHtml), `404 must not inherit homepage social URL: ${file}`);
   assert.ok(/name="robots" content="[^"]*noindex/.test(errorHtml), `404 must remain noindex: ${file}`);
 }
-console.log('PASS: page titles name the author once; 404 metadata has no homepage canonical or social URL.');
+console.log('PASS: approved article titles omit the author suffix; other titles name the author once; 404 metadata has no homepage canonical or social URL.');
 
 const portraitTag = [...html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]).find(tag=>tag.includes('src="/images/portrait-480.webp"'));
 assert.ok(portraitTag && /fetchpriority="high"/i.test(portraitTag) && portraitTag.includes('loading="eager"'), 'Portrait must be eager and high priority');

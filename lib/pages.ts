@@ -40,7 +40,7 @@ export const pages: ContentPage[] = [
     links: [{ title: 'Email me', href: 'mailto:ashish@whitestorksoft.com', description: 'ashish@whitestorksoft.com' }, { title: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/ashishhmakwana/', description: 'Professional background and conversations.' }, { title: 'GitHub', href: 'https://github.com/makwana-ashish', description: 'Code and engineering activity.' }, { title: 'Whitestork Software', href: 'https://www.whitestorksoft.com', description: 'Company services and product case studies.' }],
   },
   {
-    path: 'expertise', updatedAt: '2026-12-05', title: 'Expertise — SaaS, AI, cloud & engineering leadership', description: 'Explore Ashish Makwana’s expertise in SaaS architecture, applied AI, cloud infrastructure and technical leadership, with practical considerations for product teams.', label: 'STRATEGY WITH SLEEVES ROLLED UP', heading: 'The foundations.\nAnd the way forward.', type: 'CollectionPage',
+    path: 'expertise', updatedAt: '2026-12-05', title: 'SaaS, AI, Cloud & Engineering Expertise', description: 'Explore Ashish Makwana’s expertise in SaaS architecture, applied AI, cloud infrastructure and technical leadership, with practical considerations for product teams.', label: 'STRATEGY WITH SLEEVES ROLLED UP', heading: 'The foundations.\nAnd the way forward.', type: 'CollectionPage',
     answer: 'My work connects product architecture, cloud operations, applied AI and engineering leadership. These areas belong together: the architecture needs a delivery team, and the product needs a system that can be operated and improved.',
     sections: [{ title: 'Begin with the constraint', paragraphs: ['A technology choice is useful when it resolves a specific constraint. The questions below outline how I frame architecture, AI, infrastructure and team decisions, rather than prescribing a stack for every project.'] }],
     links: [
@@ -74,7 +74,7 @@ const expertisePages = [
   ], related: '/about/' },
 ];
 for (const e of expertisePages) pages.push({ path: `expertise/${e.slug}`, updatedAt: '2026-12-05', title: `${e.name} — Ashish Makwana`, description: e.description, label: 'EXPERTISE / ' + e.name.toUpperCase(), heading: e.heading, type: 'WebPage', answer: e.answer, sections: e.sections, links: [{ title: 'Discuss your technical challenge', href: '/work-with-me/', description: 'A practical starting point for a product conversation.' }, { title: 'Related reading', href: e.related, description: 'Explore the background and connected work.' }, { title: 'All expertise', href: '/expertise/', description: 'Architecture, AI, cloud and leadership.' }] });
-pages.push({ path: 'case-studies', updatedAt: '2026-12-05', title: 'Work — SaaS, AI & Cloud Projects at Whitestork Software', description: 'Explore selected Whitestork Software products across AI travel, sports booking, wellness and commerce, with product context and links to the company case studies.', label: 'SELECTED WORK', heading: 'Different products.\nThe same care.', type: 'CollectionPage', answer: 'Explore products from Whitestork Software across AI travel workflows, sports booking, wellness apps and commerce. Each project covers the product, its capabilities and technology.', sections: [], links: [
+pages.push({ path: 'case-studies', updatedAt: '2026-12-05', title: 'Case Studies: SaaS, AI & Cloud Projects', description: 'Explore selected Whitestork Software products across AI travel, sports booking, wellness and commerce, with product context and links to the company case studies.', label: 'SELECTED WORK', heading: 'Different products.\nThe same care.', type: 'CollectionPage', answer: 'Explore products from Whitestork Software across AI travel workflows, sports booking, wellness apps and commerce. Each project covers the product, its capabilities and technology.', sections: [], links: [
   { title: 'Negotio AI', href: '/case-studies/negotio-ai/', description: 'AI-assisted travel planning and booking.' }, { title: 'PlayPal', href: '/case-studies/playpal/', description: 'Sports facility booking and community.' }, { title: 'BreathState', href: '/case-studies/breathstate/', description: 'Guided breathwork across mobile and Apple Watch.' }, { title: 'Pixies Garden', href: '/case-studies/pixies-garden/', description: 'Connected e-commerce growth and automation.' },
 ] });
 const cases = [
@@ -191,7 +191,7 @@ for(const guide of [saasGuide,publishingGuide]) {
   pages[index]=guide as ContentPage;
 }
 Object.assign(byPath('guides'), {
-  title: 'Engineering Guides: SaaS Architecture & Static Publishing',
+  title: 'Engineering Guides: SaaS & Static Publishing',
   description: 'Practical field guides for planning a SaaS platform and publishing with Next.js. Worked examples, decision tables, AI boundaries and release checklists.',
   label: 'THE ENGINEERING FIELD GUIDES',
   heading: 'Decisions that matter.\nGuides you can use.',
@@ -204,17 +204,17 @@ const unpublishedBlogPaths = new Set(['/blog/tenant-boundaries-before-database-d
 for (const page of pages) page.links = page.links.filter(link => !unpublishedBlogPaths.has(link.href));
 // Descriptive titles and contextual reading paths; project scope remains company-attributed.
 const expertiseTitles: Record<string,string> = {
-  'saas-architecture':'SaaS Architecture: Multi-Tenancy, APIs & Product Boundaries',
+  'saas-architecture':'SaaS Architecture: Multi-Tenancy & APIs',
   'ai-integration':'AI Integration for SaaS: LLMs, RAG & Agents',
   'cloud-infrastructure':'Cloud Infrastructure for SaaS: AWS & CI/CD',
-  'engineering-leadership':'Engineering Leadership: Technical Strategy & Team Ownership',
+  'engineering-leadership':'Engineering Leadership & Technical Strategy',
 };
 for (const [slug,title] of Object.entries(expertiseTitles)) byPath(`expertise/${slug}`).title=title;
 const projectTitles: Record<string,string> = {
-  'negotio-ai':'Negotio AI: Travel Planning & Booking Workflows',
-  'playpal':'PlayPal: Sports Facility Booking & Venue Management',
-  'breathstate':'BreathState: Breathwork Apps for Mobile & Apple Watch',
-  'pixies-garden':'Pixies Garden: Shopify & Marketplace Commerce',
+  'negotio-ai':'Negotio AI: AI Travel Planning & Booking',
+  'playpal':'PlayPal: Sports Booking & Venue Management',
+  'breathstate':'BreathState: Breathwork for Mobile & Apple Watch',
+  'pixies-garden':'Pixies Garden: Shopify E-commerce Growth',
 };
 for (const [slug,title] of Object.entries(projectTitles)) byPath(`case-studies/${slug}`).title=title;
 function addReading(path: string, href: string, title: string, description: string) {

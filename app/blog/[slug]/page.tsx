@@ -14,7 +14,7 @@ export function generateStaticParams() { return posts.map(p => ({ slug: p.slug }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPost((await params).slug); if (!p) notFound();
   const url = `/blog/${p.slug}/`; const image = `/blog/${p.slug}.png`;
-  return { title: p.title, description: p.description, alternates: { canonical: url, types: { 'text/plain': `/blog/${p.slug}.txt`, 'application/rss+xml': '/feed.xml' } },
+  return { title: { absolute: p.title }, description: p.description, alternates: { canonical: url, types: { 'text/plain': `/blog/${p.slug}.txt`, 'application/rss+xml': '/feed.xml' } },
     openGraph: { type: 'article', title: p.title, description: p.description, url, siteName: site.name, publishedTime: `${p.published}T00:00:00+05:30`, modifiedTime: `${p.updated}T00:00:00+05:30`, authors: [site.url], section: p.category, images: [{ url: image, width: 1200, height: 630, alt: p.title }] },
     twitter: { card: 'summary_large_image', title: p.title, description: p.description, images: [image] },
   };

@@ -1,6 +1,6 @@
 {
   "path": "guides/static-publishing",
-  "title": "Next.js Static Publishing: GitHub Pages, SEO & AI Discovery",
+  "title": "Next.js Static Publishing: GitHub Pages & SEO",
   "description": "Build a reliable Next.js publishing workflow for GitHub Pages: route generation, metadata, AI discovery, release checks, deployment boundaries and rollback.",
   "label": "FIELD GUIDE / STATIC PUBLISHING",
   "heading": "Publish with purpose.\nRelease with evidence.",

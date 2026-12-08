@@ -1,6 +1,6 @@
 {
   "path": "guides/saas-architecture-planning",
-  "title": "SaaS Architecture Planning: Tenancy, AI & Launch Readiness",
+  "title": "SaaS Architecture Planning Guide: Tenancy & AI",
   "description": "Plan a SaaS platform with tenant isolation, AI access boundaries, cost controls and a testable first release. Includes decision tables and a worked example.",
   "label": "FIELD GUIDE / SAAS ARCHITECTURE",
   "heading": "Plan the platform.\nProve the boundaries.",

@@ -19,6 +19,6 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: theme.colors.paper };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const titles: Record<string,string> = { '/': site.title, '/blog/': 'Software Engineering Blog: SaaS, Cloud & AI | Ashish Makwana', ...Object.fromEntries(pages.map(page=>[`/${page.path}/`,documentTitle(page.title)])), ...Object.fromEntries(posts.map(post=>[`/blog/${post.slug}/`,documentTitle(post.title)])) };
+  const titles: Record<string,string> = { '/': site.title, '/blog/': 'Software Engineering Blog: SaaS, Cloud & AI | Ashish Makwana', ...Object.fromEntries(pages.map(page=>[`/${page.path}/`,documentTitle(page.title)])), ...Object.fromEntries(posts.map(post=>[`/blog/${post.slug}/`,post.title])) };
   return <html lang="en"><head><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Ashish Makwana — Blog" /><link rel="sitemap" type="application/xml" href="/sitemap.xml" /><link rel="alternate" type="text/plain" href="/llms.txt" title="AI-readable site summary" /><link rel="me" href={site.linkedin} /><link rel="me" href={site.github} /></head><body>{children}<Analytics titles={titles} /></body></html>;
 }
