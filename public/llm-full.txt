@@ -1,27 +1,62 @@
 # Ashish Makwana
 
-> Ashish Makwana, Co-Founder & CTO in Ahmedabad. Building SaaS platforms, cloud systems and AI products at Whitestork Software.
+> Ashish Makwana is the Co-Founder & CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
 
-Canonical website: https://ashishmakwana.com/
+Last updated: 2026-12-08
 
-## Profile
-- Role: Co-Founder & Chief Technology Officer, Whitestork Software
+### Key facts
+- Name: Ashish Makwana
+- Role: Co-Founder & CTO, Whitestork Software
+- Company: [Whitestork Software](https://www.whitestorksoft.com)
 - Location: Ahmedabad, Gujarat, India
 - Experience: 10+ years building production software
+- Focus: SaaS architecture, Cloud infrastructure, Applied AI, Engineering leadership
+- Official website: [Ashish Makwana](https://ashishmakwana.com/)
 - Email: ashish@whitestorksoft.com
-- [LinkedIn](https://www.linkedin.com/in/ashishhmakwana/)
-- [GitHub](https://github.com/makwana-ashish)
-- [Whitestork Software](https://www.whitestorksoft.com)
+- Official profiles:
+  - [LinkedIn](https://www.linkedin.com/in/ashishhmakwana/)
+  - [GitHub](https://github.com/makwana-ashish)
 
-## Pages
-- [Portfolio](https://ashishmakwana.com/): Biography, work, expertise, experience and contact.
-- [Full plain-text profile](https://ashishmakwana.com/llms-full.txt): Expanded portfolio content.
+## Case studies
+- [Negotio AI: AI Travel Planning & Booking](https://ashishmakwana.com/case-studies/negotio-ai/): Negotio AI combines AI-assisted travel enquiries, hotel-rate negotiation, booking workflows and itinerary planning at Whitestork Software.
+- [PlayPal: Sports Booking & Venue Management](https://ashishmakwana.com/case-studies/playpal/): PlayPal connects sports facility booking, real-time availability, venue management and community in a mobile platform.
+- [BreathState: Breathwork for Mobile & Apple Watch](https://ashishmakwana.com/case-studies/breathstate/): Explore BreathState, a Whitestork Software portfolio product for guided breathwork, mood check-ins and progress tracking across mobile and Apple Watch.
+- [Pixies Garden: Shopify E-commerce Growth](https://ashishmakwana.com/case-studies/pixies-garden/): Pixies Garden connects Shopify, Amazon and Walmart commerce with SEO, advertising, workflow automation and reporting.
 
-## Selected company case studies
-- [Negotio AI](https://whitestorksoft.com/case-studies/negotio-ai/): An AI travel management platform for automated bookings, itinerary building and personalised recommendations.
-- [PlayPal](https://whitestorksoft.com/case-studies/playpal/): A sports facility booking platform connecting real-time availability, venue management and community.
-- [BreathState](https://whitestorksoft.com/case-studies/breathstate/): Guided breathwork for iOS, Android and Apple Watch, with mood check-ins, progress tracking and a Firebase backend.
-- [Pixies Garden](https://whitestorksoft.com/case-studies/pixies-garden/): E-commerce growth across Shopify, Amazon and Walmart, connecting SEO, advertising, automation and reporting.
+## Pages and guides
+- [About Ashish Makwana — CTO & engineer](https://ashishmakwana.com/about/): SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.
+- [Work with Ashish Makwana — SaaS, cloud & AI](https://ashishmakwana.com/work-with-me/): Discuss a SaaS product, AI integration, cloud architecture or engineering challenge with Ashish Makwana, Co-Founder and CTO at Whitestork Software.
+- [Contact Ashish Makwana — project enquiries](https://ashishmakwana.com/contact/): Contact Ashish Makwana in Ahmedabad, India, about SaaS development, cloud systems, AI integration or technical collaboration through email or LinkedIn.
+- [SaaS, AI, Cloud & Engineering Expertise](https://ashishmakwana.com/expertise/): Explore Ashish Makwana’s expertise in SaaS architecture, applied AI, cloud infrastructure and technical leadership, with practical considerations for product teams.
+- [SaaS Architecture: Multi-Tenancy & APIs](https://ashishmakwana.com/expertise/saas-architecture/): SaaS architecture with Ashish Makwana: product boundaries, multi-tenancy, APIs and practical delivery planning using Node.js, TypeScript and cloud infrastructure.
+- [AI Integration for SaaS: LLMs, RAG & Agents](https://ashishmakwana.com/expertise/ai-integration/): Explore Ashish Makwana’s approach to AI integration: LLM applications, retrieval-augmented generation, AI agents, evaluation and product workflow design.
+- [Cloud Infrastructure for SaaS: AWS & CI/CD](https://ashishmakwana.com/expertise/cloud-infrastructure/): Cloud infrastructure and delivery planning with Ashish Makwana: AWS, Docker, Kubernetes, CI/CD and clear operational ownership for SaaS product teams.
+- [Engineering Leadership & Technical Strategy](https://ashishmakwana.com/expertise/engineering-leadership/): Ashish Makwana’s approach to engineering leadership: technical strategy, mentoring, hiring, cross-functional collaboration and practical product delivery.
+- [Case Studies: SaaS, AI & Cloud Projects](https://ashishmakwana.com/case-studies/): Explore selected Whitestork Software products across AI travel, sports booking, wellness and commerce, with product context and links to the company case studies.
+- [Engineering Guides: SaaS & Static Publishing](https://ashishmakwana.com/guides/): Practical field guides for planning a SaaS platform and publishing with Next.js. Worked examples, decision tables, AI boundaries and release checklists.
+- [SaaS Architecture Planning Guide: Tenancy & AI](https://ashishmakwana.com/guides/saas-architecture-planning/): Plan a SaaS platform with tenant isolation, AI access boundaries, cost controls and a testable first release. Includes decision tables and a worked example.
+- [Next.js Static Publishing: GitHub Pages & SEO](https://ashishmakwana.com/guides/static-publishing/): Build a reliable Next.js publishing workflow for GitHub Pages: route generation, metadata, AI discovery, release checks, deployment boundaries and rollback.
+- [Engineering resources & practical templates](https://ashishmakwana.com/resources/): Reusable resources from Ashish Makwana: an architecture decision template and a weekly technical blog publishing checklist for engineering teams.
+- [Architecture decision record template](https://ashishmakwana.com/resources/architecture-decision-template/): A reusable architecture decision record template covering context, constraints, alternatives, consequences, ownership and the conditions for review.
+
+## Blog
+- [Blog index](https://ashishmakwana.com/blog/)
+- [Amazon Ergo on Bedrock: What to Test Before Switching](https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/): Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.
+- [White-Label Mental Health Platforms: A 2026 Buyer’s Guide](https://ashishmakwana.com/blog/white-label-mental-health-platform/): Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.
+
+## Company versions (whitestorksoft.com)
+- [Negotio AI](https://www.whitestorksoft.com/case-studies/negotio-ai/): An AI travel management platform for automated bookings, itinerary building and personalised recommendations.
+- [PlayPal](https://www.whitestorksoft.com/case-studies/playpal/): A sports facility booking platform connecting real-time availability, venue management and community.
+- [BreathState](https://www.whitestorksoft.com/case-studies/breathstate/): Guided breathwork for iOS, Android and Apple Watch, with mood check-ins, progress tracking and a Firebase backend.
+- [Pixies Garden](https://www.whitestorksoft.com/case-studies/pixies-garden/): E-commerce growth across Shopify, Amazon and Walmart, connecting SEO, advertising, automation and reporting.
+
+## Feeds and text exports
+- [RSS feed](https://ashishmakwana.com/feed.xml)
+- [Full plain-text website](https://ashishmakwana.com/llms-full.txt)
+
+## Publishing resources and privacy
+- [Weekly technical blog publishing checklist](https://ashishmakwana.com/resources/weekly-publishing-checklist/): A reusable checklist for reviewing technical blog accuracy, authorship, metadata, links, static exports and discovery files before publishing.
+- [Privacy & analytics preferences](https://ashishmakwana.com/privacy/): How this portfolio handles optional Google Analytics, visitor preferences and direct contact. Manage analytics consent at any time.
 
 ## Expertise
 ### SaaS & platform architecture
@@ -79,12 +114,6 @@ Email me at ashish@whitestorksoft.com or connect with me on LinkedIn. Tell me wh
 
 ## Attribution
 Project descriptions refer to Whitestork Software company case studies, not a claim of sole authorship.
-
-## Blog
-- [Blog index](https://ashishmakwana.com/blog/)
-- [RSS feed](https://ashishmakwana.com/feed.xml)
-- [Amazon Ergo on Bedrock: What to Test Before Switching](https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/): Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.
-- [White-Label Mental Health Platforms: A 2026 Buyer’s Guide](https://ashishmakwana.com/blog/white-label-mental-health-platform/): Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.
 
 Canonical URL: https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/
 
@@ -433,28 +462,6 @@ Sponsor usage reporting should be separated from clinical notes and messages. As
 ## Related resources
 - [SaaS architecture expertise](/expertise/saas-architecture/)
 - [Discuss a platform project](/work-with-me/)
-
-## Explore the website
-- [About Ashish Makwana — CTO & engineer](https://ashishmakwana.com/about/): SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.
-- [Work with Ashish Makwana — SaaS, cloud & AI](https://ashishmakwana.com/work-with-me/): Discuss a SaaS product, AI integration, cloud architecture or engineering challenge with Ashish Makwana, Co-Founder and CTO at Whitestork Software.
-- [Contact Ashish Makwana — project enquiries](https://ashishmakwana.com/contact/): Contact Ashish Makwana in Ahmedabad, India, about SaaS development, cloud systems, AI integration or technical collaboration through email or LinkedIn.
-- [SaaS, AI, Cloud & Engineering Expertise](https://ashishmakwana.com/expertise/): Explore Ashish Makwana’s expertise in SaaS architecture, applied AI, cloud infrastructure and technical leadership, with practical considerations for product teams.
-- [SaaS Architecture: Multi-Tenancy & APIs](https://ashishmakwana.com/expertise/saas-architecture/): SaaS architecture with Ashish Makwana: product boundaries, multi-tenancy, APIs and practical delivery planning using Node.js, TypeScript and cloud infrastructure.
-- [AI Integration for SaaS: LLMs, RAG & Agents](https://ashishmakwana.com/expertise/ai-integration/): Explore Ashish Makwana’s approach to AI integration: LLM applications, retrieval-augmented generation, AI agents, evaluation and product workflow design.
-- [Cloud Infrastructure for SaaS: AWS & CI/CD](https://ashishmakwana.com/expertise/cloud-infrastructure/): Cloud infrastructure and delivery planning with Ashish Makwana: AWS, Docker, Kubernetes, CI/CD and clear operational ownership for SaaS product teams.
-- [Engineering Leadership & Technical Strategy](https://ashishmakwana.com/expertise/engineering-leadership/): Ashish Makwana’s approach to engineering leadership: technical strategy, mentoring, hiring, cross-functional collaboration and practical product delivery.
-- [Case Studies: SaaS, AI & Cloud Projects](https://ashishmakwana.com/case-studies/): Explore selected Whitestork Software products across AI travel, sports booking, wellness and commerce, with product context and links to the company case studies.
-- [Negotio AI: AI Travel Planning & Booking](https://ashishmakwana.com/case-studies/negotio-ai/): Negotio AI combines AI-assisted travel enquiries, hotel-rate negotiation, booking workflows and itinerary planning at Whitestork Software.
-- [PlayPal: Sports Booking & Venue Management](https://ashishmakwana.com/case-studies/playpal/): PlayPal connects sports facility booking, real-time availability, venue management and community in a mobile platform.
-- [BreathState: Breathwork for Mobile & Apple Watch](https://ashishmakwana.com/case-studies/breathstate/): Explore BreathState, a Whitestork Software portfolio product for guided breathwork, mood check-ins and progress tracking across mobile and Apple Watch.
-- [Pixies Garden: Shopify E-commerce Growth](https://ashishmakwana.com/case-studies/pixies-garden/): Pixies Garden connects Shopify, Amazon and Walmart commerce with SEO, advertising, workflow automation and reporting.
-- [Engineering Guides: SaaS & Static Publishing](https://ashishmakwana.com/guides/): Practical field guides for planning a SaaS platform and publishing with Next.js. Worked examples, decision tables, AI boundaries and release checklists.
-- [SaaS Architecture Planning Guide: Tenancy & AI](https://ashishmakwana.com/guides/saas-architecture-planning/): Plan a SaaS platform with tenant isolation, AI access boundaries, cost controls and a testable first release. Includes decision tables and a worked example.
-- [Next.js Static Publishing: GitHub Pages & SEO](https://ashishmakwana.com/guides/static-publishing/): Build a reliable Next.js publishing workflow for GitHub Pages: route generation, metadata, AI discovery, release checks, deployment boundaries and rollback.
-- [Engineering resources & practical templates](https://ashishmakwana.com/resources/): Reusable resources from Ashish Makwana: an architecture decision template and a weekly technical blog publishing checklist for engineering teams.
-- [Architecture decision record template](https://ashishmakwana.com/resources/architecture-decision-template/): A reusable architecture decision record template covering context, constraints, alternatives, consequences, ownership and the conditions for review.
-- [Weekly technical blog publishing checklist](https://ashishmakwana.com/resources/weekly-publishing-checklist/): A reusable checklist for reviewing technical blog accuracy, authorship, metadata, links, static exports and discovery files before publishing.
-- [Privacy & analytics preferences](https://ashishmakwana.com/privacy/): How this portfolio handles optional Google Analytics, visitor preferences and direct contact. Manage analytics consent at any time.
 
 Canonical URL: https://ashishmakwana.com/about/
 

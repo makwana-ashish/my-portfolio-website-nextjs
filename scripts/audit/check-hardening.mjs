@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {pages} from '../../lib/pages.ts';
 import {posts,blogIndex} from '../../lib/posts.ts';
 import {site} from '../../lib/content.ts';
+import {identity,identityDescription} from '../../lib/identity.ts';
+import {access} from 'node:fs/promises';
 const out=new URL('../../out/',import.meta.url);
 const routes=['/','/blog/',...pages.map(p=>`/${p.path}/`),...posts.map(p=>`/blog/${p.slug}/`)];
 for(const route of routes){
@@ -47,3 +49,34 @@ for(const row of titleTable.split('\n').filter(line=>line.startsWith('| /'))){
  }
 }
 console.log('PASS: all 15 approved document titles and matching unbranded social titles.');
+
+const discovery=await readFile(new URL('llms.txt',out),'utf8');
+const fullDiscovery=await readFile(new URL('llms-full.txt',out),'utf8');
+assert.ok(discovery.startsWith(`# ${identity.name}\n\n> ${identityDescription}`));
+assert.ok(fullDiscovery.startsWith(discovery));
+const expectedDate=[identity.updatedAt,site.updatedAt,blogIndex.updatedAt,...pages.map(p=>p.updatedAt),...posts.map(p=>p.updatedAt)].filter(Boolean).sort().at(-1);
+assert.ok(discovery.includes(`Last updated: ${expectedDate}`));
+const urls=[...discovery.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m=>m[1]);
+assert.equal(new Set(urls).size,urls.length,'Duplicate discovery link');
+assert.ok(!discovery.includes('github.io'));
+const canonicalUrls=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]));
+for(const url of urls){
+ const parsed=new URL(url);
+ if(parsed.origin!==site.url)continue;
+ if(parsed.pathname==='/'||parsed.pathname.endsWith('/'))assert.ok(canonicalUrls.has(url),'Page absent from sitemap: '+url);
+ else {assert.ok(['/feed.xml','/llms-full.txt'].includes(parsed.pathname),'Unexpected non-page discovery URL');await access(new URL(parsed.pathname.slice(1),out));}
+}
+for(const p of pages)assert.ok(urls.includes(`${site.url}/${p.path}/`),'Missing discovery page '+p.path);
+assert.ok(discovery.indexOf('## Case studies')<discovery.indexOf('## Company versions'));
+const robots=await readFile(new URL('robots.txt',out),'utf8');
+assert.ok(!/^Host:/mi.test(robots));
+assert.ok(robots.includes('User-Agent: *')&&robots.includes('Allow: /')&&robots.includes(`Sitemap: ${site.url}/sitemap.xml`));
+const aboutHtml=await readFile(new URL('about/index.html',out),'utf8');
+assert.ok(aboutHtml.includes('aria-label="At a glance"'));
+assert.ok(!aboutHtml.includes(`<p>${identityDescription}</p>`),'Keep visible biography first-person');
+for(const p of pages.filter(p=>/^(expertise|case-studies)\//.test(p.path))){
+ const html=await readFile(new URL(p.path+'/index.html',out),'utf8');
+ assert.ok(p.answer.trim(),'Missing answer-first summary '+p.path);
+ assert.ok(html.includes('class="content-answer"'),'Missing answer-first rendering '+p.path);
+}
+console.log('PASS: identity facts, editorial discovery date, unique canonical discovery links, feed/text assets, permissive robots and existing answer-first summaries.');
