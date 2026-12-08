@@ -1,6 +1,6 @@
 # Ashish Makwana
 
-> Ashish Makwana is the Co-Founder & CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
+> Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
 
 Last updated: 2026-12-08
 
@@ -54,6 +54,6 @@ Last updated: 2026-12-08
 - [RSS feed](https://ashishmakwana.com/feed.xml)
 - [Full plain-text website](https://ashishmakwana.com/llms-full.txt)
 
-## Publishing resources and privacy
+## Optional
 - [Weekly technical blog publishing checklist](https://ashishmakwana.com/resources/weekly-publishing-checklist/): A reusable checklist for reviewing technical blog accuracy, authorship, metadata, links, static exports and discovery files before publishing.
 - [Privacy & analytics preferences](https://ashishmakwana.com/privacy/): How this portfolio handles optional Google Analytics, visitor preferences and direct contact. Manage analytics consent at any time.

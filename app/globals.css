@@ -241,3 +241,10 @@
 .identity-facts a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
 .identity-facts a:hover{text-decoration-color:var(--accent);color:var(--accent-strong)}
 @media(max-width:767px){.identity-panel{margin-top:28px;padding:24px}.identity-facts{grid-template-columns:1fr;gap:20px}.identity-panel h2{font-size:21px}}
+
+.identity-definition{font-size:16px;line-height:1.85;color:var(--text);max-width:760px;margin:0 0 20px}
+.content-hero .takeaway{margin:0 0 24px;padding:22px 26px}
+.content-hero .takeaway p:last-child{font-size:16px;line-height:1.75;color:var(--text)}
+.takeaway .eyebrow{text-transform:uppercase}
+.home-identity{margin-bottom:36px}
+@media(max-width:767px){.content-hero .takeaway{padding:20px}.identity-definition{font-size:15px}}

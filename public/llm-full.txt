@@ -1,6 +1,6 @@
 # Ashish Makwana
 
-> Ashish Makwana is the Co-Founder & CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
+> Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
 
 Last updated: 2026-12-08
 
@@ -54,7 +54,7 @@ Last updated: 2026-12-08
 - [RSS feed](https://ashishmakwana.com/feed.xml)
 - [Full plain-text website](https://ashishmakwana.com/llms-full.txt)
 
-## Publishing resources and privacy
+## Optional
 - [Weekly technical blog publishing checklist](https://ashishmakwana.com/resources/weekly-publishing-checklist/): A reusable checklist for reviewing technical blog accuracy, authorship, metadata, links, static exports and discovery files before publishing.
 - [Privacy & analytics preferences](https://ashishmakwana.com/privacy/): How this portfolio handles optional Google Analytics, visitor preferences and direct contact. Manage analytics consent at any time.
 
@@ -469,6 +469,8 @@ Canonical URL: https://ashishmakwana.com/about/
 
 SaaS architecture, cloud systems and engineering leadership with Ashish Makwana, Co-Founder and CTO at Whitestork Software in Ahmedabad.
 
+Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
+
 ## Overview
 As Co-Founder and CTO at Whitestork Software, I lead product architecture and engineering teams. Based in Ahmedabad, India, I work across SaaS platforms, real-time systems, AWS infrastructure and applied AI.
 
@@ -632,6 +634,9 @@ SaaS architecture with Ashish Makwana: product boundaries, multi-tenancy, APIs a
 ## Overview
 SaaS architecture starts with the product’s users, data and access boundaries. My focus is on maintainable APIs, explicit ownership and a delivery plan that fits the team and current stage of the product.
 
+## Key takeaway
+Start SaaS architecture with users, data and access boundaries, then plan maintainable APIs and clear ownership.
+
 ## Start with the shape of the product
 Identify who uses the system, what belongs to each customer and which operations cross customer boundaries. Document the expected user journeys before splitting the system into services.
 
@@ -676,6 +681,9 @@ Explore Ashish Makwana’s approach to AI integration: LLM applications, retriev
 
 ## Overview
 AI integration should begin with a defined user task, a measurable quality target and clear data boundaries. I focus on LLM applications, retrieval-augmented generation and agents where they can support a useful product workflow.
+
+## Key takeaway
+Begin AI integration with a defined user task, measurable quality targets and clear data boundaries.
 
 ## Define the task before choosing the model
 Describe the input, expected output and what a good answer looks like. Decide which mistakes are acceptable, which need human review and which mean the workflow should stop.
@@ -722,6 +730,9 @@ Cloud infrastructure and delivery planning with Ashish Makwana: AWS, Docker, Kub
 ## Overview
 Cloud infrastructure needs to support both delivery and day-to-day operations. My background includes AWS, Docker, Kubernetes and CI/CD, with an emphasis on understandable deployment paths and clear ownership.
 
+## Key takeaway
+Cloud infrastructure should support delivery and daily operations through understandable deployment paths and clear ownership.
+
 ## Map the operating requirements
 Start with what the application needs to do and how the team will support it. Discuss release frequency, access, dependencies, expected availability and recovery needs before deciding on a deployment platform.
 
@@ -764,6 +775,9 @@ Ashish Makwana’s approach to engineering leadership: technical strategy, mento
 
 ## Overview
 Engineering leadership connects technical choices to product goals and gives teams the context to own their work. My experience spans distributed teams, cross-functional delivery and hands-on architecture.
+
+## Key takeaway
+Connect technical decisions to product goals and give teams the context to own their work.
 
 ## Give decisions a shared context
 Explain the product goal, the constraint and the tradeoff behind a decision. A team can make better local choices when it understands why the work matters and which assumptions are still uncertain.
@@ -831,6 +845,9 @@ Negotio AI combines AI-assisted travel enquiries, hotel-rate negotiation, bookin
 ## Overview
 Negotio AI is an AI travel management platform for automated bookings, itinerary building and personalised recommendations. Travel teams can manage planning and booking workflows in one platform.
 
+## Key takeaway
+Negotio AI connects AI-assisted travel enquiries, hotel-rate negotiation, booking workflows and itinerary planning at Whitestork Software.
+
 ## Product context
 Travel planning can involve separate booking searches, itinerary changes and recommendations. Negotio AI connects travel enquiries, booking searches and itinerary planning.
 
@@ -873,6 +890,9 @@ PlayPal connects sports facility booking, real-time availability, venue manageme
 ## Overview
 PlayPal is a sports facility booking platform that connects real-time availability, venue management and an in-app community. Players can find availability while venue teams manage bookings.
 
+## Key takeaway
+PlayPal connects sports facility booking, real-time availability, venue management and an in-app community.
+
 ## Product context
 A sports booking product needs to help players find a suitable place to play while supporting the people who manage that venue. PlayPal combines booking and venue functions with a community experience.
 
@@ -909,6 +929,9 @@ Explore BreathState, a Whitestork Software portfolio product for guided breathwo
 
 ## Overview
 BreathState is a guided breathwork app for iOS, Android and Apple Watch. It combines mood check-ins and progress tracking with a Firebase backend.
+
+## Key takeaway
+BreathState combines guided breathwork, mood check-ins and progress tracking across mobile and Apple Watch.
 
 ## Product context
 BreathState brings guided breathing to phone and watch, with mood check-ins, custom routines and progress tracking.
@@ -948,6 +971,9 @@ Pixies Garden connects Shopify, Amazon and Walmart commerce with SEO, advertisin
 
 ## Overview
 The Pixies Garden engagement at Whitestork Software connects e-commerce operations across Shopify, Amazon and Walmart with SEO, advertising, automation and reporting.
+
+## Key takeaway
+Pixies Garden connects Shopify, Amazon and Walmart commerce with SEO, advertising, automation and reporting.
 
 ## Product context
 The engagement spans a Shopify storefront, Amazon and Walmart marketplaces, Google and Meta advertising, SEO and reporting.

@@ -1,5 +1,5 @@
 // Confirmed identity facts shared by public copy, structured data and discovery files.
-export const identity = {
+const facts = {
   name: 'Ashish Makwana',
   role: 'Co-Founder & CTO',
   jobTitle: 'Co-Founder & Chief Technology Officer',
@@ -21,6 +21,7 @@ export const identity = {
   // Editorial date of the confirmed facts, never replaced by a build timestamp.
   updatedAt: '2026-12-08',
 } as const;
+export const identity = { ...facts, definition: `${facts.name} is the Co-Founder and CTO of ${facts.company}, based in ${facts.city}, ${facts.country}, where he leads SaaS, cloud and applied-AI product engineering.` } as const;
 export const personId = `${identity.site}/#person`;
-export const identityDescription = `${identity.name} is the ${identity.role} of ${identity.company}, based in ${identity.city}, ${identity.country}, where he leads SaaS, cloud and applied-AI product engineering.`;
+export const identityDescription = identity.definition;
 export const identityProfiles = identity.profiles.map(profile => profile.url);

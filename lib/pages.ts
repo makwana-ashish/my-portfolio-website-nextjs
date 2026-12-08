@@ -2,7 +2,7 @@ import { identity } from './identity.ts';
 import saasGuide from '../content/guide-saas-architecture.json' with { type: 'json' };
 import publishingGuide from '../content/guide-static-publishing.json' with { type: 'json' };
 export type ContentPage = {
-  path: string; updatedAt?: string; title: string; description: string; label: string; heading: string; answer: string;
+  path: string; updatedAt?: string; title: string; description: string; label: string; heading: string; answer: string; summary?: string;
   type: 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'WebPage';
   sections: { id?: string; title: string; paragraphs: string[]; markdown?: string; bullets?: string[] }[];
   links: { title: string; href: string; description: string }[];
@@ -241,6 +241,23 @@ addReading('expertise/ai-integration','/blog/amazon-ergo-bedrock-saas-evaluation
 addReading('expertise/cloud-infrastructure','/blog/amazon-ergo-bedrock-saas-evaluation/','Review Ergo deployment boundaries','Managed inference, cross-Region routing and the operating responsibilities of self-hosting.');
 addReading('guides/saas-architecture-planning','/blog/amazon-ergo-bedrock-saas-evaluation/','Evaluate a model before switching','Apply a concrete SaaS workflow, acceptance rubric and adoption checklist.');
 
-export function pageText(page: ContentPage) { return `# ${page.title}\n\n${page.description}\n\n## Overview\n${page.answer}\n\n${page.sections.map(s => `## ${s.title}\n${s.paragraphs.join('\n\n')}${s.markdown ? '\n\n'+s.markdown : ''}\n${s.bullets?.map(b=>'- '+b).join('\n') ?? ''}`).join('\n\n')}\n${page.faqs?.map(f=>`## ${f.question}\n${f.answer}`).join('\n\n') ?? ''}\n${page.source ? `Source: [${page.source.title}](${page.source.href})` : ''}\n${page.references ? '\n## References\n'+page.references.map(r=>`- [${r.title}](${r.href})`).join('\n') : ''}\n`; }
+// Condensed exclusively from the existing introductions/descriptions; no new results or role claims.
+const pageSummaries: Record<string, string> = {
+  'expertise/saas-architecture': 'Start SaaS architecture with users, data and access boundaries, then plan maintainable APIs and clear ownership.',
+  'expertise/ai-integration': 'Begin AI integration with a defined user task, measurable quality targets and clear data boundaries.',
+  'expertise/cloud-infrastructure': 'Cloud infrastructure should support delivery and daily operations through understandable deployment paths and clear ownership.',
+  'expertise/engineering-leadership': 'Connect technical decisions to product goals and give teams the context to own their work.',
+  'case-studies/negotio-ai': 'Negotio AI connects AI-assisted travel enquiries, hotel-rate negotiation, booking workflows and itinerary planning at Whitestork Software.',
+  'case-studies/playpal': 'PlayPal connects sports facility booking, real-time availability, venue management and an in-app community.',
+  'case-studies/breathstate': 'BreathState combines guided breathwork, mood check-ins and progress tracking across mobile and Apple Watch.',
+  'case-studies/pixies-garden': 'Pixies Garden connects Shopify, Amazon and Walmart commerce with SEO, advertising, automation and reporting.',
+};
+for (const [path, summary] of Object.entries(pageSummaries)) {
+  const page = byPath(path);
+  page.summary = summary;
+  page.updatedAt = '2026-12-08';
+}
+
+export function pageText(page: ContentPage) { return `# ${page.title}\n\n${page.description}\n\n${page.path === 'about' ? identity.definition+'\n\n' : ''}## Overview\n${page.answer}${page.summary ? '\n\n## Key takeaway\n'+page.summary : ''}\n\n${page.sections.map(s => `## ${s.title}\n${s.paragraphs.join('\n\n')}${s.markdown ? '\n\n'+s.markdown : ''}\n${s.bullets?.map(b=>'- '+b).join('\n') ?? ''}`).join('\n\n')}\n${page.faqs?.map(f=>`## ${f.question}\n${f.answer}`).join('\n\n') ?? ''}\n${page.source ? `Source: [${page.source.title}](${page.source.href})` : ''}\n${page.references ? '\n## References\n'+page.references.map(r=>`- [${r.title}](${r.href})`).join('\n') : ''}\n`; }
 
 export function guideReadingMinutes(page: ContentPage) { return Math.max(1,Math.ceil(pageText(page).split(/\s+/).length/200)); }

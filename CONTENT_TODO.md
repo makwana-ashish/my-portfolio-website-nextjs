@@ -27,3 +27,7 @@ No new content needed to satisfy a word count. Reuse verified role/contribution 
 ## Blog
 
 Keep current primary sources and honest analysis labels. New hands-on results require a reproducible method, measured outputs and limitations before being described as a test. Do not present launch claims as independent results.
+
+## Answer-first takeaway review — December 8, 2026
+
+All four expertise detail pages and four case studies have a summary condensed from their existing introduction or description. None required an empty summary or a new factual claim. The project evidence questions above remain open; takeaway text adds no results, metrics or individual contribution claims.

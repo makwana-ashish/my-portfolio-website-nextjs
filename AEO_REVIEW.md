@@ -1,4 +1,74 @@
-# AEO entity and discovery review
+# AEO completion review — December 8, 2026
+
+Current branch: `aeo-entity`. The five explicit completion requests supersede the initial checkpoint decisions preserved below. No merge, push, deployment, release-folder sync or IndexNow submission.
+
+Implemented: a plain-body third-person identity.definition paragraph directly after the About H1; the existing first-person introduction is unchanged. Home renders IdentityFacts immediately after the hero without the definition. Four expertise details and four case studies render a condensed summary through the same KeyTakeaway server component as blog posts. All summaries use existing intro/description content, so none were left empty; CONTENT_TODO.md records that outcome. Existing factual evidence questions remain open. The requested eleven-agent robots allow group and llms.txt Optional heading are included. Both llm aliases match their llms counterparts.
+
+Validation: production build, TypeScript, export checks, entity/discovery assertions, approved title checks, 11 analytics tests and 26 theme contrast pairs pass. All ten changed-layout routes (Home, About and eight detail pages) were checked at 375px and 1280px with no horizontal overflow. About and representative project screenshots were visually inspected. No H1, slug or existing introduction text was changed. Summary-page editorial dates now record December 8.
+
+## First three elements after the About H1 (document order)
+
+1. `<p class="identity-definition">`: Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
+2. `<p class="content-answer">`: As Co-Founder and CTO at Whitestork Software, I lead product architecture and engineering teams. Based in Ahmedabad, India, I work across SaaS platforms, real-time systems, AWS infrastructure and applied AI.
+3. `<picture class="about-portrait">`: Portrait image element.
+
+## Homepage section order
+
+- Ashish Makwana · Co-Founder & CTO Good products. Strong systems. People first. (`hero wrap`)
+- At a glance (`identity-panel wrap home-identity`)
+- Ideas, brought to life. (`work`)
+- Engineer at heart.Leader by practice. (`about`)
+- SaaS, cloud & AI.From architecture to delivery. (`expertise`)
+- Built on experience. (`experience`)
+- Good questions.Straight answers. (`faq`)
+- A few useful ideas.For the next decision. (`section wrap home-notebook`)
+- Let’s build what’s next. (`contact`)
+
+The credentials strip remains between the facts panel and Work; it is a div, not a section.
+
+## Takeaway pages
+
+- /expertise/saas-architecture/
+- /expertise/ai-integration/
+- /expertise/cloud-infrastructure/
+- /expertise/engineering-leadership/
+- /case-studies/negotio-ai/
+- /case-studies/playpal/
+- /case-studies/breathstate/
+- /case-studies/pixies-garden/
+
+## Complete exported robots.txt
+
+```text
+User-Agent: *
+Allow: /
+
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: bingbot
+Allow: /
+
+Sitemap: https://ashishmakwana.com/sitemap.xml
+```
+
+## Local screenshots
+
+- [About 375px](/tmp/aeo-complete-about-375.png)
+- [About 1280px](/tmp/aeo-complete-about-1280.png)
+- [Home 375px](/tmp/aeo-complete-home-375.png)
+- [Project 375px](/tmp/aeo-complete-project-375.png)
+
+---
+
+# Initial checkpoint — historical (superseded below)
 
 Branch: `aeo-entity`, based on source `main` at `4375f00`. No push, merge, release-folder sync, deployment or IndexNow submission.
 

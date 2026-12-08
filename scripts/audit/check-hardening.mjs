@@ -73,10 +73,18 @@ assert.ok(!/^Host:/mi.test(robots));
 assert.ok(robots.includes('User-Agent: *')&&robots.includes('Allow: /')&&robots.includes(`Sitemap: ${site.url}/sitemap.xml`));
 const aboutHtml=await readFile(new URL('about/index.html',out),'utf8');
 assert.ok(aboutHtml.includes('aria-label="At a glance"'));
-assert.ok(!aboutHtml.includes(`<p>${identityDescription}</p>`),'Keep visible biography first-person');
+assert.ok(aboutHtml.includes('class="identity-definition"'));
+const definitionMatch=aboutHtml.match(/<h1>.*?<\/h1><p class="identity-definition">(.*?)<\/p><p class="content-answer">/s);
+assert.equal(definitionMatch?.[1],identity.definition);
+const homeHtml=await readFile(new URL('index.html',out),'utf8');
+assert.ok(homeHtml.includes('aria-label="At a glance"'));
+assert.ok(!homeHtml.includes('class="identity-definition"'));
+assert.ok(discovery.includes('## Optional'));
+for(const agent of ['OAI-SearchBot','ChatGPT-User','GPTBot','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Google-Extended','Applebot-Extended','bingbot'])assert.ok(robots.includes(`User-Agent: ${agent}`));
 for(const p of pages.filter(p=>/^(expertise|case-studies)\//.test(p.path))){
  const html=await readFile(new URL(p.path+'/index.html',out),'utf8');
- assert.ok(p.answer.trim(),'Missing answer-first summary '+p.path);
+ assert.ok(p.summary?.trim(),'Missing condensed summary '+p.path);
+ assert.ok(html.includes('aria-label="Key takeaway"'),'Missing shared takeaway box '+p.path);
  assert.ok(html.includes('class="content-answer"'),'Missing answer-first rendering '+p.path);
 }
-console.log('PASS: identity facts, editorial discovery date, unique canonical discovery links, feed/text assets, permissive robots and existing answer-first summaries.');
+console.log('PASS: identity facts, editorial discovery date, unique canonical discovery links, feed/text assets, permissive robots visible About definition, home facts and eight shared takeaway boxes.');

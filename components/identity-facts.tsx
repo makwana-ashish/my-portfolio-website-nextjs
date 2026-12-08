@@ -1,8 +1,8 @@
 import { identity } from '@/lib/identity';
 
-// Server-rendered facts preserve the personal site's first-person editorial voice.
-export function IdentityFacts() {
-  return <section className="identity-panel" aria-labelledby="identity-facts-heading">
+// Server-rendered facts shared by the About page and homepage.
+export function IdentityFacts({ className = '' }: { className?: string }) {
+  return <section className={`identity-panel ${className}`.trim()} aria-labelledby="identity-facts-heading">
     <h2 id="identity-facts-heading">At a glance</h2>
     <dl className="identity-facts" aria-label="At a glance">
       <div><dt>Role</dt><dd>{identity.role}</dd></div>
