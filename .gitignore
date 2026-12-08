@@ -21,3 +21,6 @@ _drafts/*/index.html
 _drafts/*/globals.css
 _drafts/*/tokens.css
 _drafts/*/publication-metadata.json
+
+# Reproducible local audit outputs
+audit-results/
