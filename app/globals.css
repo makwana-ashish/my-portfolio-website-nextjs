@@ -225,3 +225,7 @@
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.contact-signal>a:hover .contact-signal-art{transform:translate(4px,-4px)}}
 @media(max-width:760px){.contact-signal>a{grid-template-columns:minmax(0,1fr) 64px;gap:14px}.contact h2.contact-signal{font-size:clamp(38px,9.5vw,68px);letter-spacing:-1.5px}}
 @media(prefers-reduced-motion:reduce){.signal-node{transform:translate(112px,-112px)}.contact-signal-art{transition:none}}
+
+.blog-breadcrumbs{padding-top:28px;margin-bottom:0}
+.blog-breadcrumbs+.blog-intro{padding-top:38px}
+@media(max-width:760px){.blog-breadcrumbs{padding-top:22px}.blog-breadcrumbs+.blog-intro{padding-top:28px}}
