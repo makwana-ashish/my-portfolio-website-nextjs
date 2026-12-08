@@ -1,3 +1,4 @@
+import { personEntity, organizationEntity, websiteEntity } from '@/lib/entities';
 import { ContactSignal } from '@/components/contact-signal';
 import { Portrait } from '@/components/portrait';
 import { posts, displayDate, readingMinutes } from '@/lib/posts';
@@ -6,10 +7,10 @@ import { site, projects, expertise, experience, faqs } from '@/lib/content';
 const Arrow = () => <span aria-hidden="true">↗</span>;
 export default function Home() {
   const graph = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, inLanguage: 'en', publisher: { '@id': `${site.url}/#person` } },
+    websiteEntity(),
     { '@type': 'ProfilePage', '@id': `${site.url}/#profile`, url: `${site.url}/`, name: site.title, description: site.description, isPartOf: { '@id': `${site.url}/#website` }, mainEntity: { '@id': `${site.url}/#person` } },
-    { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: site.url, jobTitle: 'Co-Founder & Chief Technology Officer', description: site.description, image: `${site.url}/images/portrait-800.webp`, sameAs: [site.linkedin, site.github], email: `mailto:${site.email}`, worksFor: { '@id': `${site.company}/#organization` }, address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Shree Swami Vivekananda College' }, knowsAbout: ['SaaS architecture', 'Node.js', 'TypeScript', 'AWS', 'Microservices', 'LLM applications', 'Retrieval-augmented generation', 'AI agents', 'Engineering leadership'] },
-    { '@type': 'Organization', '@id': `${site.company}/#organization`, name: 'Whitestork Software', url: site.company, founder: { '@id': `${site.url}/#person` } },
+    personEntity(),
+    organizationEntity(),
     { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   ] };
   return <BlogShell>
