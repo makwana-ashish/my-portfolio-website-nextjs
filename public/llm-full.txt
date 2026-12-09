@@ -160,9 +160,9 @@ The [official server guide](https://modelcontextprotocol.io/docs/2026-07-28/lear
 - **Resources:** read-only context the application loads, such as a project brief.
 - **Prompts:** reusable templates the user selects, such as a weekly-status workflow.
 
-**What this means for you:** keep your permissions and expose selected capabilities to assistants acting for the customer.
+**What this means for you:** Your MCP server decides what an AI can see and do. Treat it like a new product surface, not a side project.
 
-## MCP vs API
+## MCP vs API: does an MCP server replace your REST API?
 
 
 **No. An MCP server sits on top of your existing API or service layer.** Your API serves developers who write code. Your MCP server serves AI models that decide at runtime which action to take.
@@ -185,7 +185,7 @@ Protocol statelessness does not make your application stateless. Tenant permissi
 
 **What this means for you:** keep your API. Build the MCP server as a thin, well-designed layer that calls your existing service code.
 
-## Do you need one?
+## Does your SaaS need an MCP server? (5-question checklist)
 
 
 **You need one when customers want your product inside their AI workflows and you can name clear jobs for an agent to do.** Answer these five questions honestly:
@@ -199,13 +199,10 @@ Protocol statelessness does not make your application stateless. Tenant permissi
 
 > ✅ **Rule of thumb:** 3+ yes answers, start a read-only pilot. 1–2, talk to customers first. 0, wait. Whatever your score, question 4—permissions—has to be a yes before you ship.
 
-
-Before shipping, prove that every tool respects the same user, tenant and project permissions as the product.
-
-## Architecture
+## Architecture: thin API wrapper vs task-shaped tools
 
 
-**Design tools around user tasks, not around your endpoints.** A one-to-one copy of your API can create too many overlapping choices; test a smaller task-shaped catalog against it.
+**Design tools around user tasks, not around your endpoints.**
 
 A large catalog consumes more context and creates overlapping choices. Similar names such as `get_task`, `get_task_by_id` and `get_tasks_v2` make selection harder. Return only the fields needed for the task, then measure whether the smaller catalog improves completion.
 
@@ -255,7 +252,7 @@ Start with task-shaped tools. Add resources for project context and prompts for 
 
 Use the [authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security guide](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) to review token handling and integration threats.
 
-## How to build it
+## How to build an MCP server for your SaaS
 
 
 **Start with a small set of user jobs and a working permission model.** Then build the narrowest integration that completes those jobs:
@@ -271,6 +268,8 @@ Use the [authorization specification](https://modelcontextprotocol.io/specificat
 ### One Planwell tool in TypeScript
 
 The [SDK’s HTTP guide](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md) uses a per-request factory. Authentication middleware verifies the bearer token before handing its result to the MCP handler:
+
+**Requires `@modelcontextprotocol/server` 2.1 or later.** The [2.1 changelog](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/packages/server/CHANGELOG.md#210) records the addition of `scopeChallenge`.
 
 ```typescript
 import { createMcpHandler, McpServer, requireScopes } from '@modelcontextprotocol/server';
@@ -307,15 +306,15 @@ Mount verified authentication and host/origin checks before `handler.fetch`; the
 
 **For planning, allow 2–4 weeks for a read-only pilot when the API and identity provider are ready.** Write actions and production controls expand the scope.
 
-The estimates below assume one full-time backend engineer at 40 hours a week, a small tool catalog and existing per-user permissions. They are planning allowances, not delivery averages or quotes; QA and security review are additional.
+These are illustrative planning assumptions, not historical project ranges: one backend engineer at 40 hours a week, a small tool catalog and existing permissions. Budget QA and security review separately.
 
-| Scope | Engineering effort | Calendar allowance | Engineering cost at an illustrative $75/hour |
+| Scope | Engineering effort | Calendar allowance | Engineering cost calculation |
 |---|---|---|---|
-| Read-only pilot: about five tools, OAuth and client tests | 80–160 hours | 2–4 weeks | $6,000–$12,000 |
-| Read/write release: adds scoped writes, approvals and retry safety | 160–320 hours total | 4–8 weeks total | $12,000–$24,000 total |
-| Production rollout: adds operational hardening and remediation | 320–480 hours total | 8–12 weeks total | $24,000–$36,000 total |
+| Read-only pilot: about five tools, OAuth and client tests | 80–160 hours | 2–4 weeks | 80–160 × your hourly rate |
+| Read/write release: adds scoped writes, approvals and retry safety | 160–320 hours total | 4–8 weeks total | 160–320 × your hourly rate |
+| Production rollout: adds operational hardening and remediation | 320–480 hours total | 8–12 weeks total | 320–480 × your hourly rate |
 
-Rows are cumulative alternatives, not phases to add together. Replace $75 with your own rate, then budget QA, security review, hosting and maintenance separately. Permission redesign, enterprise sign-in or extensive client compatibility work can exceed these allowances.
+Each row is the total for that scope. Don't add the rows together. Use your own engineering rate, then add QA, security review, hosting and maintenance. Permission redesign, enterprise sign-in or extensive client compatibility work can exceed these allowances.
 
 MCP’s [minimum twelve-month deprecation window](https://blog.modelcontextprotocol.io/posts/2026-07-28/) helps upgrade planning. Keep time for spec, SDK and client checks after launch.
 
@@ -355,7 +354,7 @@ For most SaaS products, remote. A remote server runs over Streamable HTTP at one
 It can be, when the integration enforces OAuth, token audience checks, tenant membership and resource permissions. Add narrow scopes, controlled writes, redacted audit logs and rate limits. Treat tool output as possible prompt injection; protocol support alone does not make an application secure.
 
 ### How long does it take to build an MCP server?
-It depends on scope and on how ready your API and permissions already are. A read-only pilot with a handful of tools is the fastest path, because it skips write permissions and confirmation flows. Production builds take longer, since they add tenant isolation, audit logging, rate limits and a security review. Most of the time goes into auth and testing, not into the tool code.
+Plan for about 2–4 weeks for a read-only pilot with about five tools, if your API and sign-in system are ready. For a production rollout with write actions, allow 8–12 weeks under the same planning assumptions. Permission redesign, enterprise sign-in and wider client testing can take longer.
 
 ### Do I need an MCP server if I already have a public API?
 Yes, if customers need your product inside supported AI workflows. Your API remains the foundation for developers. An MCP layer makes selected capabilities discoverable to AI clients while your service layer continues to enforce permissions, business rules and data boundaries.

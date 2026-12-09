@@ -22,9 +22,12 @@ export function getBlogPosts() {
     : posts;
 }
 export function getPost(slug: string) { return getBlogPosts().find(post => post.slug === slug); }
-export function readingMinutes(post: Post) {
+export function articleWordCount(post: Post) {
   const text = [post.takeaway, ...post.sections.flatMap(s => [s.title, ...s.paragraphs, s.markdown ?? '', ...(s.bullets ?? []), s.code ?? '']), ...post.faqs.flatMap(f => [f.question, f.answer])].join(' ');
-  return Math.max(1, Math.ceil(text.split(/\s+/).length / 200));
+  return text.trim().split(/\s+/).length;
+}
+export function readingMinutes(post: Post) {
+  return Math.max(1, Math.ceil(articleWordCount(post) / 200));
 }
 export function displayDate(date: string) { return new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`)); }
 export function postText(post: Post) {

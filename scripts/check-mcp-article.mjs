@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
-import { posts, readingMinutes } from '../lib/posts.ts';
+import { posts, readingMinutes, articleWordCount } from '../lib/posts.ts';
 import { articleSchema } from '../lib/article-schema.ts';
 const post=posts.find(p=>p.slug==='mcp-server-for-saas');
 assert.ok(post&&!post.draft);
@@ -20,16 +20,26 @@ assert.deepEqual(schema,articleSchema(post));
 const faq=schema['@graph'].find(n=>n['@type']==='FAQPage');
 assert.deepEqual(faq.mainEntity.map(q=>({question:q.name,answer:q.acceptedAnswer.text})),post.faqs);
 for(const item of post.faqs)assert.ok(html.includes(`<p>${escape(item.answer)}</p>`),'Visible FAQ differs from schema');
-assert.equal(schema['@graph'].find(n=>n['@type']==='BlogPosting').timeRequired,'PT12M');
+const article=schema['@graph'].find(n=>n['@type']==='BlogPosting');
+assert.equal(article.timeRequired,'PT12M');
+assert.equal(article.wordCount,articleWordCount(post));
+assert.ok(article.dateModified.startsWith('2026-12-09'));
+assert.ok(html.includes('property="og:url" content="https://ashishmakwana.com/blog/mcp-server-for-saas/"'));
+assert.ok(html.includes(`<p class="article-deck">${escape(post.description)}</p>`));
 const meta=JSON.parse(await readFile(new URL('mcp-server-for-saas.seo.json',directory),'utf8'));
 assert.equal(meta.readingTime,'12 min read');assert.equal(meta.metaDescription,post.description);
+assert.equal(meta.wordCount,articleWordCount(post));
+assert.equal(meta.dateModified,'2026-12-09');
+assert.equal(meta.openGraph['og:url'],'https://ashishmakwana.com/blog/mcp-server-for-saas/');
 assert.deepEqual(JSON.parse(await readFile(new URL('mcp-server-for-saas.schema.json',directory),'utf8')),schema);
 await access(new URL('blog/mcp-server-for-saas.png',out));
 assert.ok(html.includes('property="og:image" content="https://ashishmakwana.com/blog/mcp-server-for-saas.png"'));
-for(const s of post.sections){assert.equal(s.tocLabel,s.title);assert.ok(html.includes(`id="${s.id}"`));}
+for(const s of post.sections){assert.ok(html.includes(`id="${s.id}"`));assert.ok(html.includes(`<h2>${escape(s.title)}</h2>`));assert.ok(html.includes(escape(s.tocLabel??s.title)));}
 const sample=post.sections.find(s=>s.id==='how-to-build-an-mcp-server').markdown;
 assert.ok(sample.indexOf('createMcpHandler(() => {')<sample.indexOf('new McpServer'));
 assert.ok(sample.includes('ctx.http?.authInfo'));
+assert.ok(sample.includes('`@modelcontextprotocol/server` 2.1 or later'));
+assert.ok(!post.sections.find(s=>s.id==='cost-and-timeline').markdown.includes('$75'));
 assert.ok(!sample.includes('requireValidatedIdentity'));
 const {default:sharp}=await import('sharp');
 const image=await sharp(new URL('blog/mcp-server-for-saas.png',out).pathname).metadata();

@@ -5,7 +5,7 @@
   "publicationDate": "2026-12-09",
   "sourceOfTruth": "content/mcp-server-for-saas.json",
   "socialCard": "/blog/mcp-server-for-saas.png",
-  "estimates": "Owner-approved planning estimates, not past project outcomes; illustrative $75/hour engineering rate with explicit assumptions",
+  "estimates": "Owner-approved illustrative planning assumptions, not historical scoping. Engineering cost uses the reader's actual hourly rate; no assumed rate or fixed dollar totals.",
   "metadata": "Generated from canonical article content; shared graph matches rendered page",
   "completed": [
     "SDK factory and authInfo corrections",

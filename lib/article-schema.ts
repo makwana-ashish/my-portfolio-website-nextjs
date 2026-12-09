@@ -1,6 +1,6 @@
 import { sharedEntities, personId } from './entities.ts';
 import { site } from './content.ts';
-import { readingMinutes, type Post } from './posts.ts';
+import { articleWordCount, readingMinutes, type Post } from './posts.ts';
 
 // Render and review exports use this exact graph, including the visible FAQ wording.
 export function articleSchema(post: Post) {
@@ -11,7 +11,7 @@ export function articleSchema(post: Post) {
       mainEntityOfPage: { '@type': 'WebPage', '@id': url }, headline: post.title,
       description: post.description, abstract: post.takeaway,
       ...(!post.draft ? { datePublished: `${post.published}T00:00:00+05:30` } : {}),
-      dateModified: `${post.updated}T00:00:00+05:30`, timeRequired: `PT${readingMinutes(post)}M`,
+      dateModified: `${post.updated}T00:00:00+05:30`, timeRequired: `PT${readingMinutes(post)}M`, wordCount: articleWordCount(post),
       inLanguage: 'en', articleSection: post.category,
       image: { '@type': 'ImageObject', url: `${site.url}/blog/${post.draft ? 'og-index' : post.slug}.png`, width: 1200, height: 630 },
       author: { '@id': personId, name: site.name, url: `${site.url}/` },

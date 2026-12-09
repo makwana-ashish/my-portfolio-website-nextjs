@@ -81,6 +81,7 @@
       "datePublished": "2026-12-09T00:00:00+05:30",
       "dateModified": "2026-12-09T00:00:00+05:30",
       "timeRequired": "PT12M",
+      "wordCount": 2382,
       "inLanguage": "en",
       "articleSection": "Applied AI & SaaS",
       "image": {
@@ -180,7 +181,7 @@
           "name": "How long does it take to build an MCP server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on scope and on how ready your API and permissions already are. A read-only pilot with a handful of tools is the fastest path, because it skips write permissions and confirmation flows. Production builds take longer, since they add tenant isolation, audit logging, rate limits and a security review. Most of the time goes into auth and testing, not into the tool code."
+            "text": "Plan for about 2–4 weeks for a read-only pilot with about five tools, if your API and sign-in system are ready. For a production rollout with write actions, allow 8–12 weeks under the same planning assumptions. Permission redesign, enterprise sign-in and wider client testing can take longer."
           }
         },
         {
