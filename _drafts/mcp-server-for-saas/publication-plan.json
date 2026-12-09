@@ -1,25 +1,26 @@
 {
-  "status": "private-review",
+  "status": "publication-enabled-in-local-export; awaiting final review and release preparation",
   "slug": "mcp-server-for-saas",
-  "canonicalOnPublication": "https://ashishmakwana.com/blog/mcp-server-for-saas/",
-  "publicationDate": null,
-  "coverStatus": "pending branded editorial artwork",
-  "experienceClaims": "unconfirmed anecdotes removed; no owner claims invented",
-  "effortEstimates": "unconfirmed ranges removed; scope factors only",
-  "codeStatus": "illustrative; fictional application helpers; not integration-tested",
-  "afterContentApproval": [
-    "Create/review hero and social cover using the portfolio cover brief",
-    "Add reviewed article JSON and artwork to the production content/assets",
-    "The Post model and document metadata now support seoTitle; keep analytics titles aligned on publication",
-    "Set actual publication/update dates and draft=false; the draft is already registered for local review",
-    "Add the contextual inbound Bedrock link and update its genuine editorial date",
-    "Regenerate blog/homepage discovery, RSS, sitemap, plain text and crawler summaries",
-    "Build, typecheck, check export/schema/links/images, and inspect mobile/desktop",
-    "Review the release diff before preparing the public static export"
+  "canonical": "https://ashishmakwana.com/blog/mcp-server-for-saas/",
+  "publicationDate": "2026-12-09",
+  "sourceOfTruth": "content/mcp-server-for-saas.json",
+  "socialCard": "/blog/mcp-server-for-saas.png",
+  "estimates": "Owner-approved planning estimates, not past project outcomes; illustrative $75/hour engineering rate with explicit assumptions",
+  "metadata": "Generated from canonical article content; shared graph matches rendered page",
+  "completed": [
+    "SDK factory and authInfo corrections",
+    "Concise opening, definition, checklist and security guidance",
+    "Twelve-minute calculated reading time",
+    "Readable vertical diagram",
+    "Matching FAQ text, reading time, metadata and one JSON-LD graph",
+    "Blog, homepage, RSS, sitemap, plain text and crawler-summary integration",
+    "Contextual Bedrock inbound link",
+    "Build, export, schema and mobile/desktop checks"
   ],
-  "deferredInboundLink": {
-    "from": "/blog/amazon-ergo-bedrock-saas-evaluation/",
-    "to": "/blog/mcp-server-for-saas/",
-    "text": "If you plan to let AI assistants act inside your own product, see my guide to building an MCP server for your SaaS."
-  }
+  "remaining": [
+    "Owner reviews the publication candidate",
+    "Prepare GitHub Pages release when requested",
+    "Owner pushes source and static release",
+    "Verify deployed URL before any search-engine notification"
+  ]
 }

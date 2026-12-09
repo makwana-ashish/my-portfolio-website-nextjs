@@ -1,7 +1,7 @@
 import { identity } from './identity.ts';
 export const site = {
   url: identity.site,
-  updatedAt: '2026-12-08',
+  updatedAt: '2026-12-09',
   name: identity.name,
   title: `${identity.name} | ${identity.role} · SaaS, Cloud & AI`,
   description: `${identity.name}, ${identity.role} in ${identity.city}. Building SaaS platforms, cloud systems and AI products at ${identity.company}.`,

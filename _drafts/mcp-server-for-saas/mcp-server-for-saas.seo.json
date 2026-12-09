@@ -1,84 +1,47 @@
 {
   "slug": "mcp-server-for-saas",
   "canonical": "https://ashishmakwana.com/blog/mcp-server-for-saas/",
-  "lang": "en-US",
+  "lang": "en",
   "title": "MCP Server for SaaS: When to Build One and How (2026)",
   "h1": "MCP Server for SaaS: When to Build One and How (2026 CTO Guide)",
-  "metaDescription": "Should your SaaS ship an MCP server? A CTO's guide to MCP vs API, architecture, OAuth security, build steps and cost, based on the 2026-07-28 spec.",
-  "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  "metaDescription": "Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.",
+  "robots": "index, follow",
   "category": "Applied AI & SaaS",
   "author": "Ashish Makwana",
-  "authorRole": "Co-Founder & CTO, Whitestork Software",
-  "datePublished": "2026-12-10",
-  "dateModified": "2026-12-10",
-  "readingTime": "11 min read",
-  "wordCount": 2988,
-  "keywords": {
-    "primary": "mcp server for saas",
-    "secondary": [
-      "what is an mcp server",
-      "mcp vs api",
-      "how to build an mcp server",
-      "mcp server security",
-      "remote mcp server"
-    ],
-    "supporting": [
-      "model context protocol",
-      "AI agents",
-      "tool calling",
-      "OAuth 2.1",
-      "multi-tenant SaaS",
-      "Streamable HTTP",
-      "stdio",
-      "Claude",
-      "ChatGPT",
-      "Cursor"
-    ]
-  },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "readingTime": "12 min read",
   "openGraph": {
     "og:type": "article",
     "og:site_name": "Ashish Makwana",
-    "og:locale": "en_US",
     "og:url": "https://ashishmakwana.com/blog/mcp-server-for-saas/",
-    "og:title": "MCP Server for SaaS: When to Build One and How",
-    "og:description": "A CTO's guide to shipping an MCP server for your SaaS: MCP vs API, architecture, OAuth security, build steps and cost.",
-    "og:image": "https://ashishmakwana.com/assets/blog/mcp-server-for-saas/mcp-server-for-saas-og.webp",
+    "og:title": "MCP Server for SaaS: When to Build One and How (2026)",
+    "og:description": "Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.",
+    "og:image": "https://ashishmakwana.com/blog/mcp-server-for-saas.png",
     "og:image:width": "1200",
     "og:image:height": "630",
-    "og:image:alt": "MCP server for SaaS: an AI assistant connecting to a SaaS product through a secure MCP layer",
-    "article:published_time": "2026-12-10T09:00:00+05:30",
-    "article:modified_time": "2026-12-10T09:00:00+05:30",
-    "article:author": "https://ashishmakwana.com/about/",
-    "article:section": "Applied AI & SaaS",
-    "article:tag": [
-      "MCP",
-      "Model Context Protocol",
-      "AI agents",
-      "SaaS architecture",
-      "OAuth"
-    ]
+    "og:image:alt": "MCP Server for SaaS: When to Build One and How (2026 CTO Guide)",
+    "article:published_time": "2026-12-09T00:00:00+05:30",
+    "article:modified_time": "2026-12-09T00:00:00+05:30"
   },
   "twitter": {
     "twitter:card": "summary_large_image",
-    "twitter:title": "MCP Server for SaaS: When to Build One and How",
-    "twitter:description": "MCP vs API, architecture, OAuth security, build steps and cost, for SaaS founders and CTOs.",
-    "twitter:image": "https://ashishmakwana.com/assets/blog/mcp-server-for-saas/mcp-server-for-saas-og.webp",
-    "twitter:image:alt": "MCP server for SaaS architecture overview",
-    "twitter:creator": "REPLACE_OR_REMOVE"
+    "twitter:title": "MCP Server for SaaS: When to Build One and How (2026)",
+    "twitter:description": "Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.",
+    "twitter:image": "https://ashishmakwana.com/blog/mcp-server-for-saas.png"
   },
-  "alternateTitlesForABTest": [
-    "Should Your SaaS Build an MCP Server? A 2026 CTO Guide",
-    "MCP Server for SaaS: Architecture, Security and Cost (2026)",
-    "How to Add an MCP Server to Your SaaS Product (2026 Guide)"
-  ],
   "toc": [
     {
-      "id": "the-short-answer",
+      "id": "takeaway",
       "label": "The short answer"
     },
     {
+      "id": "before-you-build",
+      "label": "Before you build"
+    },
+    {
       "id": "what-is-an-mcp-server",
-      "label": "What it is"
+      "label": "What is an MCP server?"
     },
     {
       "id": "mcp-vs-api",
@@ -94,11 +57,11 @@
     },
     {
       "id": "mcp-server-security",
-      "label": "Security"
+      "label": "MCP server security"
     },
     {
       "id": "how-to-build-an-mcp-server",
-      "label": "Build steps"
+      "label": "How to build it"
     },
     {
       "id": "cost-and-timeline",
@@ -109,72 +72,16 @@
       "label": "Measuring success"
     },
     {
-      "id": "questions-and-answers",
-      "label": "Questions & answers"
-    },
-    {
       "id": "key-takeaways",
       "label": "Key takeaways"
+    },
+    {
+      "id": "questions",
+      "label": "Questions & answers"
     },
     {
       "id": "references",
       "label": "References"
     }
-  ],
-  "images": {
-    "featured": {
-      "path": "/assets/blog/mcp-server-for-saas/mcp-server-for-saas-og.webp",
-      "size": "1200x630",
-      "format": "WebP",
-      "maxKB": 150,
-      "alt": "MCP server for SaaS: an AI assistant connecting to a SaaS product through a secure MCP layer",
-      "loading": "eager",
-      "fetchpriority": "high",
-      "status": "TO_CREATE"
-    },
-    "diagram": {
-      "path": "/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg",
-      "alt": "Architecture diagram of an MCP server for a SaaS product",
-      "loading": "lazy",
-      "width": 1000,
-      "height": 560,
-      "status": "PROVIDED"
-    }
-  },
-  "internalLinks": {
-    "outbound": [
-      {
-        "href": "/contact/",
-        "anchor": "Talk to me about your architecture"
-      },
-      {
-        "href": "/about/",
-        "anchor": "More about Ashish"
-      },
-      {
-        "href": "/blog/amazon-ergo-bedrock-saas-evaluation/",
-        "anchor": "Amazon Ergo on Bedrock: what to test before switching AI models"
-      }
-    ],
-    "inbound": [
-      {
-        "addToPage": "/blog/amazon-ergo-bedrock-saas-evaluation/",
-        "placement": "in the 'Action boundaries' section, or before 'Questions & answers'",
-        "sentence": "If you plan to let AI assistants act inside your own product, see my guide to building an MCP server for your SaaS.",
-        "anchor": "building an MCP server for your SaaS",
-        "href": "/blog/mcp-server-for-saas/"
-      }
-    ]
-  },
-  "sitemap": {
-    "loc": "https://ashishmakwana.com/blog/mcp-server-for-saas/",
-    "lastmod": "2026-12-10",
-    "changefreq": "monthly",
-    "priority": "0.8"
-  },
-  "indexing": [
-    "Submit URL in Bing Webmaster Tools > IndexNow / URL Submission",
-    "Google Search Console > URL Inspection > Request indexing",
-    "Validate with Google Rich Results Test (Article, FAQ, Breadcrumb)"
   ]
 }

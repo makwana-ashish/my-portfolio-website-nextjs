@@ -1,48 +1,39 @@
-# Editorial and technical review — December 9, 2026
+# MCP publication review — December 9, 2026
 
-The supplied original files are preserved. `article.json` and generated `article.md` are the corrected review version. This is an architectural guide, not a claimed client case study or independently benchmarked implementation.
+The publication candidate lives in `content/mcp-server-for-saas.json`. Sidecar Markdown, SEO and schema files are generated from it with `scripts/sync-article-metadata.mjs`, so there is one content source. The original draft/handoff versions are preserved in Git history.
 
-## Changes made
+## Feedback resolved
 
-- Removed the unconfirmed first-hand MCP-build sentence and “mistake I see most” claim. Replaced the latter with a failure mode readers can test.
-- Removed proposed week ranges and staffing numbers. Replaced them with scope categories and the factors needed for a real estimate.
-- Removed the future December 10 publication timestamp. The preview shows Drafted December 9; actual publication remains unset.
-- Clarified that authorization is optional in the protocol, while a SaaS server exposing private data should protect its HTTP boundary. Normative OAuth requirements are scoped to implementations following the authorization specification.
-- Replaced “tenant from token only” with tenant membership established from validated authorization context or server-side lookup, plus project-level checks. Tool-selected identifiers must be authorized; they are not proof of access.
-- Corrected the sample's missing identity propagation: current-request identity now reaches both the project authorization check and tenant-scoped service call. Return fields are explicit. Helpers are fictional and must be implemented/tested. The snippet is illustrative, not a runnable OAuth service or an integration-tested SDK example.
-- Clarified token audience checks, downstream credentials, insufficient_scope challenges, logging redaction and server-enforced policies for consequential writes.
-- Replaced universal client compatibility claims with explicit transport/auth/feature compatibility checks.
-- Labeled the yes/no checklist as a prioritization heuristic, not an empirical score or release gate. Avoided asserting that fewer tools guarantee fewer errors.
-- Explained that a stateless protocol does not remove application state, membership checks, jobs or duplicate-write protection.
-- Normalized raw HTML callouts to readable Markdown blocks, extracted six FAQs and eight references, removed duplicated author/CTA blocks, and reused the portfolio's identity in proposed metadata.
-- Preserved the supplied SVG; created a separate Ink & Clay version for the reading preview. A final generated editorial cover is still pending.
+1. **Publication state:** draft=false; visible publication date December 9, 2026; no draft category label, review-copy byline or noindex. This is local release preparation, not a live deployment.
+2. **SDK example:** a fresh McpServer is constructed and tools registered inside createMcpHandler's per-request factory. The tool reads ctx.http.authInfo; application services resolve membership and enforce resource permissions. Verified authentication and host/origin protection remain before the handler, as required by the SDK's HTTP guide.
+3. **Metadata parity:** both JSON files and both Markdown copies are synchronized. Visible FAQs exactly match the FAQPage node. BlogPosting timeRequired and the page both say 12 minutes. One JSON-LD graph reuses the existing entity IDs.
+4. **Planning estimates:** the owner explicitly chose planning estimates. No anonymous client story, measured result, team history or scoped-project average is invented. One assumption paragraph qualifies the estimates. One full-time engineer at 40 hours/week gives 80–160 hours over 2–4 weeks, 160–320 hours over 4–8 weeks, or 320–480 hours over 8–12 weeks. The $75/hour rate is explicitly illustrative; QA, security, hosting and maintenance are separate. Rows are cumulative alternatives, not additive phases.
+5. **Opening:** restored the owner-requested sales-call opening. Removed the repeated public disclaimers about unmeasured implementations and untested code.
+6. **Definition:** short answer-first definition, followed by the compatibility caveat.
+7. **Verdict:** 3+ yes answers suggests a read-only pilot, 1–2 suggests customer conversations, 0 suggests waiting. Permissions remain a required gate.
+8. **Security:** shorter bullets retain audience checks, tenant/project authorization, scope challenges, controlled writes and safe logging. Tenant identity can come from verified claims or a trusted lookup; unchecked tool input is never authorization.
+9. **Repetition:** removed the duplicate caller sentence and excess FAQ wording; application state comes before the section's closing takeaway.
+10. **Reading time:** shortened from 16 to 12 minutes using the existing readingMinutes calculation, including code and FAQ text. The number is calculated, not overridden.
+11. **Diagram:** a vertical 640×1120 SVG with 28px body labels and 32px headings replaces the wide miniature. At 375px viewport its body labels render at about 14.7px; the original wide diagram rendered below 6px. Native dimensions prevent layout shift. Full-size link remains available.
+12. **Contents:** all ten section labels match their H2 text exactly, including Before you build.
+13. **Rendered head:** 53-character title; production-domain canonical; real 1200×630 PNG OG image under 150 KB; one JSON-LD block; index, follow. Dedicated export assertions cover these fields.
 
-## Primary sources checked
+## Primary SDK sources checked
 
-- [July 28 release](https://blog.modelcontextprotocol.io/posts/2026-07-28/): stateless core, SDK support, deprecation policy. The claim applies to this revision; older-client compatibility still matters.
-- [Authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization): optional protocol authorization, protected resource role, discovery, audience checks and scope challenges.
-- [Transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports): stdio and Streamable HTTP bindings, body metadata and backward compatibility.
-- [Server concepts](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts): tools, resources and prompts.
-- [Security guide](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices): token passthrough, confused deputy and authorization threats.
-- [Official TypeScript SDK README](https://github.com/modelcontextprotocol/typescript-sdk): v2 server package and Standard Schema/Zod v4 support. Full application helpers were not executed or tested.
-- [Anthropic release article](https://claude.com/resources/articles/bringing-mcp-2026-07-28-to-claude): the historical 400M monthly SDK downloads claim, attributed to the publisher and July 2026. It is not evidence of customer demand for a particular SaaS.
-- [RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728): retained as the protected resource metadata reference.
+- [Serve over HTTP](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md): per-request factory, request context and authentication pass-through.
+- [Require authorization](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/authorization.md): middleware ordering, verified authInfo, scope challenges and token audience checks.
+- The article retains references to the versioned MCP specification, transport, server-concept and security documentation. It uses MCP 2026-07-28 as its stated baseline.
 
-## Review and publication decisions
+The snippet's TypeScript syntax was checked. It is a focused application-boundary example; a complete identity-provider integration, actual membership service, SDK typecheck against installed packages and real-client integration test are not claimed. The page keeps the explanation to two sentences rather than a repeated disclaimer.
 
-1. Review the article's positioning and recommendations. No personal result or effort estimate is required to publish an honestly framed architecture guide. If adding experience, confirm exact scope and permitted claims first.
-2. Create and review the final branded social cover and illustration-only hero using `.agent/blog-cover-designer.md`; keep supplied draft preview PNG out of public assets.
-3. Choose the actual publication date, refresh version-sensitive facts and verify the chosen SDK example against the pinned SDK before treating it as runnable code. The current example is explicitly illustrative.
-4. Publish through the shared Post registry and article template, not the handoff's standalone schema. Reuse Person/Organization/WebSite IDs and visible breadcrumbs. No unconfirmed X handle or redundant HowTo/FAQ graph is imported.
-5. Add the planned inbound Bedrock link only when the destination post is published, together with blog index, homepage, RSS, sitemap and crawler text updates. This avoids a live broken link during review.
-6. After deployment, validate the real public URL and then request discovery as appropriate. No release sync, push, deployment, account action or IndexNow submission was performed during this review.
+## Validation
 
-## Verification
+Production build, TypeScript, export tests, shared-entity checks, approved existing titles, new metadata/schema parity checks and discovery checks pass. The export contains 25 canonical pages and three articles. The Bedrock article links to the MCP guide in its permissions section and related resources, with its update date recorded.
 
-Production build, TypeScript, export metadata and hardening checks pass; the two published articles remain the only public posts. Dedicated draft validation checks placeholders, IDs, links, images, six FAQs, eight references, shared entity IDs and production isolation. Browser checks at 375px and 1280px found no document overflow, missing images, broken contents anchors or browser errors. Three comparison tables use horizontal scroll containers. The local preview is intentionally noindex; a Google SEO score or external Rich Results Test on this private URL is not represented as a publication validation.
+Chrome at 375px and 1280px: 200 response, one JSON-LD block, exact 53-character title, index/follow, six FAQs, no broken contents anchors, no draft markers, loaded diagram and no horizontal document overflow. Comparison tables scroll within their containers.
 
-Local Lighthouse mobile run: performance 100 and accessibility 100. The preview logo accessible-name mismatch and empty comparison-table header found in the first run were corrected and passed on the repeat. Raw report: `/tmp/mcp-draft-lighthouse.json`. These are local lab results, not production or field Core Web Vitals. The draft's noindex policy is intentional.
+Local mobile Lighthouse: performance 100, accessibility 100, SEO 100. Raw lab report: `/tmp/mcp-ready-lighthouse.json`; these are not field Core Web Vitals or an external Rich Results Test. No Google rich-result eligibility or AI citation is promised.
 
-## Next.js integration follow-up
+## Release status
 
-The primary review URL is now http://127.0.0.1:4173/blog/mcp-server-for-saas/, linked from /blog/ in development mode. This uses the actual shared Next.js article route and interactive navigation, not the standalone root preview. The production registry still filters draft=true, and static build checks confirm no draft HTML, RSS, sitemap or crawler-summary entries. The diagram SVG is staged as a public asset for that template; the private article body is excluded from production output. Optional seoTitle is now supported in the Post model, metadata and analytics map.
+The Next.js publication candidate and its generated metadata/social card are ready for review. Blog index, homepage discovery, RSS, sitemap, plain text and crawler summaries include it. The public GitHub Pages checkout has not been refreshed and no push/deployment/IndexNow submission has been performed.

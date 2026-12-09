@@ -146,14 +146,14 @@ for(const route of allRoutes) {
 }
 console.log('PASS: public pages contain no internal image-generation credits or production captions.');
 
-assert.deepEqual(posts.map(p=>p.slug),['amazon-ergo-bedrock-saas-evaluation','white-label-mental-health-platform']);
+assert.deepEqual(posts.map(p=>p.slug),['mcp-server-for-saas','amazon-ergo-bedrock-saas-evaluation','white-label-mental-health-platform']);
 for(const slug of ['tenant-boundaries-before-database-design','nextjs-static-export-github-pages','writing-technical-articles-for-people-and-search']) {
   for(const filename of [`blog/${slug}/index.html`,`blog/${slug}.txt`,`blog/${slug}.png`]) {
     await assert.rejects(access(new URL(filename,out)),{code:'ENOENT'},`Archived asset remains: ${filename}`);
   }
   for(const content of [html,blog,feed,sitemap,llmFull]) assert.ok(!content.includes(`/blog/${slug}`),'Archived article remains discoverable');
 }
-console.log('PASS: the two reviewed articles are published; archived routes and assets are absent.');
+console.log('PASS: the three reviewed articles are published; archived routes and assets are absent.');
 
 for(const guide of pages.filter(p=>p.guide)) {
   const rendered=await readFile(new URL(`${guide.path}/index.html`,out),'utf8');

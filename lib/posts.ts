@@ -1,8 +1,8 @@
-import mcpDraft from '../_drafts/mcp-server-for-saas/article.json' with { type: 'json' };
+import mcpPost from '../content/mcp-server-for-saas.json' with { type: 'json' };
 import ergoPost from '../content/amazon-ergo-bedrock-saas-evaluation.json' with { type: 'json' };
 import mentalHealthPost from '../content/white-label-mental-health-platform.json' with { type: 'json' };
 export type Post = {
-  slug: string; title: string; seoTitle?: string; description: string; category: string;
+  slug: string; title: string; seoTitle?: string; faqSchema?: boolean; description: string; category: string;
   published: string; updated: string; updatedAt?: string; draft: boolean; takeaway: string;
   sections: { id: string; title: string; tocLabel?: string; paragraphs: string[]; markdown?: string; bullets?: string[]; code?: string }[];
   faqs: { question: string; answer: string }[];
@@ -13,7 +13,7 @@ export type Post = {
 };
 // Only reviewed articles listed here are included in public outputs.
 // Earlier starter posts are archived in content/unpublished-posts.json.
-const articles: Post[] = [ergoPost as Post, mentalHealthPost as Post, mcpDraft as Post];
+const articles: Post[] = [ergoPost as Post, mentalHealthPost as Post, mcpPost as Post];
 export const posts = articles.filter(post => !post.draft).sort((a,b) => b.published.localeCompare(a.published));
 // Drafts appear only in the local Next.js development app. Static releases stay published-only.
 export function getBlogPosts() {
@@ -32,4 +32,4 @@ export function postText(post: Post) {
 }
 
 // Meaningful blog-index navigation update; never derived from build time.
-export const blogIndex = { updatedAt: '2026-12-08' };
+export const blogIndex = { updatedAt: '2026-12-09' };

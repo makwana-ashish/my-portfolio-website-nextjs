@@ -1,0 +1,167 @@
+{
+  "slug": "mcp-server-for-saas",
+  "title": "MCP Server for SaaS: When to Build One and How (2026 CTO Guide)",
+  "seoTitle": "MCP Server for SaaS: When to Build One and How (2026)",
+  "description": "Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.",
+  "category": "Applied AI & SaaS",
+  "draft": false,
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "takeaway": "Build an MCP server for your SaaS if customers want to use your product from AI assistants, and your data or actions matter inside their daily work. Run it as a remote server over Streamable HTTP, protect it with OAuth, and expose a small set of task-shaped tools, not your whole API. Start read-only, then add writes.",
+  "sections": [
+    {
+      "id": "before-you-build",
+      "title": "Before you build",
+      "tocLabel": "Before you build",
+      "paragraphs": [],
+      "markdown": "Customers have started asking a new question in sales calls: **“Does it work with Claude?”** Sometimes it is ChatGPT, Cursor or Copilot. The useful follow-up is which task they want the assistant to complete.\n\nThe **Model Context Protocol (MCP)** gives AI applications a common way to discover and use outside tools and data. This guide is for SaaS founders, CTOs and engineering leads deciding whether their product needs that interface.\n\nI’ll use **Planwell, a fictional project-management SaaS**, to work through the decision, architecture, security and build scope. The technical baseline is [MCP specification 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/).\n\n> **Key terms**\n>\n> - **Host:** the AI application the customer uses.\n> - **Client:** the connector inside that application.\n> - **Server:** your product’s MCP interface.\n> - **Tool:** an action the model can request.\n> - **Streamable HTTP:** the transport for a remotely hosted MCP endpoint.\n> - **OAuth resource server:** the service that checks access tokens before returning protected data."
+    },
+    {
+      "id": "what-is-an-mcp-server",
+      "title": "What is an MCP server?",
+      "tocLabel": "What is an MCP server?",
+      "paragraphs": [],
+      "markdown": "**An MCP server is a program that exposes your product’s data and actions to AI applications in a standard format they all understand.** Each target client still needs compatible transport, authorization and feature support.\n\nThree parts work together: the **host** is the AI app, the **client** sends MCP requests, and **your server** decides what the caller can see and do.\n\nThe [official server guide](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts) describes three building blocks:\n\n- **Tools:** actions the model chooses, such as `create_task`.\n- **Resources:** read-only context the application loads, such as a project brief.\n- **Prompts:** reusable templates the user selects, such as a weekly-status workflow.\n\n**What this means for you:** keep your permissions and expose selected capabilities to assistants acting for the customer."
+    },
+    {
+      "id": "mcp-vs-api",
+      "title": "MCP vs API",
+      "tocLabel": "MCP vs API",
+      "paragraphs": [],
+      "markdown": "**No. An MCP server sits on top of your existing API or service layer.** Your API serves developers who write code. Your MCP server serves AI models that decide at runtime which action to take.\n\nHere's how the two compare for a typical SaaS:\n\n| Aspect | REST API | MCP server |\n|---|---|---|\n| Who calls it | Code a developer wrote | An AI model, acting for a user |\n| How it's discovered | Docs, or an OpenAPI file | The client asks the server for its tools at runtime |\n| Who picks the next call | Your app's logic, fixed in code | The AI model, based on the user's request |\n| Auth | Whatever you chose (API keys, OAuth) | OAuth for protected HTTP servers; authorization is optional at protocol level |\n| Best for | Predictable integrations and apps | Open-ended requests inside AI assistants |\n\nThe biggest difference is the caller. An AI model reads your tool descriptions and chooses. That's why tool design matters more than endpoint count (more on that in [Architecture](#architecture)).\n\nOne thing has changed recently. Older articles describe MCP as stateful, with a handshake and a session ID. The [2026-07-28 spec](https://blog.modelcontextprotocol.io/posts/2026-07-28/) removed both. Every request now carries its own protocol version and client details. That means any server instance can answer any request behind a normal load balancer, just like your API.\n\nProtocol statelessness does not make your application stateless. Tenant permissions, audit history, background jobs and duplicate-write protection still need explicit ownership and storage.\n\n**What this means for you:** keep your API. Build the MCP server as a thin, well-designed layer that calls your existing service code."
+    },
+    {
+      "id": "does-your-saas-need-one",
+      "title": "Do you need one?",
+      "tocLabel": "Do you need one?",
+      "paragraphs": [],
+      "markdown": "**You need one when customers want your product inside their AI workflows and you can name clear jobs for an agent to do.** Answer these five questions honestly:\n\n1. **Are customers or prospects asking** for Claude, ChatGPT or Copilot integrations, in sales calls, support tickets or RFPs?\n2. **Do users repeat the same look-ups or updates** that one sentence could replace? (\"What's overdue in the Q1 launch project?\")\n3. **Is your data more useful next to other tools?** For example, combining Planwell tasks with email and calendar in one AI conversation.\n4. **Do you already have a stable API** with per-user permissions you trust?\n5. **Can you name 5–10 specific tasks** an AI should do in your product?\n\n\n> ✅ **Rule of thumb:** 3+ yes answers, start a read-only pilot. 1–2, talk to customers first. 0, wait. Whatever your score, question 4—permissions—has to be a yes before you ship.\n\n\nBefore shipping, prove that every tool respects the same user, tenant and project permissions as the product."
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture",
+      "tocLabel": "Architecture",
+      "paragraphs": [],
+      "markdown": "**Design tools around user tasks, not around your endpoints.** A one-to-one copy of your API can create too many overlapping choices; test a smaller task-shaped catalog against it.\n\nA large catalog consumes more context and creates overlapping choices. Similar names such as `get_task`, `get_task_by_id` and `get_tasks_v2` make selection harder. Return only the fields needed for the task, then measure whether the smaller catalog improves completion.\n\nHere's the difference for Planwell:\n\n| Thin wrapper (avoid) | Task-shaped tool (prefer) |\n|---|---|\n| `list_tasks` + `get_task` + `get_comments`, called in a loop | `summarize_overdue_tasks(projectId)` |\n| `update_task` with 25 optional fields | `reschedule_task(taskId, newDueDate, reason)` |\n| `search` returning full JSON records | `find_tasks(query)` returning title, owner, status and link |\n\nThe task-shaped versions do more work on your server, where you control speed, permissions and cost. The goal is fewer calls and clearer results; measure task completion and wrong-tool choices in the pilot.\n\n[![MCP request flow through token validation, tenant permissions and the SaaS service layer](/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg)](/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg)\n\n[Open the architecture diagram at full size](/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg).\n\n**Request flow:** the client sends an authenticated request over Streamable HTTP. The server validates access, resolves tenant membership, authorizes the project and calls the existing service layer. Audit records capture the outcome without secrets.\n\n### Local (stdio) vs remote MCP servers\n\nMCP defines two standard transports in the [current spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports):\n\n- **stdio:** the AI app starts your server as a program on the user's own machine. This suits developer tools and command-line products. Credentials come from the local environment, not OAuth.\n- **Streamable HTTP:** your server runs on the internet at one URL, such as `https://mcp.planwell.example/mcp`. For a hosted SaaS, this usually avoids a local installation.\n\nThe older HTTP+SSE transport is deprecated. Don't start new work on it.\n\n### Choosing tools, resources and prompts\n\nStart with task-shaped tools. Add resources for project context and prompts for repeatable workflows when the target clients support them."
+    },
+    {
+      "id": "mcp-server-security",
+      "title": "MCP server security",
+      "tocLabel": "MCP server security",
+      "paragraphs": [],
+      "markdown": "**Protect your MCP boundary like an API used by an unpredictable caller.** Authorization is optional in MCP itself; private SaaS data needs an authenticated, authorized boundary.\n\n- **Use OAuth for private data.** Act as an OAuth 2.1 resource server and publish Protected Resource Metadata ([RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)) so clients can discover your authorization server.\n- **Validate audience and expiry.** Accept only tokens intended for your MCP endpoint. Use separate credentials for downstream services instead of forwarding the incoming token.\n- **Verify tenant membership.** Derive it from verified claims or a trusted lookup, never an unchecked tool argument. Check project access on every call.\n- **Use narrow scopes.** Separate read and write access. Missing scopes should produce HTTP 403 and a Bearer `insufficient_scope` challenge with the required scopes.\n- **Control consequential writes.** Separate deletion and bulk changes, enforce approval policy server-side, and make retries safe. Tool descriptions do not enforce confirmation.\n- **Treat output as untrusted data.** Comments and documents can contain prompt injection. Return bounded fields, exclude secrets and limit the actions a manipulated model can reach.\n- **Rate-limit and audit.** Track user, tenant, tool and outcome. Redact tokens and sensitive payloads, and control log access and retention.\n\n> **Test this boundary:** a valid user requests a project in another tenant. The request must fail before any read or write, even when the project ID exists.\n\nUse the [authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security guide](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) to review token handling and integration threats."
+    },
+    {
+      "id": "how-to-build-an-mcp-server",
+      "title": "How to build it",
+      "tocLabel": "How to build it",
+      "paragraphs": [],
+      "markdown": "**Start with a small set of user jobs and a working permission model.** Then build the narrowest integration that completes those jobs:\n\n1. **Pick five useful tasks** from support requests, customer interviews or existing workflows.\n2. **Design task-shaped tools** with strict schemas, clear descriptions and bounded outputs.\n3. **Reuse your identity provider.** Publish protected resource metadata and define read/write scopes.\n4. **Choose an official SDK** and pin the version you test.\n5. **Test target clients** against staging: tool selection, denied access, empty results, retries and failure recovery.\n6. **Add redacted audit logs** and rate limits before involving customers.\n7. **Launch read-only**, inspect completed tasks and failed calls, then add controlled writes.\n\n### One Planwell tool in TypeScript\n\nThe [SDK’s HTTP guide](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md) uses a per-request factory. Authentication middleware verifies the bearer token before handing its result to the MCP handler:\n\n```typescript\nimport { createMcpHandler, McpServer, requireScopes } from '@modelcontextprotocol/server';\nimport * as z from 'zod/v4';\n// Your application services: membership lookup, authorization and scoped reads.\nimport { membershipFor, assertProjectAccess, getOverdueTasks } from './planwell-service.js';\n\nexport const handler = createMcpHandler(() => {\n  const server = new McpServer({ name: 'planwell', version: '1.0.0' });\n  server.registerTool('summarize_overdue_tasks', {\n    description: 'List overdue tasks in one project when a user asks what is late.',\n    inputSchema: z.object({\n      projectId: z.string().min(1),\n      limit: z.number().int().min(1).max(25).default(10),\n    }),\n    scopeChallenge: requireScopes('planwell:read'),\n  }, async ({ projectId, limit }, ctx) => {\n    const authInfo = ctx.http?.authInfo;\n    if (!authInfo) throw new Error('Authentication required');\n    const { userId, tenantId } = await membershipFor(authInfo);\n    await assertProjectAccess({ userId, tenantId, projectId });\n    const tasks = await getOverdueTasks({ userId, tenantId, projectId, limit });\n    const summary = tasks.map(({ title, owner, dueDate }) => ({ title, owner, dueDate }));\n    return { content: [{ type: 'text', text: JSON.stringify(summary) }] };\n  });\n  return server;\n});\n```\n\nMount verified authentication and host/origin checks before `handler.fetch`; the SDK passes authentication through but does not validate a token itself. The three Planwell functions are application services: resolve the caller’s membership, enforce project access and query only that tenant’s data."
+    },
+    {
+      "id": "cost-and-timeline",
+      "title": "Cost and timeline",
+      "tocLabel": "Cost and timeline",
+      "paragraphs": [],
+      "markdown": "**For planning, allow 2–4 weeks for a read-only pilot when the API and identity provider are ready.** Write actions and production controls expand the scope.\n\nThe estimates below assume one full-time backend engineer at 40 hours a week, a small tool catalog and existing per-user permissions. They are planning allowances, not delivery averages or quotes; QA and security review are additional.\n\n| Scope | Engineering effort | Calendar allowance | Engineering cost at an illustrative $75/hour |\n|---|---|---|---|\n| Read-only pilot: about five tools, OAuth and client tests | 80–160 hours | 2–4 weeks | $6,000–$12,000 |\n| Read/write release: adds scoped writes, approvals and retry safety | 160–320 hours total | 4–8 weeks total | $12,000–$24,000 total |\n| Production rollout: adds operational hardening and remediation | 320–480 hours total | 8–12 weeks total | $24,000–$36,000 total |\n\nRows are cumulative alternatives, not phases to add together. Replace $75 with your own rate, then budget QA, security review, hosting and maintenance separately. Permission redesign, enterprise sign-in or extensive client compatibility work can exceed these allowances.\n\nMCP’s [minimum twelve-month deprecation window](https://blog.modelcontextprotocol.io/posts/2026-07-28/) helps upgrade planning. Keep time for spec, SDK and client checks after launch."
+    },
+    {
+      "id": "measuring-success",
+      "title": "Measuring success",
+      "tocLabel": "Measuring success",
+      "paragraphs": [],
+      "markdown": "**Measure completed customer tasks, not call volume alone.** Track:\n\n- **Task success:** did the workflow produce the intended result?\n- **Wrong-tool selections:** which descriptions or schemas need work?\n- **Active connections:** do connected accounts keep using the integration?\n- **Support demand:** which repeated lookup requests decline?\n- **Retention:** do connected accounts behave differently from comparable accounts?\n\nTreat retention differences as a signal to investigate, not proof that MCP caused the change."
+    },
+    {
+      "id": "key-takeaways",
+      "title": "Key takeaways",
+      "tocLabel": "Key takeaways",
+      "paragraphs": [],
+      "markdown": "- An MCP server is a new front door for AI assistants. It sits on top of your API; it doesn't replace it.\n- Build one when customers ask for AI integrations and you can name 5–10 clear tasks.\n- Use a remote server over Streamable HTTP, OAuth with small scopes, and tenant membership verified through trusted authorization context.\n- Design a few task-shaped tools instead of copying every endpoint.\n- Launch read-only first, watch the logs, then add write actions."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is an MCP server in simple terms?",
+      "answer": "An MCP server exposes your product’s data and actions to AI applications through a common protocol. You choose which capabilities to expose and enforce the caller’s permissions. Compatible clients can discover those capabilities, but transport, authorization and feature support still need to match."
+    },
+    {
+      "question": "Is an MCP server just a wrapper around my API?",
+      "answer": "It reuses your API or service layer, but should expose tasks rather than copy every endpoint. A tool such as “summarize overdue tasks” can combine several authorized service calls and return a short result. Keep names distinct, inputs strict and permissions enforced by the service layer."
+    },
+    {
+      "question": "Should my MCP server be remote or local?",
+      "answer": "For most SaaS products, remote. A remote server runs over Streamable HTTP at one URL, so customers connect from their AI app without installing anything, and you control updates and security. Local servers use stdio and run on the user's machine. They suit developer tools and command-line products that need access to local files or environments."
+    },
+    {
+      "question": "Is MCP secure enough for enterprise SaaS?",
+      "answer": "It can be, when the integration enforces OAuth, token audience checks, tenant membership and resource permissions. Add narrow scopes, controlled writes, redacted audit logs and rate limits. Treat tool output as possible prompt injection; protocol support alone does not make an application secure."
+    },
+    {
+      "question": "How long does it take to build an MCP server?",
+      "answer": "It depends on scope and on how ready your API and permissions already are. A read-only pilot with a handful of tools is the fastest path, because it skips write permissions and confirmation flows. Production builds take longer, since they add tenant isolation, audit logging, rate limits and a security review. Most of the time goes into auth and testing, not into the tool code."
+    },
+    {
+      "question": "Do I need an MCP server if I already have a public API?",
+      "answer": "Yes, if customers need your product inside supported AI workflows. Your API remains the foundation for developers. An MCP layer makes selected capabilities discoverable to AI clients while your service layer continues to enforce permissions, business rules and data boundaries."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The 2026-07-28 Specification",
+      "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+    },
+    {
+      "title": "Understanding MCP servers",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts"
+    },
+    {
+      "title": "Transports, specification 2026-07-28",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports"
+    },
+    {
+      "title": "Authorization, specification 2026-07-28",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+    },
+    {
+      "title": "Security best practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    {
+      "title": "MCP TypeScript SDK",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+    },
+    {
+      "title": "Bringing MCP 2026-07-28 to Claude",
+      "url": "https://claude.com/resources/articles/bringing-mcp-2026-07-28-to-claude"
+    },
+    {
+      "title": "RFC 9728: OAuth 2.0 Protected Resource Metadata",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9728"
+    },
+    {
+      "title": "TypeScript SDK: serve over HTTP",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md"
+    },
+    {
+      "title": "TypeScript SDK: require authorization",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/authorization.md"
+    }
+  ],
+  "links": [
+    {
+      "title": "Discuss your SaaS architecture",
+      "href": "/work-with-me/"
+    },
+    {
+      "title": "Explore AI integration",
+      "href": "/expertise/ai-integration/"
+    },
+    {
+      "title": "Amazon Ergo on Bedrock: what to test before switching",
+      "href": "/blog/amazon-ergo-bedrock-saas-evaluation/"
+    }
+  ],
+  "updatedAt": "2026-12-09",
+  "faqSchema": true
+}

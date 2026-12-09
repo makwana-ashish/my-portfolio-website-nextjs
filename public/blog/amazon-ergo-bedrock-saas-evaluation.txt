@@ -4,7 +4,7 @@ Canonical URL: https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluatio
 
 By Ashish Makwana
 Published: 2026-12-05
-Updated: 2026-12-05
+Updated: 2026-12-09
 
 Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.
 
@@ -146,6 +146,8 @@ Also test what happens after approval: a duplicated request, a timeout after a s
 
 For more on defining these boundaries before implementation, see the [SaaS architecture planning guide](/guides/saas-architecture-planning/).
 
+If you plan to let AI assistants act inside your own product, see my guide to [building an MCP server for your SaaS](/blog/mcp-server-for-saas/).
+
 ## Make a reversible adoption decision
 
 
@@ -191,6 +193,7 @@ Use representative sanitized tasks, the same acceptance rubric and recorded conf
 - [AWS: Bedrock data protection](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html)
 
 ## Related resources
+- [Build an MCP server for your SaaS](/blog/mcp-server-for-saas/)
 - [AI integration for SaaS workflows](/expertise/ai-integration/)
 - [Plan SaaS architecture and access boundaries](/guides/saas-architecture-planning/)
 - [Record the model adoption decision](/resources/architecture-decision-template/)

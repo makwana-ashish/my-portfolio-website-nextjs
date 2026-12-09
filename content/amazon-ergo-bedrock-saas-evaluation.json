@@ -4,7 +4,7 @@
   "description": "Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.",
   "category": "Applied AI & SaaS",
   "published": "2026-12-05",
-  "updated": "2026-12-05",
+  "updated": "2026-12-09",
   "draft": false,
   "hero": {
     "src": "/images/amazon-ergo-illustration-v1.webp",
@@ -69,7 +69,7 @@
       "title": "Keep permissions outside the model",
       "tocLabel": "Action boundaries",
       "paragraphs": [],
-      "markdown": "In the invoice example, the server should check workspace access before returning records. The credit tool should verify the caller’s authority and approval state when the action is executed. A prompt saying “never cross tenants” is not an access-control mechanism.\n\nUse narrowly scoped tools. A tool that retrieves an invoice by an authorized identifier is easier to reason about than one that accepts arbitrary database queries. Separate reading records from changing them so the application can enforce different rules.\n\nAlso test what happens after approval: a duplicated request, a timeout after a successful write or a user revoking access while a task is pending. Those failures need explicit application behavior, regardless of which model is in the loop.\n\nFor more on defining these boundaries before implementation, see the [SaaS architecture planning guide](/guides/saas-architecture-planning/)."
+      "markdown": "In the invoice example, the server should check workspace access before returning records. The credit tool should verify the caller’s authority and approval state when the action is executed. A prompt saying “never cross tenants” is not an access-control mechanism.\n\nUse narrowly scoped tools. A tool that retrieves an invoice by an authorized identifier is easier to reason about than one that accepts arbitrary database queries. Separate reading records from changing them so the application can enforce different rules.\n\nAlso test what happens after approval: a duplicated request, a timeout after a successful write or a user revoking access while a task is pending. Those failures need explicit application behavior, regardless of which model is in the loop.\n\nFor more on defining these boundaries before implementation, see the [SaaS architecture planning guide](/guides/saas-architecture-planning/).\n\nIf you plan to let AI assistants act inside your own product, see my guide to [building an MCP server for your SaaS](/blog/mcp-server-for-saas/)."
     },
     {
       "id": "make-a-reversible-adoption-decision",
@@ -137,6 +137,10 @@
   ],
   "links": [
     {
+      "title": "Build an MCP server for your SaaS",
+      "href": "/blog/mcp-server-for-saas/"
+    },
+    {
       "title": "AI integration for SaaS workflows",
       "href": "/expertise/ai-integration/"
     },
@@ -153,5 +157,5 @@
       "href": "/work-with-me/"
     }
   ],
-  "updatedAt": "2026-12-05"
+  "updatedAt": "2026-12-09"
 }

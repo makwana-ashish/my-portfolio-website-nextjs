@@ -33,7 +33,7 @@ for(const block of sitemap.matchAll(/<url>(.*?)<\/url>/gs)){
 const missing=await readFile(new URL('404.html',out),'utf8');
 for(const href of ['/case-studies/','/blog/','/expertise/'])assert.ok(missing.includes(`href="${href}"`));
 assert.ok(missing.includes('noindex'));
-console.log('PASS: shared entities on24pages, accessible link markup, blog breadcrumb, explicit dates,404recovery and private TODOs.');
+console.log(`PASS: shared entities on ${routes.length} pages, accessible link markup, blog breadcrumb, explicit dates,404recovery and private TODOs.`);
 
 // The approved title table is the review contract for browser and social metadata.
 const titleTable=await readFile(new URL('../../TITLE_PROPOSALS.md',import.meta.url),'utf8');

@@ -2,7 +2,7 @@
 
 > Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
 ### Key facts
 - Name: Ashish Makwana
@@ -41,6 +41,7 @@ Last updated: 2026-12-08
 
 ## Blog
 - [Blog index](https://ashishmakwana.com/blog/)
+- [MCP Server for SaaS: When to Build One and How (2026 CTO Guide)](https://ashishmakwana.com/blog/mcp-server-for-saas/): Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.
 - [Amazon Ergo on Bedrock: What to Test Before Switching](https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/): Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.
 - [White-Label Mental Health Platforms: A 2026 Buyer’s Guide](https://ashishmakwana.com/blog/white-label-mental-health-platform/): Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.
 
