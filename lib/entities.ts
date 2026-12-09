@@ -1,6 +1,6 @@
-import { site } from './content';
-import { identity, identityDescription, identityProfiles, personId } from './identity';
-export { personId } from './identity';
+import { site } from './content.ts';
+import { identity, identityDescription, identityProfiles, personId } from './identity.ts';
+export { personId } from './identity.ts';
 // Preserve the existing company-domain identity used by the homepage graph.
 export const organizationId = `${site.company}/#organization`;
 export function personEntity() {

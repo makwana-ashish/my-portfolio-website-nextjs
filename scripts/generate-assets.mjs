@@ -7,6 +7,9 @@ import { site, projects, expertise, experience, faqs } from '../lib/content.ts';
 import { identity, identityDescription } from '../lib/identity.ts';
 import { posts, postText, blogIndex } from '../lib/posts.ts';
 import { pages, pageText } from '../lib/pages.ts';
+for (const post of posts) {
+  if (/\[\[ASHISH:|REPLACE_WITH|REPLACE_OR_REMOVE/.test(JSON.stringify(post))) throw new Error(`Unresolved editorial placeholder in published post: ${post.slug}`);
+}
 const dir = new URL('../public/', import.meta.url);
 await mkdir(dir, { recursive: true });
 // Keep the original portrait as the identity master; serve size-appropriate derivatives.

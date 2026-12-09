@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { posts } from '../lib/posts.ts';
+import { pages } from '../lib/pages.ts';
+const slug=process.argv[2];
+assert.match(slug??'',/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const root=resolve('.'),dir=resolve('_drafts',slug);
+const post=JSON.parse(await readFile(resolve(dir,'article.json'),'utf8'));
+const html=await readFile(resolve(dir,'index.html'),'utf8');
+const text=await readFile(resolve(dir,'article.md'),'utf8');
+assert.equal(post.draft,true);assert.equal(post.published,'');
+assert.ok(!posts.some(p=>p.slug===slug));
+assert.equal((html.match(/<h1>/g)??[]).length,1);
+assert.ok(html.includes('noindex,nofollow'));
+assert.ok(!/\[\[ASHISH:|REPLACE_WITH|REPLACE_OR_REMOVE/.test(JSON.stringify(post)+html+text));
+assert.ok(!html.includes('googletagmanager.com'));
+assert.equal(post.faqs.length,6);
+assert.ok(post.faqs.every(f=>f.answer.length>40&&!f.question.includes('\n')));
+assert.equal(post.sources.length,8);
+const ids=['takeaway',...post.sections.map(s=>s.id),'questions','references'];
+assert.equal(ids.length,new Set(ids).size);
+for(const id of ids){assert.ok(html.includes(`id="${id}"`));assert.ok(html.includes(`href="#${id}"`));}
+for(const image of html.matchAll(/<img[^>]+src="([^"]+)"/g))await access(resolve(dir,image[1]));
+const knownPaths=new Set(['/', '/blog/',...pages.map(p=>`/${p.path}/`),...posts.map(p=>`/blog/${p.slug}/`)]);
+for(const link of post.links)assert.ok(knownPaths.has(link.href),link.href);
+const meta=JSON.parse(await readFile(resolve(dir,'publication-metadata.json'),'utf8'));
+assert.equal(meta.title,post.seoTitle??post.title);
+assert.equal(meta.structuredData['@graph'].filter(n=>n['@type']==='Person').length,1);
+assert.ok(!JSON.stringify(meta).includes('REPLACE_'));
+assert.ok(!JSON.stringify(meta.structuredData).includes('datePublished'));
+for(const file of ['sitemap.xml','feed.xml','llms.txt','llms-full.txt','blog/index.html'])assert.ok(!(await readFile(resolve(root,'out',file),'utf8')).includes(slug),`Draft leaked into ${file}`);
+let exists=true;try{await access(resolve('out/blog',slug,'index.html'));}catch(e){if(e.code==='ENOENT')exists=false;else throw e;}
+assert.equal(exists,false,'Draft has a production route');
+assert.ok(html.includes('article-table-scroll'));
+console.log('PASS: clean private draft, six FAQs, eight references, TOC/images/links, shared identity, provisional metadata and production isolation.');
