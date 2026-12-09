@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 type Item = { id: string; label: string };
-export function ArticleNavigation({ items, slug }: { items: Item[]; slug: string }) {
+export function ArticleNavigation({ items, slug, draftText }: { items: Item[]; slug: string; draftText?: string }) {
   const [active, setActive] = useState('');
   const progress = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -38,7 +38,7 @@ export function ArticleNavigation({ items, slug }: { items: Item[]; slug: string
     <aside className="article-toc">
       <div className="article-toc-desktop"><p className="eyebrow">ON THIS PAGE</p><nav aria-label="Table of contents">{links}</nav></div>
       <details className="article-toc-mobile"><summary>On this page <span aria-hidden="true">＋</span></summary><nav aria-label="Table of contents">{links}</nav></details>
-      <a className="text-link article-plain" href={`/blog/${slug}.txt`}>Read as plain text ↗</a>
+      <a className="text-link article-plain" href={draftText ? `data:text/plain;charset=utf-8,${encodeURIComponent(draftText)}` : `/blog/${slug}.txt`} download={draftText ? `${slug}.txt` : undefined}>Read as plain text ↗</a>
       <div className="article-sidebar-note"><p className="eyebrow">FROM IDEA TO BUILD</p><p>Evaluating a SaaS platform?</p><a className="text-link" href="/work-with-me/">Discuss the architecture ↗</a></div>
     </aside>
   </>;

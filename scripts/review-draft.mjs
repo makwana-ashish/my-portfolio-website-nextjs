@@ -16,7 +16,7 @@ const dir=resolve(root,'_drafts',slug);
 const p=JSON.parse(await readFile(resolve(dir,'article.json'),'utf8'));
 if (!p.draft || p.slug!==slug) throw new Error('Review only an unpublished draft with matching slug');
 const esc=text=>String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const md=text=>renderToStaticMarkup(h(Markdown,{remarkPlugins:[remarkGfm],components:{img:({src,alt})=>h('img',{src,alt,width:1000,height:560,loading:'lazy',decoding:'async'})}},text));
+const md=text=>renderToStaticMarkup(h(Markdown,{remarkPlugins:[remarkGfm],components:{img:({src,alt})=>h('img',{src,alt,width:1000,height:560,loading:'lazy',decoding:'async'})}},text.replaceAll(`/assets/blog/${slug}/`, 'assets/')));
 const localImage=src=>'assets/'+basename(src);
 await Promise.all([copyFile(resolve(root,'app/globals.css'),resolve(dir,'globals.css')),copyFile(resolve(root,'app/tokens.css'),resolve(dir,'tokens.css')),copyFile(resolve(root,'public/images/avatar-128.webp'),resolve(dir,'assets/avatar-128.webp'))]);
 for(const src of [p.hero?.src,p.socialImage].filter(Boolean)) await access(resolve(dir,localImage(src)));

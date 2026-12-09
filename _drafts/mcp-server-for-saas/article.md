@@ -111,9 +111,9 @@ Here's the difference for Planwell:
 
 The task-shaped versions do more work on your server, where you control speed, permissions and cost. The goal is fewer calls and clearer results; measure task completion and wrong-tool choices in the pilot.
 
-[![MCP request flow through token validation, tenant permissions and the SaaS service layer](assets/mcp-server-saas-architecture.svg)](assets/mcp-server-saas-architecture.svg)
+[![MCP request flow through token validation, tenant permissions and the SaaS service layer](/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg)](/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg)
 
-[Open the architecture diagram at full size](assets/mcp-server-saas-architecture.svg).
+[Open the architecture diagram at full size](/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg).
 
 **Request flow:** the client sends an authenticated request over Streamable HTTP. The server validates access, resolves tenant membership, authorizes the project and calls the existing service layer. Audit records capture the outcome without secrets.
 

@@ -248,3 +248,7 @@
 .takeaway .eyebrow{text-transform:uppercase}
 .home-identity{margin-bottom:36px}
 @media(max-width:767px){.content-hero .takeaway{padding:20px}.identity-definition{font-size:15px}}
+
+.article-body blockquote{margin:24px 0;padding:20px 24px;border-left:3px solid var(--accent);background:var(--surface)}
+.article-body blockquote p:first-child{margin-top:0}
+.article-body blockquote p:last-child{margin-bottom:0}

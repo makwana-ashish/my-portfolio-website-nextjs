@@ -10,8 +10,8 @@
   "afterContentApproval": [
     "Create/review hero and social cover using the portfolio cover brief",
     "Add reviewed article JSON and artwork to the production content/assets",
-    "Add optional seoTitle to the Post model and use it in document metadata and analytics title map, keeping the H1 separate",
-    "Set actual publication/update dates and draft=false; register in lib/posts.ts",
+    "The Post model and document metadata now support seoTitle; keep analytics titles aligned on publication",
+    "Set actual publication/update dates and draft=false; the draft is already registered for local review",
     "Add the contextual inbound Bedrock link and update its genuine editorial date",
     "Regenerate blog/homepage discovery, RSS, sitemap, plain text and crawler summaries",
     "Build, typecheck, check export/schema/links/images, and inspect mobile/desktop",

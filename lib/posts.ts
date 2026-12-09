@@ -1,7 +1,8 @@
+import mcpDraft from '../_drafts/mcp-server-for-saas/article.json' with { type: 'json' };
 import ergoPost from '../content/amazon-ergo-bedrock-saas-evaluation.json' with { type: 'json' };
 import mentalHealthPost from '../content/white-label-mental-health-platform.json' with { type: 'json' };
 export type Post = {
-  slug: string; title: string; description: string; category: string;
+  slug: string; title: string; seoTitle?: string; description: string; category: string;
   published: string; updated: string; updatedAt?: string; draft: boolean; takeaway: string;
   sections: { id: string; title: string; tocLabel?: string; paragraphs: string[]; markdown?: string; bullets?: string[]; code?: string }[];
   faqs: { question: string; answer: string }[];
@@ -12,9 +13,15 @@ export type Post = {
 };
 // Only reviewed articles listed here are included in public outputs.
 // Earlier starter posts are archived in content/unpublished-posts.json.
-const articles: Post[] = [ergoPost as Post, mentalHealthPost as Post];
+const articles: Post[] = [ergoPost as Post, mentalHealthPost as Post, mcpDraft as Post];
 export const posts = articles.filter(post => !post.draft).sort((a,b) => b.published.localeCompare(a.published));
-export function getPost(slug: string) { return posts.find(post => post.slug === slug); }
+// Drafts appear only in the local Next.js development app. Static releases stay published-only.
+export function getBlogPosts() {
+  return process.env.NODE_ENV === 'development'
+    ? [...articles.filter(post=>post.draft), ...posts]
+    : posts;
+}
+export function getPost(slug: string) { return getBlogPosts().find(post => post.slug === slug); }
 export function readingMinutes(post: Post) {
   const text = [post.takeaway, ...post.sections.flatMap(s => [s.title, ...s.paragraphs, s.markdown ?? '', ...(s.bullets ?? []), s.code ?? '']), ...post.faqs.flatMap(f => [f.question, f.answer])].join(' ');
   return Math.max(1, Math.ceil(text.split(/\s+/).length / 200));
