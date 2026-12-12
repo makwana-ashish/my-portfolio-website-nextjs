@@ -80,6 +80,16 @@ for(const p of pages) {
 for(const route of allRoutes) {
   const file=new URL(route==='/'?'index.html':`${route.slice(1)}index.html`,out);
   const rendered=await readFile(file,'utf8');
+  const blocks=[...rendered.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+  assert.ok(blocks.length, `${route}: missing JSON-LD`);
+  function checkSchemaValue(value) {
+    if (typeof value === 'string') assert.ok(!['undefined','null'].includes(value.trim()), `${route}: placeholder schema value`);
+    else if (Array.isArray(value)) value.forEach(checkSchemaValue);
+    else if (value && typeof value === 'object') Object.values(value).forEach(checkSchemaValue);
+  }
+  for (const block of blocks) checkSchemaValue(JSON.parse(block[1]));
+  assert.ok(!rendered.includes('ashishmakwana.in'), `${route}: unrelated identity domain`);
+
   for(const match of rendered.matchAll(/(?:href|src)="([^"<>]+)"/g)) {
     const href=match[1].replaceAll('&amp;','&');
     if(!href.startsWith('/') && !href.startsWith('#')) continue;

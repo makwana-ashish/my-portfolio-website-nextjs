@@ -2,7 +2,7 @@
 
 > Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-12
 
 ### Key facts
 - Name: Ashish Makwana
@@ -928,8 +928,22 @@ A useful planning artifact is a small set of user journeys plus a tenant-and-per
 - Tradeoff to discuss: simplicity today versus boundaries that may be needed later.
 - Review signal: a new access requirement no longer fits the documented model.
 
+## Shared database or separate tenant databases?
+Choose tenant isolation around access requirements, recovery needs and the operating capacity of the team. A database boundary is only one control; authorization must also cover APIs, background jobs, caches and exports.
+
+| Decision | Shared database with row-level security | Separate tenant databases |
+|---|---|---|
+| Access boundary | Policies can constrain rows; application roles and connection context need careful review | Database credentials can separate tenants; application routing still needs authorization |
+| Recovery | Restoring one tenant may require a selective recovery process | A tenant database can be restored independently when backups support it |
+| Schema changes | A shared schema simplifies coordinated changes | Migrations must be applied and tracked across databases |
+| Operating effort | Fewer databases, with shared capacity and policy management | More databases, credentials, backups and capacity decisions |
+| Verification | Test tenant context, privileged roles and policy bypass paths | Test tenant routing, credential boundaries and backup isolation |
 
 
+
+
+## References
+- [PostgreSQL row security policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 
 ## Related pages
 - [Discuss your technical challenge](https://ashishmakwana.com/work-with-me/): A practical starting point for a product conversation.
@@ -1022,8 +1036,23 @@ This exercise turns an abstract recovery plan into a concrete list of prerequisi
 - Tradeoff to discuss: release speed versus the safeguards needed for the change.
 - Review signal: the team cannot describe a recovery path before deployment.
 
+## Managed containers or Kubernetes?
+Compare the work your team needs to operate before choosing a platform. Both approaches still require access controls, observability, recovery procedures and cost ownership.
+
+| Decision | Managed container service | Managed Kubernetes |
+|---|---|---|
+| Starting point | Run container services through the provider’s deployment model | Run workloads through Kubernetes APIs and cluster resources |
+| Team knowledge | Provider-specific service, networking and deployment concepts | Kubernetes workloads, networking, access and cluster add-ons |
+| Operating ownership | Application releases, scaling settings and service configuration | Application releases plus workload policies, add-ons and cluster lifecycle decisions |
+| Fits when | The service model meets the product’s deployment requirements | Kubernetes capabilities or ecosystem integrations resolve a concrete requirement |
+| Review before choosing | Recovery, networking, portability and total operating cost | Recovery, upgrade process, policy management and total operating cost |
 
 
+
+
+## References
+- [Amazon ECS operating model](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html)
+- [Amazon EKS operating model](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)
 
 ## Related pages
 - [Discuss your technical challenge](https://ashishmakwana.com/work-with-me/): A practical starting point for a product conversation.

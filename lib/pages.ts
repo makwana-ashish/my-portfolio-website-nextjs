@@ -258,6 +258,28 @@ for (const [path, summary] of Object.entries(pageSummaries)) {
   page.updatedAt = '2026-12-08';
 }
 
+// Decision comparisons describe general engineering tradeoffs, not project outcomes.
+byPath('expertise/saas-architecture').sections.push({
+  id: 'tenant-isolation-options', title: 'Shared database or separate tenant databases?',
+  paragraphs: ['Choose tenant isolation around access requirements, recovery needs and the operating capacity of the team. A database boundary is only one control; authorization must also cover APIs, background jobs, caches and exports.'],
+  markdown: '| Decision | Shared database with row-level security | Separate tenant databases |\n|---|---|---|\n| Access boundary | Policies can constrain rows; application roles and connection context need careful review | Database credentials can separate tenants; application routing still needs authorization |\n| Recovery | Restoring one tenant may require a selective recovery process | A tenant database can be restored independently when backups support it |\n| Schema changes | A shared schema simplifies coordinated changes | Migrations must be applied and tracked across databases |\n| Operating effort | Fewer databases, with shared capacity and policy management | More databases, credentials, backups and capacity decisions |\n| Verification | Test tenant context, privileged roles and policy bypass paths | Test tenant routing, credential boundaries and backup isolation |',
+});
+byPath('expertise/saas-architecture').references = [
+  ...(byPath('expertise/saas-architecture').references ?? []),
+  { title: 'PostgreSQL row security policies', href: 'https://www.postgresql.org/docs/current/ddl-rowsecurity.html' },
+];
+byPath('expertise/cloud-infrastructure').sections.push({
+  id: 'operating-model-options', title: 'Managed containers or Kubernetes?',
+  paragraphs: ['Compare the work your team needs to operate before choosing a platform. Both approaches still require access controls, observability, recovery procedures and cost ownership.'],
+  markdown: '| Decision | Managed container service | Managed Kubernetes |\n|---|---|---|\n| Starting point | Run container services through the provider’s deployment model | Run workloads through Kubernetes APIs and cluster resources |\n| Team knowledge | Provider-specific service, networking and deployment concepts | Kubernetes workloads, networking, access and cluster add-ons |\n| Operating ownership | Application releases, scaling settings and service configuration | Application releases plus workload policies, add-ons and cluster lifecycle decisions |\n| Fits when | The service model meets the product’s deployment requirements | Kubernetes capabilities or ecosystem integrations resolve a concrete requirement |\n| Review before choosing | Recovery, networking, portability and total operating cost | Recovery, upgrade process, policy management and total operating cost |',
+});
+byPath('expertise/cloud-infrastructure').references = [
+  ...(byPath('expertise/cloud-infrastructure').references ?? []),
+  { title: 'Amazon ECS operating model', href: 'https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html' },
+  { title: 'Amazon EKS operating model', href: 'https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html' },
+];
+for (const path of ['expertise/saas-architecture','expertise/cloud-infrastructure']) byPath(path).updatedAt = '2026-12-12';
+
 export function pageText(page: ContentPage) { return `# ${page.title}\n\n${page.description}\n\n${page.path === 'about' ? identity.definition+'\n\n' : ''}## Overview\n${page.answer}${page.summary ? '\n\n## Key takeaway\n'+page.summary : ''}\n\n${page.sections.map(s => `## ${s.title}\n${s.paragraphs.join('\n\n')}${s.markdown ? '\n\n'+s.markdown : ''}\n${s.bullets?.map(b=>'- '+b).join('\n') ?? ''}`).join('\n\n')}\n${page.faqs?.map(f=>`## ${f.question}\n${f.answer}`).join('\n\n') ?? ''}\n${page.source ? `Source: [${page.source.title}](${page.source.href})` : ''}\n${page.references ? '\n## References\n'+page.references.map(r=>`- [${r.title}](${r.href})`).join('\n') : ''}\n`; }
 
 export function guideReadingMinutes(page: ContentPage) { return Math.max(1,Math.ceil(pageText(page).split(/\s+/).length/200)); }
