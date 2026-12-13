@@ -280,6 +280,12 @@ byPath('expertise/cloud-infrastructure').references = [
 ];
 for (const path of ['expertise/saas-architecture','expertise/cloud-infrastructure']) byPath(path).updatedAt = '2026-12-12';
 
+// Related implementation guides, with project attribution kept separate from general patterns.
+for (const path of ['expertise/ai-integration','guides/saas-architecture-planning']) {
+  byPath(path).links.unshift({ title: 'Multi-tenant RAG isolation and permissions', href: '/blog/multi-tenant-rag-saas/', description: 'Retrieval access, caches, erasure inventory and per-tenant usage.' });
+  byPath(path).updatedAt = '2026-12-13';
+}
+byPath('expertise/ai-integration').links.unshift({ title: 'MCP authentication for SaaS', href: '/blog/mcp-server-authentication-oauth/', description: 'Token audience, tenant membership, scopes and revocation.' });
 export function pageText(page: ContentPage) { return `# ${page.title}\n\n${page.description}\n\n${page.path === 'about' ? identity.definition+'\n\n' : ''}## Overview\n${page.answer}${page.summary ? '\n\n## Key takeaway\n'+page.summary : ''}\n\n${page.sections.map(s => `## ${s.title}\n${s.paragraphs.join('\n\n')}${s.markdown ? '\n\n'+s.markdown : ''}\n${s.bullets?.map(b=>'- '+b).join('\n') ?? ''}`).join('\n\n')}\n${page.faqs?.map(f=>`## ${f.question}\n${f.answer}`).join('\n\n') ?? ''}\n${page.source ? `Source: [${page.source.title}](${page.source.href})` : ''}\n${page.references ? '\n## References\n'+page.references.map(r=>`- [${r.title}](${r.href})`).join('\n') : ''}\n`; }
 
 export function guideReadingMinutes(page: ContentPage) { return Math.max(1,Math.ceil(pageText(page).split(/\s+/).length/200)); }

@@ -1,0 +1,193 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ashishmakwana.com/#person",
+      "name": "Ashish Makwana",
+      "url": "https://ashishmakwana.com/",
+      "jobTitle": "Co-Founder & Chief Technology Officer",
+      "description": "Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.",
+      "mainEntityOfPage": "https://ashishmakwana.com/about/",
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Chief Technology Officer",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Ahmedabad"
+        }
+      },
+      "image": "https://ashishmakwana.com/images/portrait-800.webp",
+      "sameAs": [
+        "https://www.linkedin.com/in/ashishhmakwana/",
+        "https://github.com/makwana-ashish"
+      ],
+      "email": "mailto:ashish@whitestorksoft.com",
+      "worksFor": {
+        "@id": "https://www.whitestorksoft.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ahmedabad",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Shree Swami Vivekananda College"
+      },
+      "knowsAbout": [
+        "SaaS architecture",
+        "Node.js",
+        "TypeScript",
+        "AWS",
+        "Microservices",
+        "LLM applications",
+        "Retrieval-augmented generation",
+        "AI agents",
+        "Engineering leadership"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.whitestorksoft.com/#organization",
+      "name": "Whitestork Software",
+      "url": "https://www.whitestorksoft.com",
+      "founder": {
+        "@id": "https://ashishmakwana.com/#person"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ashishmakwana.com/#website",
+      "url": "https://ashishmakwana.com/",
+      "name": "Ashish Makwana",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://ashishmakwana.com/#person"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ashishmakwana.com/blog/multi-tenant-rag-saas/#article",
+      "url": "https://ashishmakwana.com/blog/multi-tenant-rag-saas/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ashishmakwana.com/blog/multi-tenant-rag-saas/"
+      },
+      "headline": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost (2026 CTO Guide)",
+      "description": "A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.",
+      "abstract": "Multi-tenant RAG can leak data through a **tenant ID taken from the wrong place**, a **cache shared across customers**, or a **filter that silently drops results**. Choose your isolation model by blast radius and deletion cost, derive tenant membership from verified authorization context, and test for cross-tenant leaks on every build.",
+      "datePublished": "2026-12-13T00:00:00+05:30",
+      "dateModified": "2026-12-13T00:00:00+05:30",
+      "timeRequired": "PT15M",
+      "wordCount": 2886,
+      "inLanguage": "en",
+      "articleSection": "AI integration",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ashishmakwana.com/blog/multi-tenant-rag-saas.png",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@id": "https://ashishmakwana.com/#person",
+        "name": "Ashish Makwana",
+        "url": "https://ashishmakwana.com/"
+      },
+      "publisher": {
+        "@id": "https://ashishmakwana.com/#person",
+        "name": "Ashish Makwana",
+        "url": "https://ashishmakwana.com/"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ashishmakwana.com/blog/#blog"
+      },
+      "citation": [
+        "https://github.com/pgvector/pgvector#iterative-index-scans",
+        "https://qdrant.tech/documentation/manage-data/multitenancy/",
+        "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ashishmakwana.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ashishmakwana.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost (2026 CTO Guide)",
+          "item": "https://ashishmakwana.com/blog/multi-tenant-rag-saas/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ashishmakwana.com/blog/multi-tenant-rag-saas/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the safest way to isolate tenants in a RAG system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A separate deployment can offer a stronger boundary when credentials and infrastructure are isolated. A separate collection simplifies routing and deletion, but shared credentials can still cross that boundary. A shared store can be safe when the database enforces the boundary, for example with PostgreSQL row-level security, rather than relying on application code to add a filter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use one vector index for all my customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and many SaaS products do. But every query must be tenant-filtered by a single module that can't be bypassed, you must check that filtered queries still return enough results, and large or regulated customers should be able to move to dedicated storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I handle document permissions inside one customer account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Store the groups allowed to read each chunk and filter on them at query time. For highly sensitive sources, also check permissions live against the source system before sending results to the model. Expand group membership at query time so team changes don't require re-indexing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my RAG return fewer results for small tenants?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Approximate vector indexes often apply filters after finding the nearest neighbours, so most candidates are removed when a tenant owns a small share of the data. Iterative scans, tenant-aware indexes and namespaces can help. Measure recall and latency with your actual filters and scan limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I delete a customer's data from a RAG system?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "List every derived copy (chunks, embeddings, keyword indexes, caches, traces, evaluation sets and provider-side copies), delete each by tenant or document ID, and verify the deletion by running retrieval tests for that tenant's unique test phrases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I test that one tenant cannot see another tenant's data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ingest a unique \"canary\" phrase for each test tenant, then in CI try to retrieve it as every other tenant, including with prompt-injection queries. Fail the build if a canary appears in any result, cache entry or model output."
+          }
+        }
+      ]
+    }
+  ]
+}

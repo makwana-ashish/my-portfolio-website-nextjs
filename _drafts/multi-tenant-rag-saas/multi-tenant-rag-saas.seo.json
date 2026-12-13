@@ -1,0 +1,100 @@
+{
+  "slug": "multi-tenant-rag-saas",
+  "canonical": "https://ashishmakwana.com/blog/multi-tenant-rag-saas/",
+  "lang": "en",
+  "title": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost",
+  "h1": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost (2026 CTO Guide)",
+  "metaDescription": "A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.",
+  "robots": "index, follow",
+  "category": "AI integration",
+  "author": "Ashish Makwana",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "readingTime": "15 min read",
+  "wordCount": 2886,
+  "openGraph": {
+    "og:type": "article",
+    "og:site_name": "Ashish Makwana",
+    "og:url": "https://ashishmakwana.com/blog/multi-tenant-rag-saas/",
+    "og:title": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost",
+    "og:description": "A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.",
+    "og:image": "https://ashishmakwana.com/blog/multi-tenant-rag-saas.png",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:alt": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost (2026 CTO Guide)",
+    "article:published_time": "2026-12-13T00:00:00+05:30",
+    "article:modified_time": "2026-12-13T00:00:00+05:30"
+  },
+  "twitter": {
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost",
+    "twitter:description": "A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.",
+    "twitter:image": "https://ashishmakwana.com/blog/multi-tenant-rag-saas.png"
+  },
+  "toc": [
+    {
+      "id": "takeaway",
+      "label": "The short answer"
+    },
+    {
+      "id": "before-you-build",
+      "label": "Before you build"
+    },
+    {
+      "id": "what-is-multi-tenant-rag",
+      "label": "What is multi-tenant RAG?"
+    },
+    {
+      "id": "step-1-choose-an-isolation-model",
+      "label": "Choose an isolation model"
+    },
+    {
+      "id": "step-2-take-the-tenant-from-the-session-never-from-the-request",
+      "label": "Take the tenant from the session, never from the request"
+    },
+    {
+      "id": "step-3-permission-aware-retrieval-inside-a-tenant",
+      "label": "Permission-aware retrieval inside a tenant"
+    },
+    {
+      "id": "step-4-don-t-let-the-tenant-filter-destroy-recall",
+      "label": "Don't let the tenant filter destroy recall"
+    },
+    {
+      "id": "step-5-the-leaks-nobody-checks-caches-logs-and-evaluation-data",
+      "label": "The leaks nobody checks — caches, logs and evaluation data"
+    },
+    {
+      "id": "step-6-deletion-and-gdpr-erasure-plan-an-erasure-manifest",
+      "label": "Deletion and GDPR erasure — plan an erasure manifest"
+    },
+    {
+      "id": "step-7-know-the-cost-of-each-tenant",
+      "label": "Know the cost of each tenant"
+    },
+    {
+      "id": "step-8-test-for-cross-tenant-leaks-on-every-build",
+      "label": "Test for cross-tenant leaks on every build"
+    },
+    {
+      "id": "how-rag-fits-behind-an-mcp-server",
+      "label": "How RAG fits behind an MCP server"
+    },
+    {
+      "id": "common-mistakes",
+      "label": "Common mistakes"
+    },
+    {
+      "id": "key-takeaways",
+      "label": "Key takeaways"
+    },
+    {
+      "id": "questions",
+      "label": "Questions & answers"
+    },
+    {
+      "id": "references",
+      "label": "References"
+    }
+  ]
+}

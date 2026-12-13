@@ -6,7 +6,7 @@
   "category": "Applied AI & SaaS",
   "draft": false,
   "published": "2026-12-09",
-  "updated": "2026-12-09",
+  "updated": "2026-12-13",
   "takeaway": "Build an MCP server for your SaaS if customers want to use your product from AI assistants, and your data or actions matter inside their daily work. Run it as a remote server over Streamable HTTP, protect it with OAuth, and expose a small set of task-shaped tools, not your whole API. Start read-only, then add writes.",
   "sections": [
     {
@@ -150,6 +150,14 @@
   ],
   "links": [
     {
+      "title": "MCP authentication and tenant-bound tokens",
+      "href": "/blog/mcp-server-authentication-oauth/"
+    },
+    {
+      "title": "Multi-tenant RAG isolation and permissions",
+      "href": "/blog/multi-tenant-rag-saas/"
+    },
+    {
       "title": "Discuss your SaaS architecture",
       "href": "/work-with-me/"
     },
@@ -162,6 +170,6 @@
       "href": "/blog/amazon-ergo-bedrock-saas-evaluation/"
     }
   ],
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-13",
   "faqSchema": true
 }

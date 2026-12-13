@@ -1,0 +1,92 @@
+{
+  "slug": "mcp-server-authentication-oauth",
+  "canonical": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth/",
+  "lang": "en",
+  "title": "MCP Server Authentication: OAuth 2.1 for SaaS (2026)",
+  "h1": "MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)",
+  "metaDescription": "How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.",
+  "robots": "index, follow",
+  "category": "AI integration",
+  "author": "Ashish Makwana",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "readingTime": "15 min read",
+  "wordCount": 2999,
+  "openGraph": {
+    "og:type": "article",
+    "og:site_name": "Ashish Makwana",
+    "og:url": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth/",
+    "og:title": "MCP Server Authentication: OAuth 2.1 for SaaS (2026)",
+    "og:description": "How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.",
+    "og:image": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth.png",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:alt": "MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)",
+    "article:published_time": "2026-12-13T00:00:00+05:30",
+    "article:modified_time": "2026-12-13T00:00:00+05:30"
+  },
+  "twitter": {
+    "twitter:card": "summary_large_image",
+    "twitter:title": "MCP Server Authentication: OAuth 2.1 for SaaS (2026)",
+    "twitter:description": "How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.",
+    "twitter:image": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth.png"
+  },
+  "toc": [
+    {
+      "id": "takeaway",
+      "label": "The short answer"
+    },
+    {
+      "id": "before-you-build",
+      "label": "Before you build"
+    },
+    {
+      "id": "what-is-mcp-server-authentication",
+      "label": "What is MCP server authentication?"
+    },
+    {
+      "id": "the-three-roles-mapped-to-your-saas",
+      "label": "The three roles, mapped to your SaaS"
+    },
+    {
+      "id": "how-the-flow-works-in-7-steps",
+      "label": "How the flow works in 7 steps"
+    },
+    {
+      "id": "what-changed-in-2026-client-id-metadata-documents",
+      "label": "What changed in 2026: Client ID Metadata Documents"
+    },
+    {
+      "id": "the-part-the-specification-leaves-to-you-tenants",
+      "label": "The part the specification leaves to you: tenants"
+    },
+    {
+      "id": "build-or-buy-the-authorization-server",
+      "label": "Build or buy the authorization server?"
+    },
+    {
+      "id": "code-validating-tokens-and-resolving-the-tenant-typescript",
+      "label": "Code: validating tokens and resolving the tenant (TypeScript)"
+    },
+    {
+      "id": "security-checklist-for-a-remote-mcp-server",
+      "label": "Security checklist for a remote MCP server"
+    },
+    {
+      "id": "common-mistakes",
+      "label": "Common mistakes"
+    },
+    {
+      "id": "key-takeaways",
+      "label": "Key takeaways"
+    },
+    {
+      "id": "questions",
+      "label": "Questions & answers"
+    },
+    {
+      "id": "references",
+      "label": "References"
+    }
+  ]
+}

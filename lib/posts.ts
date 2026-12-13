@@ -1,3 +1,5 @@
+import ragPost from '../content/multi-tenant-rag-saas.json' with { type: 'json' };
+import authPost from '../content/mcp-server-authentication-oauth.json' with { type: 'json' };
 import mcpPost from '../content/mcp-server-for-saas.json' with { type: 'json' };
 import ergoPost from '../content/amazon-ergo-bedrock-saas-evaluation.json' with { type: 'json' };
 import mentalHealthPost from '../content/white-label-mental-health-platform.json' with { type: 'json' };
@@ -13,7 +15,7 @@ export type Post = {
 };
 // Only reviewed articles listed here are included in public outputs.
 // Earlier starter posts are archived in content/unpublished-posts.json.
-const articles: Post[] = [ergoPost as Post, mentalHealthPost as Post, mcpPost as Post];
+const articles: Post[] = [ergoPost as Post, mentalHealthPost as Post, mcpPost as Post, authPost as Post, ragPost as Post];
 export const posts = articles.filter(post => !post.draft).sort((a,b) => b.published.localeCompare(a.published));
 // Drafts appear only in the local Next.js development app. Static releases stay published-only.
 export function getBlogPosts() {
@@ -35,4 +37,4 @@ export function postText(post: Post) {
 }
 
 // Meaningful blog-index navigation update; never derived from build time.
-export const blogIndex = { updatedAt: '2026-12-09' };
+export const blogIndex = { updatedAt: '2026-12-13' };

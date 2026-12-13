@@ -23,13 +23,13 @@ for(const item of post.faqs)assert.ok(html.includes(`<p>${escape(item.answer)}</
 const article=schema['@graph'].find(n=>n['@type']==='BlogPosting');
 assert.equal(article.timeRequired,'PT12M');
 assert.equal(article.wordCount,articleWordCount(post));
-assert.ok(article.dateModified.startsWith('2026-12-09'));
+assert.ok(article.dateModified.startsWith(post.updated));
 assert.ok(html.includes('property="og:url" content="https://ashishmakwana.com/blog/mcp-server-for-saas/"'));
 assert.ok(html.includes(`<p class="article-deck">${escape(post.description)}</p>`));
 const meta=JSON.parse(await readFile(new URL('mcp-server-for-saas.seo.json',directory),'utf8'));
 assert.equal(meta.readingTime,'12 min read');assert.equal(meta.metaDescription,post.description);
 assert.equal(meta.wordCount,articleWordCount(post));
-assert.equal(meta.dateModified,'2026-12-09');
+assert.equal(meta.dateModified,post.updated);
 assert.equal(meta.openGraph['og:url'],'https://ashishmakwana.com/blog/mcp-server-for-saas/');
 assert.deepEqual(JSON.parse(await readFile(new URL('mcp-server-for-saas.schema.json',directory),'utf8')),schema);
 await access(new URL('blog/mcp-server-for-saas.png',out));

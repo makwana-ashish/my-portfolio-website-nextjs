@@ -1,0 +1,195 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ashishmakwana.com/#person",
+      "name": "Ashish Makwana",
+      "url": "https://ashishmakwana.com/",
+      "jobTitle": "Co-Founder & Chief Technology Officer",
+      "description": "Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.",
+      "mainEntityOfPage": "https://ashishmakwana.com/about/",
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Chief Technology Officer",
+        "occupationLocation": {
+          "@type": "City",
+          "name": "Ahmedabad"
+        }
+      },
+      "image": "https://ashishmakwana.com/images/portrait-800.webp",
+      "sameAs": [
+        "https://www.linkedin.com/in/ashishhmakwana/",
+        "https://github.com/makwana-ashish"
+      ],
+      "email": "mailto:ashish@whitestorksoft.com",
+      "worksFor": {
+        "@id": "https://www.whitestorksoft.com/#organization"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ahmedabad",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Shree Swami Vivekananda College"
+      },
+      "knowsAbout": [
+        "SaaS architecture",
+        "Node.js",
+        "TypeScript",
+        "AWS",
+        "Microservices",
+        "LLM applications",
+        "Retrieval-augmented generation",
+        "AI agents",
+        "Engineering leadership"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.whitestorksoft.com/#organization",
+      "name": "Whitestork Software",
+      "url": "https://www.whitestorksoft.com",
+      "founder": {
+        "@id": "https://ashishmakwana.com/#person"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ashishmakwana.com/#website",
+      "url": "https://ashishmakwana.com/",
+      "name": "Ashish Makwana",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://ashishmakwana.com/#person"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth/#article",
+      "url": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth/",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth/"
+      },
+      "headline": "MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)",
+      "description": "How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.",
+      "abstract": "Your MCP server is an OAuth **resource server**: it checks tokens, it does not issue them. For a SaaS, the hard part is not the OAuth flow. It is deciding **which tenant a token belongs to, which tools it can call, and how a customer admin revokes it**. Settle those three decisions first, then pick an authorization server.",
+      "datePublished": "2026-12-13T00:00:00+05:30",
+      "dateModified": "2026-12-13T00:00:00+05:30",
+      "timeRequired": "PT15M",
+      "wordCount": 2999,
+      "inLanguage": "en",
+      "articleSection": "AI integration",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth.png",
+        "width": 1200,
+        "height": 630
+      },
+      "author": {
+        "@id": "https://ashishmakwana.com/#person",
+        "name": "Ashish Makwana",
+        "url": "https://ashishmakwana.com/"
+      },
+      "publisher": {
+        "@id": "https://ashishmakwana.com/#person",
+        "name": "Ashish Makwana",
+        "url": "https://ashishmakwana.com/"
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ashishmakwana.com/blog/#blog"
+      },
+      "citation": [
+        "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+        "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+        "https://www.rfc-editor.org/rfc/rfc9728",
+        "https://www.rfc-editor.org/rfc/rfc8707",
+        "https://www.rfc-editor.org/rfc/rfc8414",
+        "https://www.rfc-editor.org/rfc/rfc9207",
+        "https://www.rfc-editor.org/rfc/rfc6750"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ashishmakwana.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://ashishmakwana.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)",
+          "item": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ashishmakwana.com/blog/mcp-server-authentication-oauth/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does my MCP server need OAuth if it only runs locally?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Local servers that use the stdio transport should take credentials from the environment, such as an API key in a config file. The OAuth specification applies to remote, HTTP-based MCP servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the MCP server issue its own tokens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The specification allows the authorization server to be hosted together with the resource server. In practice, keep them separate. Your MCP server stays a simple token validator, and you can change identity providers without touching tool code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a Client ID Metadata Document?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a JSON document, hosted at an HTTPS URL, that describes an OAuth client: its name, redirect URIs and other metadata. The URL itself is used as the `client_id`. Your authorization server fetches it during login, so AI clients don't need to register in advance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop an agent from acting on the wrong customer account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bind the token to the tenant. Either issue tokens whose audience is a tenant-specific MCP endpoint, or include a tenant claim taken from your user directory. Then resolve the tenant on the server for every call, and never accept a tenant ID as a tool argument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should MCP access tokens last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 5–15-minute lifetime is a possible design choice, not an MCP requirement. Choose it around risk, load and revocation needs. Locally validated tokens may remain usable until expiry unless the server also checks revocation. Refresh tokens are at the authorization server's discretion, so clients must not assume they will receive one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an enterprise customer be able to see?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A list of connected AI clients per user, the scopes each one holds, when each was last used, a revoke button, a policy that blocks write scopes, and an exportable log of every tool call."
+          }
+        }
+      ]
+    }
+  ]
+}

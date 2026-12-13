@@ -4,7 +4,7 @@ Canonical URL: https://ashishmakwana.com/blog/mcp-server-for-saas/
 
 By Ashish Makwana
 Published: 2026-12-09
-Updated: 2026-12-09
+Updated: 2026-12-13
 
 Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.
 
@@ -254,6 +254,8 @@ Yes, if customers need your product inside supported AI workflows. Your API rema
 - [TypeScript SDK: require authorization](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/authorization.md)
 
 ## Related resources
+- [MCP authentication and tenant-bound tokens](/blog/mcp-server-authentication-oauth/)
+- [Multi-tenant RAG isolation and permissions](/blog/multi-tenant-rag-saas/)
 - [Discuss your SaaS architecture](/work-with-me/)
 - [Explore AI integration](/expertise/ai-integration/)
 - [Amazon Ergo on Bedrock: what to test before switching](/blog/amazon-ergo-bedrock-saas-evaluation/)
