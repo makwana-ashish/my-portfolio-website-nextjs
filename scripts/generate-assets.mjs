@@ -84,9 +84,7 @@ for (const p of cards) {
   await sharp(Buffer.from(image)).png().toFile(new URL(`blog/${p.slug}.png`,dir).pathname);
 }
 for(const p of posts) await writeFile(new URL(`blog/${p.slug}.txt`,dir),`Canonical URL: ${site.url}/blog/${p.slug}/\n\n${postText(p)}`);
-const feed=`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ashish Makwana — Engineering notebook</title><link>${site.url}/blog/</link><description>Notes on software, systems and technical leadership.</description><language>en</language><atom:link href="${site.url}/feed.xml" rel="self" type="application/rss+xml"/>${posts.map(p=>`<item><title>${escapeXml(p.title)}</title><link>${site.url}/blog/${p.slug}/</link><guid isPermaLink="true">${site.url}/blog/${p.slug}/</guid><description>${escapeXml(p.description)}</description><category>${escapeXml(p.category)}</category><pubDate>${new Date(p.published+'T00:00:00+05:30').toUTCString()}</pubDate></item>`).join('')}</channel></rss>`;
-await writeFile(new URL('feed.xml',dir),feed);
-console.log(`Generated ${posts.length} article text exports, social cards and RSS feed.`);
+await (await import('./generate-feeds.mjs')).generateFeeds();
 
 await mkdir(new URL('pages/',dir),{recursive:true});
 for(const name of await readdir(new URL('pages/',dir))) {

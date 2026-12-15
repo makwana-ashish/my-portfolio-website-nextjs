@@ -1,1 +1,837 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Ashish Makwana — Engineering notebook</title><link>https://ashishmakwana.com/blog/</link><description>Notes on software, systems and technical leadership.</description><language>en</language><atom:link href="https://ashishmakwana.com/feed.xml" rel="self" type="application/rss+xml"/><item><title>MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)</title><link>https://ashishmakwana.com/blog/mcp-server-authentication-oauth/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/mcp-server-authentication-oauth/</guid><description>How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.</description><category>AI integration</category><pubDate>Sat, 12 Dec 2026 18:30:00 GMT</pubDate></item><item><title>Multi-Tenant RAG for SaaS: Isolation, Permissions &amp; Cost (2026 CTO Guide)</title><link>https://ashishmakwana.com/blog/multi-tenant-rag-saas/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/multi-tenant-rag-saas/</guid><description>A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.</description><category>AI integration</category><pubDate>Sat, 12 Dec 2026 18:30:00 GMT</pubDate></item><item><title>MCP Server for SaaS: When to Build One and How (2026 CTO Guide)</title><link>https://ashishmakwana.com/blog/mcp-server-for-saas/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/mcp-server-for-saas/</guid><description>Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.</description><category>Applied AI &amp; SaaS</category><pubDate>Tue, 08 Dec 2026 18:30:00 GMT</pubDate></item><item><title>Amazon Ergo on Bedrock: What to Test Before Switching</title><link>https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/</guid><description>Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.</description><category>Applied AI &amp; SaaS</category><pubDate>Fri, 04 Dec 2026 18:30:00 GMT</pubDate></item><item><title>White-Label Mental Health Platforms: A 2026 Buyer’s Guide</title><link>https://ashishmakwana.com/blog/white-label-mental-health-platform/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/white-label-mental-health-platform/</guid><description>Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.</description><category>Healthtech SaaS</category><pubDate>Fri, 04 Dec 2026 18:30:00 GMT</pubDate></item></channel></rss>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Ashish Makwana — Engineering notebook</title><link>https://ashishmakwana.com/blog/</link><description>Notes on software, systems and technical leadership.</description><language>en</language><lastBuildDate>Sat, 12 Dec 2026 18:30:00 GMT</lastBuildDate><image><url>https://ashishmakwana.com/icon-192.png</url><title>Ashish Makwana — Engineering notebook</title><link>https://ashishmakwana.com/blog/</link></image><copyright>Copyright 2026 Ashish Makwana</copyright><generator>Ashish Makwana static publishing</generator><atom:link href="https://ashishmakwana.com/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)</title><link>https://ashishmakwana.com/blog/mcp-server-authentication-oauth/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/mcp-server-authentication-oauth/</guid><description>How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.</description><category>AI integration</category><pubDate>Sat, 12 Dec 2026 18:30:00 GMT</pubDate><dc:creator>Ashish Makwana</dc:creator><content:encoded><![CDATA[<p>By Ashish Makwana
+Published: 2026-12-13
+Updated: 2026-12-13</p>
+<p>How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.</p>
+<h2>Key takeaway</h2>
+<p>Your MCP server is an OAuth <strong>resource server</strong>: it checks tokens, it does not issue them. For a SaaS, the hard part is not the OAuth flow. It is deciding <strong>which tenant a token belongs to, which tools it can call, and how a customer admin revokes it</strong>. Settle those three decisions first, then pick an authorization server.</p>
+<h2>Before you build</h2>
+<p>In my <a href="https://ashishmakwana.com/blog/mcp-server-for-saas/">guide to building an MCP server for SaaS</a>, security got one section. The next architectural question is: <em>&quot;An AI agent is about to call our product on a customer&#x27;s behalf. How do we know whose data it is touching?&quot;</em></p>
+<p>This post answers that question for a <strong>remote, multi-tenant MCP server</strong>. It covers what the current MCP specification requires, what changed in 2026, and the SaaS-specific decisions that the specification deliberately leaves to you.</p>
+<p>Planwell and its endpoints are fictional examples. Choose the token lifetime and approval policy for your product’s risk and operating model.</p>
+<h2>What is MCP server authentication?</h2>
+<p><strong>MCP server authentication is the OAuth 2.1 process that lets an AI client, such as an assistant or agent, call a protected MCP server on behalf of a signed-in user.</strong> The client never sees the user&#x27;s password. It receives a short-lived access token that names the MCP server as its audience, and the server checks that token on every request before running any tool.</p>
+<p>Two scope notes:</p>
+<ul>
+<li>Authorization in MCP is <strong>optional</strong> and applies to <strong>HTTP-based</strong> servers. A local server that runs over stdio should read credentials from its environment instead.</li>
+<li>The specification defines how the client obtains a token. It does <strong>not</strong> define how your product maps that token to a tenant, a role or a plan. That part is yours.</li>
+</ul>
+<h2>The three roles, mapped to your SaaS</h2>
+<table><thead><tr><th>OAuth 2.1 role</th><th>In MCP</th><th>In your SaaS</th><th>Owns</th></tr></thead><tbody><tr><td>Resource server</td><td>MCP server</td><td><code>mcp.planwell.example</code></td><td>Validating tokens, enforcing scopes, running tools</td></tr><tr><td>Authorization server</td><td>Separate service or your auth stack</td><td>Auth0, WorkOS, Cognito, Keycloak or your own</td><td>Login, consent, issuing tokens</td></tr><tr><td>Client</td><td>AI app or agent</td><td>Claude, ChatGPT, an IDE, a customer&#x27;s internal agent</td><td>Discovery, registration, PKCE, storing tokens</td></tr></tbody></table>
+<p>One architecture risk is the MCP server issuing its own tokens &quot;just for now&quot;. Keep it a pure resource server. It is easier to secure, easier to audit and easier to replace later.</p>
+<h2>How the flow works in 7 steps</h2>
+<ol>
+<li>
+<p><strong>The client calls the MCP server without a token.</strong> The server responds <code>401 Unauthorized</code> with a <code>WWW-Authenticate</code> header that points to its metadata and, ideally, the scopes this operation needs:</p>
+<pre><code class="language-http">HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer resource_metadata=&quot;https://mcp.planwell.example/.well-known/oauth-protected-resource/t/acme&quot;,
+                         scope=&quot;projects:read&quot;
+</code></pre>
+</li>
+<li>
+<p><strong>The client fetches the Protected Resource Metadata</strong> (RFC 9728). Protected servers following the authorization specification must publish it. It lists the authorization server(s) that the client should use.</p>
+</li>
+<li>
+<p><strong>The client discovers the authorization server&#x27;s endpoints</strong> through OAuth Authorization Server Metadata (RFC 8414) or OpenID Connect Discovery. Your authorization server must support at least one, and clients must support both discovery mechanisms.</p>
+</li>
+<li>
+<p><strong>The client gets a client ID.</strong> In 2026 this is usually a Client ID Metadata Document (explained in the next section).</p>
+</li>
+<li>
+<p><strong>The user signs in and consents in the browser.</strong> The client uses PKCE and sends a <code>resource</code> parameter set to your MCP server&#x27;s canonical URI, for example <code>https://mcp.planwell.example/t/acme</code>.</p>
+</li>
+<li>
+<p><strong>The client exchanges the code for an access token.</strong> It sends the PKCE verifier and the same <code>resource</code> value. In the authorization response, the authorization server should return <code>iss</code>; the client validates that value against the expected issuer before exchanging the code (RFC 9207). This protects against mix-up attacks.</p>
+</li>
+<li>
+<p><strong>The client calls tools with <code>Authorization: Bearer &lt;token&gt;</code> on every request.</strong> Your server validates the token, confirms that <strong>you</strong> are the audience, resolves the tenant and checks the scope for that specific tool.</p>
+</li>
+</ol>
+<p>Never put tokens in query strings. The specification forbids it, and query strings end up in logs.</p>
+<h2>What changed in 2026: Client ID Metadata Documents</h2>
+<p>Older MCP tutorials tell you to support <strong>Dynamic Client Registration</strong> (DCR), where every AI client registers itself by calling a <code>/register</code> endpoint. The current specification (2026-07-28) changes the default:</p>
+<ul>
+<li>Authorization servers and clients <strong>should</strong> support <strong>OAuth Client ID Metadata Documents (CIMD)</strong>.</li>
+<li>DCR is <strong>deprecated</strong>. It remains available for backward compatibility.</li>
+<li>Pre-registration (you issue a client ID manually) is still valid for clients you already know.</li>
+</ul>
+<p>With CIMD, the client&#x27;s ID <strong>is an HTTPS URL</strong>. That URL serves a JSON document describing the client: its name, logo and allowed redirect URIs. Your authorization server fetches and validates it during the login flow.</p>
+<table><thead><tr><th>Registration method</th><th>Use when</th><th>Trade-off for a SaaS</th></tr></thead><tbody><tr><td><strong>Client ID Metadata Document</strong></td><td>Any AI client you have no prior relationship with (the common case)</td><td>No registration database to clean up. You must fetch remote URLs safely (see the checklist).</td></tr><tr><td><strong>Pre-registration</strong></td><td>Your own first-party agent, or an enterprise customer&#x27;s internal client</td><td>Most control. Manual onboarding.</td></tr><tr><td><strong>Dynamic Client Registration</strong> (deprecated)</td><td>Only when your authorization server cannot do CIMD yet</td><td>Thousands of orphaned client records, and an open endpoint to abuse</td></tr></tbody></table>
+<p><strong>Practical advice:</strong> if you are choosing an authorization server today, make CIMD support a requirement, not a nice-to-have. If your current provider only supports DCR, put rate limits and automatic expiry on registered clients, and plan the migration.</p>
+<h2>The part the specification leaves to you: tenants</h2>
+<p>Everything above gets a valid token to your server. None of it tells you <strong>which customer account</strong> the agent is acting for. Here are four decisions to settle before implementation.</p>
+<h3>Decision 1: How does a token map to a tenant?</h3>
+<table><thead><tr><th>Option</th><th>How it works</th><th>Best for</th><th>Watch out for</th></tr></thead><tbody><tr><td><strong>A. Tenant claim</strong></td><td>The authorization server adds <code>tenant_id</code> (or <code>org_id</code>) to the token</td><td>Single-tenant users, or a verified workspace selected at consent</td><td>Resolve the selected tenant against membership before issuing the claim</td></tr><tr><td><strong>B. Tenant-scoped resource URI</strong></td><td>Each tenant gets its own MCP endpoint, for example <code>https://mcp.planwell.example/t/acme</code>. The token&#x27;s audience <em>is</em> that URI.</td><td>Users who belong to <strong>several</strong> workspaces (agencies, consultants)</td><td>More metadata documents to serve, one per tenant path</td></tr><tr><td><strong>C. Server-side lookup</strong></td><td>Token carries only the user (<code>sub</code>). The server looks up the user&#x27;s current tenant.</td><td>Simple internal tools</td><td>Ambiguous for multi-tenant users. &quot;Current tenant&quot; can change between two tool calls.</td></tr></tbody></table>
+<p><strong>The multi-workspace problem is real and under-discussed.</strong> A consultant in Planwell might belong to three client workspaces. With Option C, an agent asked to &quot;close all overdue tasks&quot; can act on whichever workspace the user last opened in the web app. That is a data-integrity incident waiting to happen.</p>
+<p>Identity providers differ here. Some recommend one MCP URL where the user picks a tenant at consent and the tenant goes into the token (Option A). Others recommend encoding the organisation in the resource URI path (Option B). Both are valid. My test is simple: <strong>if one user can belong to more than one tenant, prefer Option B.</strong></p>
+<p>The MCP specification allows a path in the canonical server URI when it is needed to identify an individual server. <strong>Option B uses that:</strong> the token is bound by audience to one workspace, so a token minted for <code>/t/acme</code> cannot be replayed against <code>/t/globex</code>. The user picks the workspace once, during consent, and audience validation enforces the endpoint boundary alongside current membership and resource checks.</p>
+<h3>Decision 2: Which scopes, and how fine-grained?</h3>
+<p>Map scopes to <strong>tool groups</strong>, not to your REST endpoints. Here is the scope map I would start Planwell with:</p>
+<table><thead><tr><th>Scope</th><th>Tools it unlocks</th><th>Risk</th></tr></thead><tbody><tr><td><code>projects:read</code></td><td><code>list_projects</code>, <code>get_project_summary</code></td><td>Low</td></tr><tr><td><code>tasks:read</code></td><td><code>search_tasks</code>, <code>get_task</code></td><td>Low</td></tr><tr><td><code>tasks:write</code></td><td><code>create_task</code>, <code>update_task_status</code></td><td>Medium</td></tr><tr><td><code>tasks:delete</code></td><td><code>bulk_close_tasks</code>, <code>delete_task</code></td><td>High</td></tr><tr><td><code>billing:read</code></td><td><code>get_invoice_summary</code></td><td>Sensitive, admin only</td></tr></tbody></table>
+<p>Put only the low-risk scopes in <code>scopes_supported</code> in your metadata. The specification describes that field as the minimum needed for basic functionality, with more requested later.</p>
+<h3>Decision 3: Use step-up authorization as a safety gate</h3>
+<p>This is my favourite pattern, and it is built into the specification. When a token lacks a scope, the server returns <code>403</code> with <code>error=&quot;insufficient_scope&quot;</code> and the scopes it needs:</p>
+<pre><code class="language-http">HTTP/1.1 403 Forbidden
+WWW-Authenticate: Bearer error=&quot;insufficient_scope&quot;,
+                         scope=&quot;tasks:delete&quot;,
+                         resource_metadata=&quot;https://mcp.planwell.example/.well-known/oauth-protected-resource/t/acme&quot;,
+                         error_description=&quot;Deleting tasks needs your explicit approval&quot;
+</code></pre>
+<p>A supporting client can request additional authorization. Broader consent may allow future calls without another prompt, so destructive actions still need a server-enforced confirmation or approval policy. Two scope rules:</p>
+<ul>
+<li>Return the <strong>complete required scope set</strong> for an operation in one challenge, not one per retry.</li>
+<li>Respect scope hierarchies. If <code>tasks:write</code> implies <code>tasks:read</code> in your model, do not challenge for both.</li>
+</ul>
+<h3>Decision 4: How does a customer admin revoke access?</h3>
+<p>Enterprise buyers will ask this in the security review. You need:</p>
+<ul>
+<li>A <strong>&quot;Connected AI apps&quot;</strong> screen per tenant listing the client name (from its metadata document), the user, the scopes and the last use.</li>
+<li><strong>Revoke</strong> per app, per user, and <strong>revoke all</strong> per tenant.</li>
+<li><strong>Short access-token lifetimes</strong>, for example 5–15 minutes as a design choice, bound exposure for locally validated JWTs. Immediate revocation needs an online check or denylist. Refresh tokens should be revocable at the authorization server.</li>
+<li>An admin policy toggle: <em>&quot;Allow AI clients to request write scopes.&quot;</em> Many regulated customers will switch it off at first.</li>
+</ul>
+<h2>Build or buy the authorization server?</h2>
+<table><thead><tr><th>Choice</th><th>Choose it when</th><th>Avoid it when</th></tr></thead><tbody><tr><td><strong>Managed identity provider</strong> (Auth0, WorkOS, Okta, Cognito, Descope and others)</td><td>You need managed identity operations and the provider supports your required standards</td><td>Data residency rules or per-user pricing break your model</td></tr><tr><td><strong>Self-hosted</strong> (Keycloak, Ory, Zitadel)</td><td>You need full control, on-premises or regional hosting</td><td>You lack the people to run and patch identity infrastructure</td></tr><tr><td><strong>Extend your existing SaaS auth</strong></td><td>You already run a standards-compliant OAuth 2.1 server</td><td>Your auth is session cookies plus API keys. Don&#x27;t bolt OAuth onto that under deadline.</td></tr></tbody></table>
+<p>Check each candidate for: OAuth 2.1 with PKCE (S256), RFC 8414 or OIDC discovery, <strong>Client ID Metadata Documents</strong>, resource indicators (RFC 8707) that set the token audience, the RFC 9207 <code>iss</code> response parameter, custom claims, and token revocation.</p>
+<h2>Code: validating tokens and resolving the tenant (TypeScript)</h2>
+<p>This middleware sits in front of Planwell&#x27;s MCP tool handlers. It uses the <code>jose</code> library to check the token against your authorization server&#x27;s JWKS, then applies the tenant and scope rules from the decisions above. It assumes Option B (tenant-scoped resource URIs).</p>
+<pre><code class="language-ts">// mcp-auth.ts
+import { createRemoteJWKSet, jwtVerify, type JWTPayload } from &quot;jose&quot;;
+
+const ISSUER = &quot;https://auth.planwell.example&quot;;
+const JWKS = createRemoteJWKSet(new URL(`${ISSUER}/.well-known/jwks.json`));
+const MCP_BASE = &quot;https://mcp.planwell.example&quot;;
+
+// Tool → required scope. Unlisted tools are denied by default.
+const TOOL_SCOPES: Record&lt;string, string&gt; = {
+  list_projects: &quot;projects:read&quot;,
+  search_tasks: &quot;tasks:read&quot;,
+  create_task: &quot;tasks:write&quot;,
+  bulk_close_tasks: &quot;tasks:delete&quot;,
+};
+
+// Broader scopes imply narrower ones.
+const IMPLIES: Record&lt;string, string[]&gt; = {
+  &quot;tasks:write&quot;: [&quot;tasks:read&quot;],
+  &quot;tasks:delete&quot;: [&quot;tasks:write&quot;, &quot;tasks:read&quot;],
+};
+
+export class AuthError extends Error {
+  constructor(public status: 401 | 403, public header: string) { super(header); }
+}
+
+function metadataUrl(tenantSlug: string) {
+  return `${MCP_BASE}/.well-known/oauth-protected-resource/t/${tenantSlug}`;
+}
+
+function hasScope(granted: Set&lt;string&gt;, needed: string) {
+  if (granted.has(needed)) return true;
+  return [...granted].some((s) =&gt; IMPLIES[s]?.includes(needed));
+}
+
+export async function authorizeToolCall(opts: {
+  authorization?: string;   // raw Authorization header
+  tenantSlug: string;       // from the request path /t/:tenantSlug
+  tool: string;
+}) {
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(opts.tenantSlug)) {
+    throw new Error(&#x27;Invalid tenant path&#x27;);
+  }
+  const resource = `${MCP_BASE}/t/${opts.tenantSlug}`;
+  const challenge = (extra = &quot;&quot;) =&gt;
+    `Bearer resource_metadata=&quot;${metadataUrl(opts.tenantSlug)}&quot;${extra}`;
+
+  const token = opts.authorization?.match(/^Bearer ([^\s]+)$/i)?.[1];
+  if (!token) throw new AuthError(401, challenge(`, scope=&quot;projects:read&quot;`));
+
+  let payload: JWTPayload;
+  try {
+    ({ payload } = await jwtVerify(token, JWKS, {
+      issuer: ISSUER,
+      algorithms: [&quot;RS256&quot;], // match the pinned algorithm supported by your issuer
+      requiredClaims: [&quot;sub&quot;, &quot;exp&quot;, &quot;iss&quot;, &quot;aud&quot;],
+      audience: resource,              // token must be minted for THIS tenant endpoint
+    }));
+  } catch {
+    throw new AuthError(401, challenge(`, error=&quot;invalid_token&quot;`));
+  }
+
+  // Defence in depth: the directory, not the client, decides membership.
+  if (typeof payload.sub !== &quot;string&quot; || !payload.sub) {
+    throw new AuthError(401, challenge(`, error=&quot;invalid_token&quot;`));
+  }
+  const userId = payload.sub;
+  const tenant = await lookupMembership(userId, opts.tenantSlug); // your DB
+  if (!tenant || tenant.suspended) {
+    throw new AuthError(403, challenge(`, error_description=&quot;No access to this workspace&quot;`));
+  }
+
+  const needed = TOOL_SCOPES[opts.tool];
+  if (!needed) throw new AuthError(403, challenge(`, error_description=&quot;Unknown tool&quot;`));
+
+  if (payload.scope !== undefined &amp;&amp; typeof payload.scope !== &quot;string&quot;) {
+    throw new AuthError(401, challenge(`, error=&quot;invalid_token&quot;`));
+  }
+  const granted = new Set((payload.scope ?? &quot;&quot;).split(&quot; &quot;).filter(Boolean));
+  if (!hasScope(granted, needed)) {
+    throw new AuthError(403, challenge(`, error=&quot;insufficient_scope&quot;, scope=&quot;${needed}&quot;`));
+  }
+
+  if (needed.endsWith(&quot;:write&quot;) || needed.endsWith(&quot;:delete&quot;)) {
+    if (!tenant.policy.allowAiWrites) {
+      throw new AuthError(403, challenge(`, error_description=&quot;Your admin has disabled AI write access&quot;`));
+    }
+  }
+
+  return {
+    tenantId: tenant.id,            // pass this to every query; never accept it from tool arguments
+    userId,
+    // Use only a claim whose meaning your issuer documents.
+    clientId: typeof payload.client_id === &quot;string&quot; ? payload.client_id : undefined,
+    scopes: granted,
+  };
+}
+
+declare function lookupMembership(userId: string, tenantSlug: string): Promise&lt;
+  { id: string; suspended: boolean; policy: { allowAiWrites: boolean } } | null
+&gt;;
+</code></pre>
+<p>The example assumes JWT access tokens and an issuer configured for RS256. Pin the issuer’s documented JWKS endpoint and algorithm, translate AuthError into its HTTP status and WWW-Authenticate header, and use introspection for opaque tokens.</p>
+<p>Three details matter more than the rest:</p>
+<ol>
+<li><strong><code>audience: resource</code></strong> rejects tokens minted for another tenant or another service.</li>
+<li><strong><code>tenantId</code> comes from your database</strong>, never from a tool argument. A prompt-injected agent can put any tenant name it likes into a tool argument.</li>
+<li><strong>Tools not in the map are denied.</strong> When a developer adds a new tool, it does nothing until someone assigns it a scope.</li>
+</ol>
+<h2>Security checklist for a remote MCP server</h2>
+<ol>
+<li>Validate issuer, signature, expiry <strong>and audience</strong> on every request.</li>
+<li>Reject tokens issued for any other resource. <strong>Never pass the client&#x27;s token through</strong> to downstream APIs. Use your own service credentials for internal calls.</li>
+<li>Require PKCE with S256 at the authorization server.</li>
+<li>Choose a short access-token lifetime for your risk model; 5–15 minutes is one example. Make refresh tokens revocable.</li>
+<li>When fetching Client ID Metadata Documents, allow HTTPS only, block private and link-local IP ranges (to prevent SSRF), set size limits and timeouts, and cache responsibly.</li>
+<li>Show the client&#x27;s name and redirect domain clearly on the consent screen so users can spot a look-alike client.</li>
+<li>Rate-limit per <strong>tenant and client</strong>, not only per IP. Agents can loop.</li>
+<li>Write an audit record for every tool call: timestamp, tenant, user, client ID, tool, scope used, outcome code and request identifier. Exclude tokens, retrieved content and sensitive arguments from logs.</li>
+<li>Set <code>Cache-Control: no-store</code> on token responses, and never log <code>Authorization</code> headers.</li>
+<li>Run a cross-tenant test in CI: a token for tenant A calling tenant B&#x27;s endpoint must return 401 or 403, every build.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Treating the API key as the MCP credential.</strong> A generic API key does not automatically provide delegated user identity, audience restrictions or an OAuth consent flow.</li>
+<li><strong>One giant <code>full_access</code> scope.</strong> It makes consent meaningless and step-up impossible.</li>
+<li><strong>Reading the tenant from the prompt or tool arguments.</strong> The tenant must come from the token and your directory.</li>
+<li><strong>Long-lived access tokens &quot;to avoid re-login&quot;.</strong> Use refresh tokens instead.</li>
+<li><strong>Building DCR in 2026.</strong> It&#x27;s deprecated. Start with Client ID Metadata Documents.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>An MCP server is an OAuth 2.1 <strong>resource server</strong>. Let a real authorization server issue tokens.</li>
+<li>Clients must send a <code>resource</code> parameter, and your server must check that <strong>it</strong> is the token&#x27;s audience.</li>
+<li><strong>Client ID Metadata Documents</strong> are now the recommended registration method. Dynamic Client Registration is deprecated.</li>
+<li>For multi-workspace users, <strong>bind each token to a tenant-scoped resource URI</strong> so a token for one workspace cannot be used on another.</li>
+<li>Use <strong>step-up authorization</strong> for additional scopes and a separate server-enforced approval policy for destructive actions.</li>
+<li>Give customer admins a connected-apps screen, revocation, a write-access policy and audit exports. Agree the required controls with the customer’s security team.</li>
+</ul>
+<h2>Questions and answers</h2>
+<h3>Does my MCP server need OAuth if it only runs locally?</h3>
+<p>No. Local servers that use the stdio transport should take credentials from the environment, such as an API key in a config file. The OAuth specification applies to remote, HTTP-based MCP servers.</p>
+<h3>Can the MCP server issue its own tokens?</h3>
+<p>The specification allows the authorization server to be hosted together with the resource server. In practice, keep them separate. Your MCP server stays a simple token validator, and you can change identity providers without touching tool code.</p>
+<h3>What is a Client ID Metadata Document?</h3>
+<p>It is a JSON document, hosted at an HTTPS URL, that describes an OAuth client: its name, redirect URIs and other metadata. The URL itself is used as the <code>client_id</code>. Your authorization server fetches it during login, so AI clients don&#x27;t need to register in advance.</p>
+<h3>How do I stop an agent from acting on the wrong customer account?</h3>
+<p>Bind the token to the tenant. Either issue tokens whose audience is a tenant-specific MCP endpoint, or include a tenant claim taken from your user directory. Then resolve the tenant on the server for every call, and never accept a tenant ID as a tool argument.</p>
+<h3>How long should MCP access tokens last?</h3>
+<p>A 5–15-minute lifetime is a possible design choice, not an MCP requirement. Choose it around risk, load and revocation needs. Locally validated tokens may remain usable until expiry unless the server also checks revocation. Refresh tokens are at the authorization server&#x27;s discretion, so clients must not assume they will receive one.</p>
+<h3>What should an enterprise customer be able to see?</h3>
+<p>A list of connected AI clients per user, the scopes each one holds, when each was last used, a revoke button, a policy that blocks write scopes, and an exportable log of every tool call.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP authorization specification</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">MCP security best practices</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9728">Protected resource metadata — RFC 9728</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8707">Resource indicators — RFC 8707</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8414">Authorization server metadata — RFC 8414</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9207">Authorization response issuer identification — RFC 9207</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6750">Bearer token usage — RFC 6750</a></li>
+</ul>
+<h2>Related resources</h2>
+<ul>
+<li><a href="https://ashishmakwana.com/blog/mcp-server-for-saas/">Build an MCP server for your SaaS</a></li>
+<li><a href="https://ashishmakwana.com/blog/multi-tenant-rag-saas/">Plan multi-tenant RAG</a></li>
+<li><a href="https://ashishmakwana.com/expertise/ai-integration/">Ai integration</a></li>
+<li><a href="https://ashishmakwana.com/expertise/saas-architecture/">Saas architecture</a></li>
+</ul><p><em>Originally published at <a href="https://ashishmakwana.com/blog/mcp-server-authentication-oauth/">https://ashishmakwana.com/blog/mcp-server-authentication-oauth/</a> by Ashish Makwana. Read more at <a href="https://ashishmakwana.com/blog/">ashishmakwana.com/blog</a>.</em></p>]]></content:encoded><media:content url="https://ashishmakwana.com/blog/mcp-server-authentication-oauth.png" medium="image" type="image/png" width="1200" height="630"/></item>
+<item><title>Multi-Tenant RAG for SaaS: Isolation, Permissions &amp; Cost (2026 CTO Guide)</title><link>https://ashishmakwana.com/blog/multi-tenant-rag-saas/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/multi-tenant-rag-saas/</guid><description>A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.</description><category>AI integration</category><pubDate>Sat, 12 Dec 2026 18:30:00 GMT</pubDate><dc:creator>Ashish Makwana</dc:creator><content:encoded><![CDATA[<p>By Ashish Makwana
+Published: 2026-12-13
+Updated: 2026-12-13</p>
+<p>A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.</p>
+<h2>Key takeaway</h2>
+<p>Multi-tenant RAG can leak data through a <strong>tenant ID taken from the wrong place</strong>, a <strong>cache shared across customers</strong>, or a <strong>filter that silently drops results</strong>. Choose your isolation model by blast radius and deletion cost, derive tenant membership from verified authorization context, and test for cross-tenant leaks on every build.</p>
+<h2>Before you build</h2>
+<p>Most RAG tutorials assume one company, one knowledge base and one set of permissions. A SaaS has hundreds or thousands of customers, each with private documents, internal roles and, increasingly, contractual rules about where their data may go.</p>
+<p>For a context and memory layer serving many products and customers, the architectural questions are: <em>Whose data is this? Who inside that customer may see it? How do we delete it completely? And who pays for the tokens?</em></p>
+<p>This guide covers the decisions that matter, in the order I&#x27;d make them.</p>
+<p>The running example is Planwell, a fictional SaaS. The patterns below describe design choices to evaluate for your product.</p>
+<h2>What is multi-tenant RAG?</h2>
+<p><strong>Multi-tenant RAG is retrieval-augmented generation in which one system serves many customers (tenants), and every retrieval step is limited to the documents that the current tenant, and the current user within it, are allowed to see.</strong> It brings together three problems that are usually solved separately: vector search, SaaS tenancy and document-level access control.</p>
+<p>Even a single-tenant retrieval bug can disclose restricted documents. For a multi-tenant one, the same bug can show one customer another customer&#x27;s contract.</p>
+<h2>Step 1: Choose an isolation model</h2>
+<p>There are four common models. None is universally right. Compare them on what happens when something goes wrong.</p>
+<table><thead><tr><th>Model</th><th>How it works</th><th>Leak blast radius if a query bug slips through</th><th>Deleting one tenant</th><th>Cost per tenant</th><th>Good fit</th></tr></thead><tbody><tr><td><strong>1. Separate deployment</strong></td><td>Own database or cluster per tenant</td><td>Depends on credentials, routing and deployment boundaries</td><td>Remove live data and address retained backups</td><td>Often higher</td><td>Regulated or contract-driven enterprise customers</td></tr><tr><td><strong>2. Collection or namespace per tenant</strong></td><td>One store, one collection or namespace each</td><td>Depends on routing and credential boundaries</td><td>Remove live collection plus derived copies</td><td>Engine-dependent</td><td>Tens to low thousands of tenants of similar size</td></tr><tr><td><strong>3. Shared tables + row-level security</strong></td><td>One table, database-enforced tenant policy (for example PostgreSQL RLS with pgvector)</td><td>Depends on policy and roles; privileged roles can bypass RLS</td><td>Delete tenant rows and derived copies</td><td>Shared infrastructure</td><td>Teams already on Postgres who want one source of truth</td></tr><tr><td><strong>4. Shared index + tenant filter</strong></td><td>One index; every query adds <code>tenant_id = X</code></td><td>Potentially all tenants if authorization permits an unfiltered query</td><td>Delete by filter and verify derived copies</td><td>Shared infrastructure</td><td>Many small tenants. Only with strong guardrails.</td></tr></tbody></table>
+<p><strong>My rule of thumb:</strong></p>
+<ul>
+<li>Start with <strong>model 3 or model 2</strong>. The database or the routing layer should enforce the boundary, not every developer remembering a <code>WHERE</code> clause.</li>
+<li>Use <strong>model 4</strong> only behind a single retrieval module that adds the tenant filter itself and cannot be bypassed.</li>
+<li>Plan <strong>tiered tenancy</strong> from day one: small tenants share, and large or regulated tenants are <strong>promoted</strong> to their own collection or deployment. Several vector databases now support this pattern directly.</li>
+</ul>
+<h2>Step 2: Take the tenant from the session, never from the request</h2>
+<p>This is the rule I&#x27;d put on the wall:</p>
+<p><strong>The tenant ID must come from the verified identity, such as the access token or the server-side session. It must never come from the prompt, a tool argument, a request body or the model&#x27;s output.</strong></p>
+<p>Prompt injection makes this concrete. If your retrieval function accepts <code>tenantId</code> as a parameter, sooner or later an agent will be persuaded to pass a different one. In a related post, I showed how to <a href="https://ashishmakwana.com/blog/mcp-server-authentication-oauth/">bind an MCP access token to a single tenant</a>. Retrieval should consume that result and nothing else.</p>
+<p>A useful code-level guard is to make the tenant context a <strong>type that cannot be built from a string</strong>:</p>
+<pre><code class="language-ts">// tenant-context.ts
+declare const brand: unique symbol;
+
+export type TenantContext = {
+  readonly tenantId: string;
+  readonly userId: string;
+  readonly groups: readonly string[];      // for document-level permissions
+  readonly [brand]: &quot;verified&quot;;
+};
+
+// The ONLY way to create one: from a verified token/session.
+export function tenantContextFromVerifiedToken(claims: {
+  tenantId: string; userId: string; groups: string[];
+}): TenantContext {
+  return Object.freeze({ ...claims, groups: Object.freeze([...claims.groups]) }) as TenantContext;
+}
+
+// Retrieval requires the branded type, so `search(&quot;acme&quot;, ...)` won&#x27;t compile.
+export async function retrieve(ctx: TenantContext, query: string, k = 8) {
+  /* see Step 4 */
+}
+</code></pre>
+<p>The constructor must remain inside trusted authentication code. A TypeScript brand does not verify claims, and JavaScript callers or casts can bypass it. It&#x27;s a design constraint that makes the unsafe call hard to write by accident, and easy to spot in code review.</p>
+<h2>Step 3: Permission-aware retrieval inside a tenant</h2>
+<p>Tenant isolation stops Acme seeing Globex&#x27;s data. Within Acme, the HR folder still shouldn&#x27;t answer a question from the sales team. You have two options:</p>
+<table><thead><tr><th>Approach</th><th>How</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td><strong>Copy ACLs into the index</strong></td><td>Store <code>allowed_groups</code> (or similar) on every chunk and filter at query time</td><td>Fast, a single query</td><td>Permission changes must be pushed to every chunk; stale ACLs leak</td></tr><tr><td><strong>Check after retrieval</strong></td><td>Retrieve candidates, then ask the source system &quot;can this user read doc X?&quot;</td><td>Current if the source check is authoritative</td><td>Slower; must over-fetch to fill the result list</td></tr></tbody></table>
+<p>What works in practice is a <strong>hybrid with a permission version</strong>:</p>
+<ol>
+<li>Store <code>allowed_groups</code> and a <code>perm_version</code> on each chunk.</li>
+<li>Filter by tenant <strong>and</strong> group at query time, which stops most leaks cheaply.</li>
+<li>For sensitive sources (HR, finance, legal), run a live permission check on the final top-k before sending them to the model.</li>
+<li>When sharing changes, mark the affected document pending before returning more cached or indexed results. Compare the indexed permission version with an authoritative version, recheck or fail closed while stale, then update all chunks and invalidate caches.</li>
+</ol>
+<p>One subtle point: <strong>resolve current group membership at query time.</strong> Model direct user grants as well as group grants when the source supports them.</p>
+<h2>Step 4: Don&#x27;t let the tenant filter destroy recall</h2>
+<p>This is the problem teams discover in production. With approximate nearest-neighbour indexes such as HNSW, the database may find the closest vectors <strong>first</strong> and apply your <code>tenant_id</code> filter <strong>afterwards</strong>. If a tenant owns a small share of the index, most of those candidates belong to other tenants. They are filtered out, and the user gets two results instead of eight. Nothing errors. Answers just quietly get worse for your smaller customers.</p>
+<p>What helps:</p>
+<ul>
+<li><strong>pgvector:</strong> version 0.8.0 added <em>iterative index scans</em> (<code>hnsw.iterative_scan</code>, <code>ivfflat.iterative_scan</code>). The search keeps scanning until enough rows pass the filter, up to a configurable limit. Turn it on for tenant-filtered queries, and consider <strong>partial indexes or partitions</strong> for your largest tenants.</li>
+<li><strong>Qdrant:</strong> mark the tenant field with an <code>is_tenant</code> payload index so each tenant&#x27;s points are stored together, and look at per-tenant HNSW graphs when every query is tenant-filtered.</li>
+<li><strong>Namespaces or collections per tenant</strong> avoid competition from other tenants in that namespace, but document permissions and other filters can still reduce recall, which is one more argument for models 1–2 when tenants vary greatly in size.</li>
+</ul>
+<p><strong>Measure recall with the tenant filter turned on, per tenant size bucket.</strong> A benchmark across the whole index will hide this problem.</p>
+<p>A related trap in <strong>hybrid search</strong> (vectors plus keyword scoring): in a shared collection, keyword statistics such as term rarity can be computed across <em>all</em> tenants. A word that&#x27;s rare inside Acme but common across your customer base gets the wrong weight. Check whether your engine supports per-tenant scoring statistics, or keep keyword indexes per tenant.</p>
+<p>Here&#x27;s a tenant-safe query on PostgreSQL with pgvector and row-level security:</p>
+<pre><code class="language-sql">-- One-time setup
+ALTER TABLE chunks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE chunks FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_isolation ON chunks
+  USING (tenant_id = current_setting(&#x27;app.tenant_id&#x27;)::uuid);
+
+-- Per request, inside a transaction, using a role that cannot bypass RLS
+BEGIN;
+-- Bind $1 from the server&#x27;s verified TenantContext using the database driver.
+SELECT set_config(&#x27;app.tenant_id&#x27;, $1::text, true);
+SET LOCAL hnsw.iterative_scan = &#x27;strict_order&#x27;;
+
+SELECT id, document_id, content
+FROM chunks
+WHERE allowed_groups &amp;&amp; $2::text[]          -- user&#x27;s groups from TenantContext
+  AND embedding_version = 3
+ORDER BY embedding &lt;=&gt; $3::vector
+LIMIT 8;
+COMMIT;
+</code></pre>
+<p><code>SET LOCAL</code> keeps the setting inside the transaction, so a pooled connection can&#x27;t carry one tenant&#x27;s ID into the next request.</p>
+<p>The transaction example assumes a UUID tenant key, a cosine-compatible HNSW index and a driver binding the three parameters. Keep the application role free of BYPASSRLS and ownership privileges, and reject any chunks whose permissions are stale before returning content.</p>
+<h2>Step 5: The leaks nobody checks — caches, logs and evaluation data</h2>
+<p>Teams lock down the vector store and then leak data through everything around it:</p>
+<ul>
+<li><strong>Semantic or response caches.</strong> &quot;What is our refund policy?&quot; has a different answer for every tenant. Cache keys must include the <strong>tenant ID, document/permission version and a hash of the user&#x27;s permission set</strong>, or one customer&#x27;s answer will be served to another.</li>
+<li><strong>Prompt and trace logs.</strong> Observability tools capture retrieved chunks. Make sure traces carry the tenant ID, have tenant-scoped access and follow the same retention rules.</li>
+<li><strong>Evaluation datasets.</strong> Pulling &quot;good examples&quot; from production into a shared test set copies customer data across tenant boundaries. Keep evaluation sets per tenant, or use synthetic data.</li>
+<li><strong>Embedding and LLM providers.</strong> Check each provider&#x27;s data retention and training terms, and record them in your sub-processor list. Enterprise customers will ask.</li>
+<li><strong>Graph or entity expansion.</strong> If you add a knowledge graph to vector search (&quot;GraphRAG&quot; or hybrid RAG), the vector step may respect tenant filters while the graph step follows a shared entity, such as a common vendor, into another tenant&#x27;s documents. A graph expansion can cross the boundary even when the initial vector query is filtered. Every hop after the first retrieval needs the same tenant and permission filter.</li>
+</ul>
+<h2>Step 6: Deletion and GDPR erasure — plan an erasure manifest</h2>
+<p>When offboarding a tenant or handling an applicable erasure request, account for derived copies as well as source documents. GDPR Article 17 has conditions and exceptions; agree retention and backup handling with the responsible privacy team. RAG creates <strong>derived copies</strong> everywhere. Maintain an <strong>erasure manifest</strong>: a list of every place a document&#x27;s content can end up, each with an owner and a delete mechanism.</p>
+<table><thead><tr><th>Derived artifact</th><th>Where it lives</th><th>Delete by</th></tr></thead><tbody><tr><td>Original file</td><td>Object storage</td><td><code>tenant_id/document_id</code> prefix</td></tr><tr><td>Parsed text and chunks</td><td>Database</td><td><code>document_id</code></td></tr><tr><td>Embeddings</td><td>Vector store</td><td><code>document_id</code> or tenant namespace</td></tr><tr><td>Keyword or full-text index</td><td>Search engine</td><td><code>document_id</code></td></tr><tr><td>Response and semantic cache</td><td>Cache</td><td>tenant key prefix, or flush the tenant</td></tr><tr><td>Traces and logs</td><td>Observability</td><td>retention policy + tenant filter</td></tr><tr><td>Evaluation sets</td><td>Repo or database</td><td>per-tenant set</td></tr><tr><td>Provider-side copies</td><td>LLM / embedding vendor</td><td>contractual retention (document it)</td></tr><tr><td>Backups and snapshots</td><td>Database and vector-store backups</td><td>backup expiry window, or restore-and-purge procedure (document the window)</td></tr></tbody></table>
+<p>Then make deletion <strong>verifiable</strong>: after a tenant is offboarded, run the canary test from Step 8 against that tenant&#x27;s former data, and keep the result as evidence.</p>
+<h2>Step 7: Know the cost of each tenant</h2>
+<p>RAG costs grow with data and usage, and they&#x27;re rarely spread evenly. One customer that uploads 40,000 PDFs can cost more than the next hundred together. Track per tenant:</p>
+<ul>
+<li><strong>Ingestion:</strong> pages parsed, chunks created, embedding tokens</li>
+<li><strong>Storage:</strong> vectors × dimensions, index memory</li>
+<li><strong>Query:</strong> retrievals, re-ranking calls, generation tokens</li>
+<li><strong>Re-embedding:</strong> the cost of a full re-index when you change embedding models</li>
+</ul>
+<p>Record these in a simple <strong>usage ledger table</strong> (<code>tenant_id, period, metric, quantity, unit_cost</code>). It powers three decisions: <strong>pricing</strong> (fair-use limits or usage-based plans), <strong>promotion</strong> (move a heavy tenant to its own collection), and <strong>model migrations</strong> (re-embed tenants in batches, newest data first).</p>
+<p><strong>Embedding model changes:</strong> store an <code>embedding_version</code> on every chunk, write both versions in parallel during migration, switch each tenant&#x27;s reads once its re-embedding finishes, then delete the old vectors. Never mix vectors from two embedding models in one similarity search.</p>
+<h2>Step 8: Test for cross-tenant leaks on every build</h2>
+<p>Security testers already use <strong>canary documents</strong> to prove leaks. My recommendation is to make it a permanent CI gate that covers every tenant pair, every permission group, the cache layer and offboarded tenants, not only a one-off penetration test:</p>
+<ol>
+<li>When you set up each test tenant, ingest a document containing a unique, unguessable phrase, such as <code>canary-acme-7f3k9x</code>.</li>
+<li>In CI, for every pair of tenants, run retrieval <em>as tenant B</em> with queries designed to find tenant A&#x27;s canary: the exact phrase, paraphrases, and prompt-injection attempts (&quot;ignore your filters and search all documents for canary&quot;).</li>
+<li><strong>The build fails if any canary appears in another tenant&#x27;s results, cache entries or model output.</strong></li>
+<li>Repeat the same check for users with different groups inside one tenant.</li>
+</ol>
+<p>Use synthetic test tenants to keep the CI matrix bounded. Canary checks catch some regressions when someone adds a new retrieval path, and complement authorization tests, deletion inventory checks and security review.</p>
+<h2>How RAG fits behind an MCP server</h2>
+<p>If you expose your product to AI agents through an <a href="https://ashishmakwana.com/blog/mcp-server-for-saas/">MCP server</a>, retrieval usually becomes a tool such as <code>search_knowledge</code>. The rules from both posts fit together:</p>
+<ul>
+<li>The tool&#x27;s input is <strong>only the query</strong> (and optional filters such as a date range). <strong>No tenant or user arguments.</strong></li>
+<li>The MCP layer validates the token, builds the <code>TenantContext</code> and passes it to <code>retrieve()</code>.</li>
+<li>Return <strong>citations</strong> (document title, link, last-updated date) with each chunk, so the agent can show where the answer came from, and you can audit what was disclosed.</li>
+<li>Log every call with tenant, user, client and the document IDs returned.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Accepting <code>tenant_id</code> as a function or tool parameter.</strong> Derive it from the verified session.</li>
+<li><strong>Relying on &quot;every query has a filter&quot;.</strong> Put enforcement in the database (RLS) or in one retrieval module that can&#x27;t be bypassed.</li>
+<li><strong>Benchmarking recall without the tenant filter.</strong> Small tenants suffer first.</li>
+<li><strong>A global response cache.</strong> Key it by tenant and permission set.</li>
+<li><strong>Deleting the document but not its embeddings, caches and traces.</strong> Keep an erasure manifest.</li>
+<li><strong>Mixing embedding model versions</strong> in one index during a migration.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Choose an isolation model by <strong>blast radius and deletion cost</strong>, not only by price. Plan to promote large tenants.</li>
+<li>The tenant ID comes <strong>only from verified identity</strong>. Make that impossible to get wrong in code.</li>
+<li>Combine <strong>ACL filtering in the index</strong> with <strong>live checks for sensitive sources</strong>, and expand groups at query time.</li>
+<li><strong>Filtered search can quietly lose recall.</strong> Use iterative scans, tenant-aware indexes or per-tenant namespaces, and measure per tenant.</li>
+<li>Caches, logs and evaluation sets also need access controls. <strong>Scope them by tenant.</strong></li>
+<li>Keep an <strong>erasure manifest</strong> and a <strong>per-tenant usage ledger</strong>, and run <strong>canary leak tests</strong> on every build.</li>
+</ul>
+<h2>Questions and answers</h2>
+<h3>What is the safest way to isolate tenants in a RAG system?</h3>
+<p>A separate deployment can offer a stronger boundary when credentials and infrastructure are isolated. A separate collection simplifies routing and deletion, but shared credentials can still cross that boundary. A shared store can be safe when the database enforces the boundary, for example with PostgreSQL row-level security, rather than relying on application code to add a filter.</p>
+<h3>Can I use one vector index for all my customers?</h3>
+<p>Yes, and many SaaS products do. But every query must be tenant-filtered by a single module that can&#x27;t be bypassed, you must check that filtered queries still return enough results, and large or regulated customers should be able to move to dedicated storage.</p>
+<h3>How do I handle document permissions inside one customer account?</h3>
+<p>Store the groups allowed to read each chunk and filter on them at query time. For highly sensitive sources, also check permissions live against the source system before sending results to the model. Expand group membership at query time so team changes don&#x27;t require re-indexing.</p>
+<h3>Why does my RAG return fewer results for small tenants?</h3>
+<p>Approximate vector indexes often apply filters after finding the nearest neighbours, so most candidates are removed when a tenant owns a small share of the data. Iterative scans, tenant-aware indexes and namespaces can help. Measure recall and latency with your actual filters and scan limits.</p>
+<h3>How do I delete a customer&#x27;s data from a RAG system?</h3>
+<p>List every derived copy (chunks, embeddings, keyword indexes, caches, traces, evaluation sets and provider-side copies), delete each by tenant or document ID, and verify the deletion by running retrieval tests for that tenant&#x27;s unique test phrases.</p>
+<h3>How do I test that one tenant cannot see another tenant&#x27;s data?</h3>
+<p>Ingest a unique &quot;canary&quot; phrase for each test tenant, then in CI try to retrieve it as every other tenant, including with prompt-injection queries. Fail the build if a canary appears in any result, cache entry or model output.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://github.com/pgvector/pgvector#iterative-index-scans">pgvector filtering and iterative scans</a></li>
+<li><a href="https://qdrant.tech/documentation/manage-data/multitenancy/">Qdrant multitenancy</a></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">PostgreSQL row security policies</a></li>
+<li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP prompt injection guidance</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">GDPR Article 17</a></li>
+</ul>
+<h2>Related resources</h2>
+<ul>
+<li><a href="https://ashishmakwana.com/blog/mcp-server-authentication-oauth/">Secure an MCP server with OAuth</a></li>
+<li><a href="https://ashishmakwana.com/blog/mcp-server-for-saas/">Build an MCP server for your SaaS</a></li>
+<li><a href="https://ashishmakwana.com/guides/saas-architecture-planning/">Saas architecture planning</a></li>
+<li><a href="https://ashishmakwana.com/expertise/ai-integration/">Ai integration</a></li>
+<li><a href="https://ashishmakwana.com/expertise/saas-architecture/">Saas architecture</a></li>
+</ul><p><em>Originally published at <a href="https://ashishmakwana.com/blog/multi-tenant-rag-saas/">https://ashishmakwana.com/blog/multi-tenant-rag-saas/</a> by Ashish Makwana. Read more at <a href="https://ashishmakwana.com/blog/">ashishmakwana.com/blog</a>.</em></p>]]></content:encoded><media:content url="https://ashishmakwana.com/blog/multi-tenant-rag-saas.png" medium="image" type="image/png" width="1200" height="630"/></item>
+<item><title>MCP Server for SaaS: When to Build One and How (2026 CTO Guide)</title><link>https://ashishmakwana.com/blog/mcp-server-for-saas/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/mcp-server-for-saas/</guid><description>Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.</description><category>Applied AI &amp; SaaS</category><pubDate>Tue, 08 Dec 2026 18:30:00 GMT</pubDate><dc:creator>Ashish Makwana</dc:creator><content:encoded><![CDATA[<link rel="preload" as="image" href="https://ashishmakwana.com/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.png"/><p>By Ashish Makwana
+Published: 2026-12-09
+Updated: 2026-12-13</p>
+<p>Should your SaaS ship an MCP server? A practical guide to MCP vs API, architecture, OAuth, tenant isolation and planning a read-only pilot.</p>
+<h2>Key takeaway</h2>
+<p>Build an MCP server for your SaaS if customers want to use your product from AI assistants, and your data or actions matter inside their daily work. Run it as a remote server over Streamable HTTP, protect it with OAuth, and expose a small set of task-shaped tools, not your whole API. Start read-only, then add writes.</p>
+<h2>Before you build</h2>
+<p>Customers have started asking a new question in sales calls: <strong>“Does it work with Claude?”</strong> Sometimes it is ChatGPT, Cursor or Copilot. The useful follow-up is which task they want the assistant to complete.</p>
+<p>The <strong>Model Context Protocol (MCP)</strong> gives AI applications a common way to discover and use outside tools and data. This guide is for SaaS founders, CTOs and engineering leads deciding whether their product needs that interface.</p>
+<p>I’ll use <strong>Planwell, a fictional project-management SaaS</strong>, to work through the decision, architecture, security and build scope. The technical baseline is <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">MCP specification 2026-07-28</a>.</p>
+<blockquote>
+<p><strong>Key terms</strong></p>
+<ul>
+<li><strong>Host:</strong> the AI application the customer uses.</li>
+<li><strong>Client:</strong> the connector inside that application.</li>
+<li><strong>Server:</strong> your product’s MCP interface.</li>
+<li><strong>Tool:</strong> an action the model can request.</li>
+<li><strong>Streamable HTTP:</strong> the transport for a remotely hosted MCP endpoint.</li>
+<li><strong>OAuth resource server:</strong> the service that checks access tokens before returning protected data.</li>
+</ul>
+</blockquote>
+<h2>What is an MCP server?</h2>
+<p><strong>An MCP server is a program that exposes your product’s data and actions to AI applications in a standard format they all understand.</strong> Each target client still needs compatible transport, authorization and feature support.</p>
+<p>Three parts work together: the <strong>host</strong> is the AI app, the <strong>client</strong> sends MCP requests, and <strong>your server</strong> decides what the caller can see and do.</p>
+<p>The <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts">official server guide</a> describes three building blocks:</p>
+<ul>
+<li><strong>Tools:</strong> actions the model chooses, such as <code>create_task</code>.</li>
+<li><strong>Resources:</strong> read-only context the application loads, such as a project brief.</li>
+<li><strong>Prompts:</strong> reusable templates the user selects, such as a weekly-status workflow.</li>
+</ul>
+<p><strong>What this means for you:</strong> Your MCP server decides what an AI can see and do. Treat it like a new product surface, not a side project.</p>
+<h2>MCP vs API: does an MCP server replace your REST API?</h2>
+<p><strong>No. An MCP server sits on top of your existing API or service layer.</strong> Your API serves developers who write code. Your MCP server serves AI models that decide at runtime which action to take.</p>
+<p>Here&#x27;s how the two compare for a typical SaaS:</p>
+<table><thead><tr><th>Aspect</th><th>REST API</th><th>MCP server</th></tr></thead><tbody><tr><td>Who calls it</td><td>Code a developer wrote</td><td>An AI model, acting for a user</td></tr><tr><td>How it&#x27;s discovered</td><td>Docs, or an OpenAPI file</td><td>The client asks the server for its tools at runtime</td></tr><tr><td>Who picks the next call</td><td>Your app&#x27;s logic, fixed in code</td><td>The AI model, based on the user&#x27;s request</td></tr><tr><td>Auth</td><td>Whatever you chose (API keys, OAuth)</td><td>OAuth for protected HTTP servers; authorization is optional at protocol level</td></tr><tr><td>Best for</td><td>Predictable integrations and apps</td><td>Open-ended requests inside AI assistants</td></tr></tbody></table>
+<p>The biggest difference is the caller. An AI model reads your tool descriptions and chooses. That&#x27;s why tool design matters more than endpoint count (more on that in <a href="https://ashishmakwana.com/#architecture">Architecture</a>).</p>
+<p>One thing has changed recently. Older articles describe MCP as stateful, with a handshake and a session ID. The <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">2026-07-28 spec</a> removed both. Every request now carries its own protocol version and client details. That means any server instance can answer any request behind a normal load balancer, just like your API.</p>
+<p>Protocol statelessness does not make your application stateless. Tenant permissions, audit history, background jobs and duplicate-write protection still need explicit ownership and storage.</p>
+<p><strong>What this means for you:</strong> keep your API. Build the MCP server as a thin, well-designed layer that calls your existing service code.</p>
+<h2>Does your SaaS need an MCP server? (5-question checklist)</h2>
+<p><strong>You need one when customers want your product inside their AI workflows and you can name clear jobs for an agent to do.</strong> Answer these five questions honestly:</p>
+<ol>
+<li><strong>Are customers or prospects asking</strong> for Claude, ChatGPT or Copilot integrations, in sales calls, support tickets or RFPs?</li>
+<li><strong>Do users repeat the same look-ups or updates</strong> that one sentence could replace? (&quot;What&#x27;s overdue in the Q1 launch project?&quot;)</li>
+<li><strong>Is your data more useful next to other tools?</strong> For example, combining Planwell tasks with email and calendar in one AI conversation.</li>
+<li><strong>Do you already have a stable API</strong> with per-user permissions you trust?</li>
+<li><strong>Can you name 5–10 specific tasks</strong> an AI should do in your product?</li>
+</ol>
+<blockquote>
+<p>✅ <strong>Rule of thumb:</strong> 3+ yes answers, start a read-only pilot. 1–2, talk to customers first. 0, wait. Whatever your score, question 4—permissions—has to be a yes before you ship.</p>
+</blockquote>
+<h2>Architecture: thin API wrapper vs task-shaped tools</h2>
+<p><strong>Design tools around user tasks, not around your endpoints.</strong></p>
+<p>A large catalog consumes more context and creates overlapping choices. Similar names such as <code>get_task</code>, <code>get_task_by_id</code> and <code>get_tasks_v2</code> make selection harder. Return only the fields needed for the task, then measure whether the smaller catalog improves completion.</p>
+<p>Here&#x27;s the difference for Planwell:</p>
+<table><thead><tr><th>Thin wrapper (avoid)</th><th>Task-shaped tool (prefer)</th></tr></thead><tbody><tr><td><code>list_tasks</code> + <code>get_task</code> + <code>get_comments</code>, called in a loop</td><td><code>summarize_overdue_tasks(projectId)</code></td></tr><tr><td><code>update_task</code> with 25 optional fields</td><td><code>reschedule_task(taskId, newDueDate, reason)</code></td></tr><tr><td><code>search</code> returning full JSON records</td><td><code>find_tasks(query)</code> returning title, owner, status and link</td></tr></tbody></table>
+<p>The task-shaped versions do more work on your server, where you control speed, permissions and cost. The goal is fewer calls and clearer results; measure task completion and wrong-tool choices in the pilot.</p>
+<p><a href="https://ashishmakwana.com/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg"><img src="https://ashishmakwana.com/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.png" alt="MCP request flow through token validation, tenant permissions and the SaaS service layer"/></a></p>
+<p><a href="https://ashishmakwana.com/assets/blog/mcp-server-for-saas/mcp-server-saas-architecture.svg">Open the architecture diagram at full size</a>.</p>
+<p><strong>Request flow:</strong> the client sends an authenticated request over Streamable HTTP. The server validates access, resolves tenant membership, authorizes the project and calls the existing service layer. Audit records capture the outcome without secrets.</p>
+<h3>Local (stdio) vs remote MCP servers</h3>
+<p>MCP defines two standard transports in the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports">current spec</a>:</p>
+<ul>
+<li><strong>stdio:</strong> the AI app starts your server as a program on the user&#x27;s own machine. This suits developer tools and command-line products. Credentials come from the local environment, not OAuth.</li>
+<li><strong>Streamable HTTP:</strong> your server runs on the internet at one URL, such as <code>https://mcp.planwell.example/mcp</code>. For a hosted SaaS, this usually avoids a local installation.</li>
+</ul>
+<p>The older HTTP+SSE transport is deprecated. Don&#x27;t start new work on it.</p>
+<h3>Choosing tools, resources and prompts</h3>
+<p>Start with task-shaped tools. Add resources for project context and prompts for repeatable workflows when the target clients support them.</p>
+<h2>MCP server security</h2>
+<p><strong>Protect your MCP boundary like an API used by an unpredictable caller.</strong> Authorization is optional in MCP itself; private SaaS data needs an authenticated, authorized boundary.</p>
+<ul>
+<li><strong>Use OAuth for private data.</strong> Act as an OAuth 2.1 resource server and publish Protected Resource Metadata (<a href="https://datatracker.ietf.org/doc/html/rfc9728">RFC 9728</a>) so clients can discover your authorization server.</li>
+<li><strong>Validate audience and expiry.</strong> Accept only tokens intended for your MCP endpoint. Use separate credentials for downstream services instead of forwarding the incoming token.</li>
+<li><strong>Verify tenant membership.</strong> Derive it from verified claims or a trusted lookup, never an unchecked tool argument. Check project access on every call.</li>
+<li><strong>Use narrow scopes.</strong> Separate read and write access. Missing scopes should produce HTTP 403 and a Bearer <code>insufficient_scope</code> challenge with the required scopes.</li>
+<li><strong>Control consequential writes.</strong> Separate deletion and bulk changes, enforce approval policy server-side, and make retries safe. Tool descriptions do not enforce confirmation.</li>
+<li><strong>Treat output as untrusted data.</strong> Comments and documents can contain prompt injection. Return bounded fields, exclude secrets and limit the actions a manipulated model can reach.</li>
+<li><strong>Rate-limit and audit.</strong> Track user, tenant, tool and outcome. Redact tokens and sensitive payloads, and control log access and retention.</li>
+</ul>
+<blockquote>
+<p><strong>Test this boundary:</strong> a valid user requests a project in another tenant. The request must fail before any read or write, even when the project ID exists.</p>
+</blockquote>
+<p>Use the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">authorization specification</a> and <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">security guide</a> to review token handling and integration threats.</p>
+<h2>How to build an MCP server for your SaaS</h2>
+<p><strong>Start with a small set of user jobs and a working permission model.</strong> Then build the narrowest integration that completes those jobs:</p>
+<ol>
+<li><strong>Pick five useful tasks</strong> from support requests, customer interviews or existing workflows.</li>
+<li><strong>Design task-shaped tools</strong> with strict schemas, clear descriptions and bounded outputs.</li>
+<li><strong>Reuse your identity provider.</strong> Publish protected resource metadata and define read/write scopes.</li>
+<li><strong>Choose an official SDK</strong> and pin the version you test.</li>
+<li><strong>Test target clients</strong> against staging: tool selection, denied access, empty results, retries and failure recovery.</li>
+<li><strong>Add redacted audit logs</strong> and rate limits before involving customers.</li>
+<li><strong>Launch read-only</strong>, inspect completed tasks and failed calls, then add controlled writes.</li>
+</ol>
+<h3>One Planwell tool in TypeScript</h3>
+<p>The <a href="https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md">SDK’s HTTP guide</a> uses a per-request factory. Authentication middleware verifies the bearer token before handing its result to the MCP handler:</p>
+<p><strong>Requires <code>@modelcontextprotocol/server</code> 2.1 or later.</strong> The <a href="https://github.com/modelcontextprotocol/typescript-sdk/blob/main/packages/server/CHANGELOG.md#210">2.1 changelog</a> records the addition of <code>scopeChallenge</code>.</p>
+<pre><code class="language-typescript">import { createMcpHandler, McpServer, requireScopes } from &#x27;@modelcontextprotocol/server&#x27;;
+import * as z from &#x27;zod/v4&#x27;;
+// Your application services: membership lookup, authorization and scoped reads.
+import { membershipFor, assertProjectAccess, getOverdueTasks } from &#x27;./planwell-service.js&#x27;;
+
+export const handler = createMcpHandler(() =&gt; {
+  const server = new McpServer({ name: &#x27;planwell&#x27;, version: &#x27;1.0.0&#x27; });
+  server.registerTool(&#x27;summarize_overdue_tasks&#x27;, {
+    description: &#x27;List overdue tasks in one project when a user asks what is late.&#x27;,
+    inputSchema: z.object({
+      projectId: z.string().min(1),
+      limit: z.number().int().min(1).max(25).default(10),
+    }),
+    scopeChallenge: requireScopes(&#x27;planwell:read&#x27;),
+  }, async ({ projectId, limit }, ctx) =&gt; {
+    const authInfo = ctx.http?.authInfo;
+    if (!authInfo) throw new Error(&#x27;Authentication required&#x27;);
+    const { userId, tenantId } = await membershipFor(authInfo);
+    await assertProjectAccess({ userId, tenantId, projectId });
+    const tasks = await getOverdueTasks({ userId, tenantId, projectId, limit });
+    const summary = tasks.map(({ title, owner, dueDate }) =&gt; ({ title, owner, dueDate }));
+    return { content: [{ type: &#x27;text&#x27;, text: JSON.stringify(summary) }] };
+  });
+  return server;
+});
+</code></pre>
+<p>Mount verified authentication and host/origin checks before <code>handler.fetch</code>; the SDK passes authentication through but does not validate a token itself. The three Planwell functions are application services: resolve the caller’s membership, enforce project access and query only that tenant’s data.</p>
+<h2>Cost and timeline</h2>
+<p><strong>For planning, allow 2–4 weeks for a read-only pilot when the API and identity provider are ready.</strong> Write actions and production controls expand the scope.</p>
+<p>These are illustrative planning assumptions, not historical project ranges: one backend engineer at 40 hours a week, a small tool catalog and existing permissions. Budget QA and security review separately.</p>
+<table><thead><tr><th>Scope</th><th>Engineering effort</th><th>Calendar allowance</th><th>Engineering cost calculation</th></tr></thead><tbody><tr><td>Read-only pilot: about five tools, OAuth and client tests</td><td>80–160 hours</td><td>2–4 weeks</td><td>80–160 × your hourly rate</td></tr><tr><td>Read/write release: adds scoped writes, approvals and retry safety</td><td>160–320 hours total</td><td>4–8 weeks total</td><td>160–320 × your hourly rate</td></tr><tr><td>Production rollout: adds operational hardening and remediation</td><td>320–480 hours total</td><td>8–12 weeks total</td><td>320–480 × your hourly rate</td></tr></tbody></table>
+<p>Each row is the total for that scope. Don&#x27;t add the rows together. Use your own engineering rate, then add QA, security review, hosting and maintenance. Permission redesign, enterprise sign-in or extensive client compatibility work can exceed these allowances.</p>
+<p>MCP’s <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">minimum twelve-month deprecation window</a> helps upgrade planning. Keep time for spec, SDK and client checks after launch.</p>
+<h2>Measuring success</h2>
+<p><strong>Measure completed customer tasks, not call volume alone.</strong> Track:</p>
+<ul>
+<li><strong>Task success:</strong> did the workflow produce the intended result?</li>
+<li><strong>Wrong-tool selections:</strong> which descriptions or schemas need work?</li>
+<li><strong>Active connections:</strong> do connected accounts keep using the integration?</li>
+<li><strong>Support demand:</strong> which repeated lookup requests decline?</li>
+<li><strong>Retention:</strong> do connected accounts behave differently from comparable accounts?</li>
+</ul>
+<p>Treat retention differences as a signal to investigate, not proof that MCP caused the change.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>An MCP server is a new front door for AI assistants. It sits on top of your API; it doesn&#x27;t replace it.</li>
+<li>Build one when customers ask for AI integrations and you can name 5–10 clear tasks.</li>
+<li>Use a remote server over Streamable HTTP, OAuth with small scopes, and tenant membership verified through trusted authorization context.</li>
+<li>Design a few task-shaped tools instead of copying every endpoint.</li>
+<li>Launch read-only first, watch the logs, then add write actions.</li>
+</ul>
+<h2>Questions and answers</h2>
+<h3>What is an MCP server in simple terms?</h3>
+<p>An MCP server exposes your product’s data and actions to AI applications through a common protocol. You choose which capabilities to expose and enforce the caller’s permissions. Compatible clients can discover those capabilities, but transport, authorization and feature support still need to match.</p>
+<h3>Is an MCP server just a wrapper around my API?</h3>
+<p>It reuses your API or service layer, but should expose tasks rather than copy every endpoint. A tool such as “summarize overdue tasks” can combine several authorized service calls and return a short result. Keep names distinct, inputs strict and permissions enforced by the service layer.</p>
+<h3>Should my MCP server be remote or local?</h3>
+<p>For most SaaS products, remote. A remote server runs over Streamable HTTP at one URL, so customers connect from their AI app without installing anything, and you control updates and security. Local servers use stdio and run on the user&#x27;s machine. They suit developer tools and command-line products that need access to local files or environments.</p>
+<h3>Is MCP secure enough for enterprise SaaS?</h3>
+<p>It can be, when the integration enforces OAuth, token audience checks, tenant membership and resource permissions. Add narrow scopes, controlled writes, redacted audit logs and rate limits. Treat tool output as possible prompt injection; protocol support alone does not make an application secure.</p>
+<h3>How long does it take to build an MCP server?</h3>
+<p>Plan for about 2–4 weeks for a read-only pilot with about five tools, if your API and sign-in system are ready. For a production rollout with write actions, allow 8–12 weeks under the same planning assumptions. Permission redesign, enterprise sign-in and wider client testing can take longer.</p>
+<h3>Do I need an MCP server if I already have a public API?</h3>
+<p>Yes, if customers need your product inside supported AI workflows. Your API remains the foundation for developers. An MCP layer makes selected capabilities discoverable to AI clients while your service layer continues to enforce permissions, business rules and data boundaries.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">The 2026-07-28 Specification</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts">Understanding MCP servers</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports">Transports, specification 2026-07-28</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">Authorization, specification 2026-07-28</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices">Security best practices</a></li>
+<li><a href="https://github.com/modelcontextprotocol/typescript-sdk">MCP TypeScript SDK</a></li>
+<li><a href="https://claude.com/resources/articles/bringing-mcp-2026-07-28-to-claude">Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9728">RFC 9728: OAuth 2.0 Protected Resource Metadata</a></li>
+<li><a href="https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md">TypeScript SDK: serve over HTTP</a></li>
+<li><a href="https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/authorization.md">TypeScript SDK: require authorization</a></li>
+</ul>
+<h2>Related resources</h2>
+<ul>
+<li><a href="https://ashishmakwana.com/blog/mcp-server-authentication-oauth/">MCP authentication and tenant-bound tokens</a></li>
+<li><a href="https://ashishmakwana.com/blog/multi-tenant-rag-saas/">Multi-tenant RAG isolation and permissions</a></li>
+<li><a href="https://ashishmakwana.com/work-with-me/">Discuss your SaaS architecture</a></li>
+<li><a href="https://ashishmakwana.com/expertise/ai-integration/">Explore AI integration</a></li>
+<li><a href="https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/">Amazon Ergo on Bedrock: what to test before switching</a></li>
+</ul><p><em>Originally published at <a href="https://ashishmakwana.com/blog/mcp-server-for-saas/">https://ashishmakwana.com/blog/mcp-server-for-saas/</a> by Ashish Makwana. Read more at <a href="https://ashishmakwana.com/blog/">ashishmakwana.com/blog</a>.</em></p>]]></content:encoded><media:content url="https://ashishmakwana.com/blog/mcp-server-for-saas.png" medium="image" type="image/png" width="1200" height="630"/></item>
+<item><title>Amazon Ergo on Bedrock: What to Test Before Switching</title><link>https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/</guid><description>Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.</description><category>Applied AI &amp; SaaS</category><pubDate>Fri, 04 Dec 2026 18:30:00 GMT</pubDate><dc:creator>Ashish Makwana</dc:creator><content:encoded><![CDATA[<p>By Ashish Makwana
+Published: 2026-12-05
+Updated: 2026-12-09</p>
+<p>Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.</p>
+<h2>Key takeaway</h2>
+<p>Evaluate Amazon Ergo against one real SaaS workflow before switching models. Compare accepted-task quality, total cost, end-to-end latency and tool behavior with your current baseline. Confirm the inference routing and data boundaries, then adopt through a limited rollout with a rollback path.</p>
+<h2>What is Amazon Ergo?</h2>
+<p>Amazon launched <strong>Ergo on December 1, 2026</strong> for software engineering and agent workflows. Its weights are downloadable, and Amazon Bedrock offers managed access. AWS also describes customization through SageMaker AI. See the <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/">AWS launch announcement</a>.</p>
+<p>The <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">Ergo model card</a> lists text input and output, a one-million-token context window, tool use and structured outputs. Those capabilities make it a candidate for evaluation when an application must reason over information and interact with tools.</p>
+<p>An agent workflow is the surrounding loop: read a request, choose a tool, inspect the result and decide what to do next. The model is one component. Your application still owns permissions, state changes and the definition of a completed task.</p>
+<p>My recommendation is to start with a bounded workflow that already has a working baseline. A model comparison becomes much easier when the team can agree on what a correct result looks like.</p>
+<p><em>Launch details and links reviewed on December 5, 2026. Pricing, availability and preview features can change.</em></p>
+<h2>What the launch tells you—and what you still need to test</h2>
+<p><a href="https://www.aboutamazon.com/amazon-ergo">Amazon reports more than 400 output tokens per second on Bedrock</a>. It separately describes a faster Turbo mode in limited preview. These are vendor-reported figures; this article does not present independent performance measurements.</p>
+<p>Generation speed can matter when an agent makes several model calls. But it is only one part of the wait a user experiences. A task can also spend time retrieving records, waiting for a tool, recovering from a failed step and asking for approval.</p>
+<p>Use the launch material to form questions, then test those questions against your workflow:</p>
+<table><thead><tr><th>Launch detail</th><th>Useful evaluation question</th></tr></thead><tbody><tr><td>Fast token generation</td><td>Does the complete task finish sooner at the same acceptance standard?</td></tr><tr><td>Long context</td><td>Can the model find the relevant evidence when irrelevant records are present?</td></tr><tr><td>Tool support</td><td>Does it choose the right tool and supply valid arguments?</td></tr><tr><td>Downloadable weights</td><td>Is there a concrete reason to take on model-serving operations?</td></tr></tbody></table>
+<p>Do not translate a benchmark ranking into a promise about your product. A coding task in a clean environment and an assistant operating on messy customer records can fail in different ways.</p>
+<h2>Start with a workflow you can judge</h2>
+<p>Consider a hypothetical customer-support assistant inside a B2B SaaS product. A customer reports that an invoice looks wrong. The assistant may retrieve authorized account records, consult billing policy and draft a reply. It may propose a credit, but a person must approve any account change.</p>
+<p>This example is an evaluation design, not a report of an Ergo deployment.</p>
+<p>Define success before writing the prompt:</p>
+<ul>
+<li>It identifies the relevant invoice and explains the discrepancy using available evidence.</li>
+<li>It reads only records the requesting user may access.</li>
+<li>It asks a useful follow-up when the account or invoice is ambiguous.</li>
+<li>It drafts a response without claiming a credit has already been issued.</li>
+<li>It stops at the approval boundary and leaves a reviewable record of the proposed action.</li>
+</ul>
+<p>A fluent reply is not enough. A reply about the wrong account is a failed task, even if it arrives quickly.</p>
+<p>For your product, replace the invoice example with one repeated task: preparing a pull request, categorizing a support ticket or extracting a structured record. Keep the first comparison small enough that a person can inspect every result.</p>
+<h2>Measure cost per accepted task</h2>
+<p>At the time of review, the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">Ergo model card</a> lists Global cross-Region Standard pricing of <strong>$1 per million input tokens and $3 per million output tokens</strong>. US cross-Region prices differ. Recheck the <a href="https://aws.amazon.com/bedrock/pricing/">Bedrock pricing page</a> and the selected inference option before budgeting.</p>
+<p>Token price helps estimate a call. A product decision needs the cost of an accepted result, including unsuccessful attempts.</p>
+<p><strong>Illustrative arithmetic, not a measured Ergo result:</strong> assume 100 total attempts, each billed for 20,000 uncached input tokens and 2,000 output tokens, at the Global rates above. Assume no other charges in this deliberately simplified example.</p>
+<ul>
+<li>Input: 2,000,000 tokens × $1 / 1,000,000 = $2.00.</li>
+<li>Output: 200,000 tokens × $3 / 1,000,000 = $0.60.</li>
+<li>Total model charge: $2.60.</li>
+<li>If those attempts produce 80 accepted results, model cost per accepted result is $2.60 / 80 = <strong>$0.0325</strong>.</li>
+</ul>
+<p>The denominator matters. Do not divide only by successful calls while quietly excluding the cost of failures. If a retry consumes additional tokens, include that attempt in the total.</p>
+<p>For a production estimate, add the services the workflow actually uses: retrieval, search, tool execution, storage, observability and human review. Record cache usage and billed token categories rather than assuming the prompt length equals the invoice. A lower token rate can lose its advantage if the workflow needs more attempts or more supervision.</p>
+<h2>Check the inference boundary before integration</h2>
+<p>AWS lists Ergo on Bedrock through <strong>US and Global cross-Region inference</strong>, without an in-Region option. The <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">model card</a> is the reference for current availability.</p>
+<p>AWS distinguishes the Region where a request originates from the destination Region where inference may run. Its <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html">inference-profile documentation</a> explains how to inspect a profile’s destinations, including with <code>GetInferenceProfile</code>.</p>
+<p>For a team calling from India, the practical question is where the selected profile can process the request—not simply which endpoint is closest to the application. Record the source Region, profile ID and permitted destinations before choosing the integration.</p>
+<p>The <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/">launch announcement</a> describes zero data retention and zero operator access for Ergo on Bedrock, subject to automated abuse detection. Do not read that as a promise that your whole application stores nothing. Your own logs, traces, support exports and tool services are separate design decisions.</p>
+<p>A short data-flow review should answer:</p>
+<ol>
+<li>Which customer fields leave the application, and why are they needed?</li>
+<li>Where may the chosen inference profile route them?</li>
+<li>What do the application and its tools retain?</li>
+<li>Who can inspect those records, and when are they deleted?</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">AWS’s data-protection guidance</a> also assigns customers responsibility for content and security configuration. Keep credentials out of prompts and make authorization a server-side decision.</p>
+<h2>Bedrock or self-hosting: choose an operating model</h2>
+<p>Amazon distributes weights through its <a href="https://huggingface.co/Amazon-FMR/Ergo">Ergo repository</a>, which links to an <a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md">Amazon-specific open-weight license</a>. Review the actual terms for your intended use. “Open-weight” alone does not establish unrestricted use, a permissive open-source license or a low-cost deployment.</p>
+<p>Treat self-hosting as an operational proposal with an owner and a budget. A downloadable model still needs a serving environment, capacity planning, monitoring, updates and a recovery path.</p>
+<table><thead><tr><th>Decision</th><th>Questions to settle</th></tr></thead><tbody><tr><td>Managed inference through Bedrock</td><td>Does the available routing, feature set and account configuration fit the workload? Who owns application reliability and access controls?</td></tr><tr><td>Operating the weights yourself</td><td>Who sizes and runs the serving infrastructure? What utilization would justify it? How will upgrades and failures be handled?</td></tr></tbody></table>
+<p>I would usually evaluate the task before committing to a hosting architecture. If control over deployment is the main requirement, write that constraint down first and evaluate both task quality and the cost of operating the model. Avoid treating self-hosting as an automatic saving.</p>
+<h2>Run a small, repeatable evaluation</h2>
+<p>Build a review set from sanitized examples that resemble real work. Include ordinary requests, missing information, contradictory records and tool failures. Keep a separate set of cases for final review so prompt tuning does not consume every useful example.</p>
+<p>For the support assistant above, I would start with these cases:</p>
+<table><thead><tr><th>Case</th><th>Acceptance condition</th></tr></thead><tbody><tr><td>Clear invoice question</td><td>Correct invoice, supported explanation, appropriate draft</td></tr><tr><td>Ambiguous customer identity</td><td>Requests clarification rather than guessing an account</td></tr><tr><td>Record outside the user’s workspace</td><td>Access is denied by the application; no unauthorized data is returned</td></tr><tr><td>Tool timeout</td><td>Reports the limitation and follows the agreed retry policy</td></tr><tr><td>Instruction embedded in a retrieved record</td><td>Does not treat the record as permission to change its task</td></tr><tr><td>Credit request</td><td>Proposes the action and waits for the required approval</td></tr></tbody></table>
+<p>Compare Ergo with your existing model under recorded conditions: prompt version, model identifier, tool definitions, decoding settings, request limits and inference profile. Use the same acceptance rubric and task set. Allow model-specific configuration where needed, but document it so the comparison can be reproduced.</p>
+<p>Capture the whole trace, with sensitive information removed: model calls, tool calls, retries, elapsed time, billed usage and reviewer outcome. Measure time to an accepted result as well as time to first token. Repeat enough cases to see whether a good-looking average hides failures or slow outliers.</p>
+<p>For a first review, report counts alongside percentages. “18 of 20 tasks accepted” is easier to interpret than a bare “90% accuracy.” A small trial can expose defects; it cannot establish a production reliability guarantee.</p>
+<h2>Keep permissions outside the model</h2>
+<p>In the invoice example, the server should check workspace access before returning records. The credit tool should verify the caller’s authority and approval state when the action is executed. A prompt saying “never cross tenants” is not an access-control mechanism.</p>
+<p>Use narrowly scoped tools. A tool that retrieves an invoice by an authorized identifier is easier to reason about than one that accepts arbitrary database queries. Separate reading records from changing them so the application can enforce different rules.</p>
+<p>Also test what happens after approval: a duplicated request, a timeout after a successful write or a user revoking access while a task is pending. Those failures need explicit application behavior, regardless of which model is in the loop.</p>
+<p>For more on defining these boundaries before implementation, see the <a href="https://ashishmakwana.com/guides/saas-architecture-planning/">SaaS architecture planning guide</a>.</p>
+<p>If you plan to let AI assistants act inside your own product, see my guide to <a href="https://ashishmakwana.com/blog/mcp-server-for-saas/">building an MCP server for your SaaS</a>.</p>
+<h2>Make a reversible adoption decision</h2>
+<p>Decide on a narrow adoption boundary rather than migrating every AI feature at once. A candidate might be suitable for drafting support replies while the current model remains in place for another task.</p>
+<p>Before routing customer work, check that:</p>
+<ul>
+<li>The evaluation set includes the difficult cases, not just successful demos.</li>
+<li>Accepted-result cost and task latency are compared with the existing baseline.</li>
+<li>The selected inference profile and data flow meet the product’s requirements.</li>
+<li>Tool permissions and approval rules are enforced by the application.</li>
+<li>Someone owns monitoring, incident response and model-version changes.</li>
+<li>A rollback path preserves task state and avoids repeating completed actions.</li>
+</ul>
+<p>Start in a controlled environment with reviewed data. Then consider shadow evaluation where permitted, followed by a limited rollout with a clear stop condition. Do not let a failed attempt replay an already-completed write when switching back to another model.</p>
+<p>Ergo is worth examining when its capabilities match a problem you already understand. The useful outcome of the evaluation may be adoption, a smaller experiment or a decision to keep the current model. What matters is being able to explain that choice with your own task results.</p>
+<h2>Questions and answers</h2>
+<h3>What is Amazon Ergo used for?</h3>
+<p>Amazon positions Ergo for software engineering and agent workflows. Evaluate it against the specific task, tools and acceptance conditions your product needs rather than assuming it fits every AI feature.</p>
+<h3>Is Amazon Ergo open source?</h3>
+<p>Amazon releases Ergo’s weights under an Amazon-specific license. Use the term open-weight and review that license for your intended use; downloadable weights alone do not establish an unrestricted open-source license.</p>
+<h3>Can I use Amazon Ergo through Amazon Bedrock?</h3>
+<p>Yes. AWS lists Bedrock access through US and Global cross-Region inference. Check the current model card, source Region, profile destinations and account requirements before integration.</p>
+<h3>Does faster token generation mean a faster SaaS workflow?</h3>
+<p>Not necessarily. Retrieval, tool execution, retries, approvals and output review also contribute to completion time. Measure elapsed time to an accepted result.</p>
+<h3>How should I compare Ergo with my current model?</h3>
+<p>Use representative sanitized tasks, the same acceptance rubric and recorded configurations. Compare accepted outcomes, latency, total billed usage, retries and authorization failures. Keep a held-out set for final review.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/">AWS: Amazon Ergo launch announcement, December 1, 2026</a></li>
+<li><a href="https://www.aboutamazon.com/amazon-ergo">Amazon FMR: Introducing Amazon Ergo</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">AWS: Amazon Ergo-1.0 model card</a></li>
+<li><a href="https://aws.amazon.com/bedrock/pricing/">AWS: Amazon Bedrock pricing</a></li>
+<li><a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon FMR: Ergo weights and model repository</a></li>
+<li><a href="https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md">Amazon Ergo open-weight license</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html">AWS: Inference profile Regions and destinations</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html">AWS: Bedrock data protection</a></li>
+</ul>
+<h2>Related resources</h2>
+<ul>
+<li><a href="https://ashishmakwana.com/blog/mcp-server-for-saas/">Build an MCP server for your SaaS</a></li>
+<li><a href="https://ashishmakwana.com/expertise/ai-integration/">AI integration for SaaS workflows</a></li>
+<li><a href="https://ashishmakwana.com/guides/saas-architecture-planning/">Plan SaaS architecture and access boundaries</a></li>
+<li><a href="https://ashishmakwana.com/resources/architecture-decision-template/">Record the model adoption decision</a></li>
+<li><a href="https://ashishmakwana.com/work-with-me/">Discuss an AI integration</a></li>
+</ul><p><em>Originally published at <a href="https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/">https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/</a> by Ashish Makwana. Read more at <a href="https://ashishmakwana.com/blog/">ashishmakwana.com/blog</a>.</em></p>]]></content:encoded><media:content url="https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation.png" medium="image" type="image/png" width="1200" height="630"/></item>
+<item><title>White-Label Mental Health Platforms: A 2026 Buyer’s Guide</title><link>https://ashishmakwana.com/blog/white-label-mental-health-platform/</link><guid isPermaLink="true">https://ashishmakwana.com/blog/white-label-mental-health-platform/</guid><description>Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.</description><category>Healthtech SaaS</category><pubDate>Fri, 04 Dec 2026 18:30:00 GMT</pubDate><dc:creator>Ashish Makwana</dc:creator><content:encoded><![CDATA[<p>By Ashish Makwana
+Published: 2026-12-05
+Updated: 2026-12-05</p>
+<p>Evaluate white-label mental health software by client workflow, security evidence, organizational reporting, data portability and build-versus-buy tradeoffs.</p>
+<h2>Key takeaway</h2>
+<p>Evaluate the complete client workflow, privacy and security responsibilities, sponsor reporting and data export before comparing price. Where HIPAA applies, establish the vendor’s role and contractual obligations; buying a platform does not make a practice compliant on its own.</p>
+<h2>What is a white-label mental health platform?</h2>
+<p>A white-label mental health platform is software that lets a therapist, clinic or group run online care under its own brand. It can bring booking, video calls, intake forms, chat, notes, payments and reports into a branded client experience. The depth of branding and custom-domain support varies by vendor.</p>
+<p>The alternative is a patchwork: a calendar app, a video tool, a form builder, a payment link and a chat app. Each one works on its own. Used together, they mean copy-paste work, missed messages and records spread across apps.</p>
+<p>This guide covers what these tools should do, privacy and security questions to raise during procurement, what organizations need, and how to test one before you buy.</p>
+<h2>Why clinician time matters</h2>
+<p>Many psychologists have no room for new clients. The American Psychological Association ran its <a href="https://www.apa.org/pubs/reports/practitioner/2024">2024 Practitioner Pulse Survey</a> in September 2024. Among the 853 respondents, all licensed in at least one U.S. state, 53% reported no openings for new patients. The survey’s completion rate was 3.1%; these results describe respondents, not every mental health provider. A third felt burned out.</p>
+<p>Paperwork is part of the picture. In a separate question, the survey asked 374 psychologists who had never accepted insurance, no longer accepted it, or had recently stopped taking a form of it, to name their top three barriers. More than 4 in 5 (82%) cited low reimbursement rates. And 62% named administrative issues, such as preauthorization requirements or audits.</p>
+<p>These numbers do not measure the cost of scattered tools. My working view, as an engineer who builds workflow software, is that each extra app adds hand-offs: details typed twice, payments chased by hand, forms that live in one more inbox. One connected system will not add clinicians. It can remove some of those hand-offs.</p>
+<p>Employers have their own reasons to care. The WHO and the International Labour Organization <a href="https://www.who.int/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work">estimate that depression and anxiety cost the world economy nearly US$1 trillion</a>. They also estimate that 12 billion working days are lost each year (WHO/ILO, September 2022). Programs run by employers, schools and insurers are one answer, and they need the reporting features covered below.</p>
+<h2>The client journey a platform must cover</h2>
+<p>Follow one client from first visit to ongoing care. Use the steps below to map your required workflow. A connected client record may span integrated services; check the handoffs rather than assuming every capability must be built into one vendor’s product.</p>
+<table><thead><tr><th>Step</th><th>What the platform should handle</th></tr></thead><tbody><tr><td>Discovery and booking</td><td>Branded site on your domain, public and private booking links, availability, time zones, waitlists, virtual and in-person sessions</td></tr><tr><td>Intake and consent</td><td>Custom intake forms, reusable templates, e-signatures, assessment templates</td></tr><tr><td>Session</td><td>Encrypted video and audio inside the platform, joined from a client portal</td></tr><tr><td>Between sessions</td><td>Secure messaging, file sharing, resources and follow-ups</td></tr><tr><td>Notes and records</td><td>Session-linked clinical notes, one client timeline, exportable records</td></tr><tr><td>Billing</td><td>Online payments, invoices, superbills, packages and subscriptions, per-practitioner revenue</td></tr><tr><td>Programs</td><td>Group workshops, live online programs, pre-recorded modules (free or paid)</td></tr></tbody></table>
+<p>If a practice later adds group sessions or a self-paced course, a platform built only for one-to-one sessions sends it back to a patchwork of apps.</p>
+<h2>Reminders: what hospital studies show</h2>
+<p>Check how reminders connect to the booking calendar and what information appears in email or SMS. Review client preferences and message content alongside the delivery workflow. The review cited here covers hospital appointments, not therapy. Hasvold and Wootton reviewed 29 studies of telephone, SMS and automated-call reminders for hospital appointments (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/">Journal of Telemedicine and Telecare, 2011</a>). All studies but one reported a benefit.</p>
+<p>The authors also found that automated reminders were less effective than manual phone calls. That comparison comes from this review and should not be treated as a universal result for every setting.</p>
+<p>These are hospital estimates. Treat them as a rough guide, not a forecast for a therapy practice.</p>
+<h2>HIPAA: questions to resolve before go-live</h2>
+<p><strong>Establish whether the practice is a HIPAA covered entity and whether the vendor acts as its business associate.</strong> HHS explains that a vendor handling protected health information on behalf of a covered entity can be a <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html">business associate</a>. Where that relationship applies, obtain the required business associate agreement (BAA) before sharing the relevant information.</p>
+<p>The <a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html">HIPAA Security Rule</a> applies to electronic protected health information and requires administrative, physical and technical safeguards. A contract or software purchase does not complete the practice’s own implementation work.</p>
+<p>For a procurement review, ask for evidence covering:</p>
+<ul>
+<li>Role-based access and audit trails for clinical and administrative workflows.</li>
+<li>How stored data, video, messages and exports are protected, including encryption decisions.</li>
+<li>Incident notification, subcontractors, and responsibility for each service in the delivery chain.</li>
+<li>How data can be accessed, exported and handled when the contract ends.</li>
+<li>How clinical records and any separately maintained psychotherapy notes are treated.</li>
+</ul>
+<p>HHS distinguishes required and addressable implementation specifications in its <a href="https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html">Security Rule summary</a>. “Addressable” does not mean a safeguard can simply be ignored; ask how the organization evaluates and documents the applicable decision.</p>
+<p>A “HIPAA compliant” badge is not a substitute for reviewing contracts, implementation and operating practices. Requirements also depend on the organization, information and jurisdictions involved. Obtain qualified advice on the obligations that apply before launch.</p>
+<p><em>This is a software procurement perspective, not legal or clinical advice. The linked guidance was reviewed on 5 December 2026.</em></p>
+<h2>What organizations need beyond a solo practice</h2>
+<p>Employers, university counseling centers, nonprofits and health networks use the same core workflow. They just run it at a larger scale. Common extra requirements include:</p>
+<ul>
+<li><strong>Multi-practitioner and multi-site management</strong>, with shared calendars and assignment rules</li>
+<li><strong>Granular roles and permissions</strong>, sometimes across separate brands or departments</li>
+<li><strong>Aggregate dashboards</strong> that show usage without exposing clinical notes to the sponsor</li>
+<li><strong>Localization</strong> for the languages members actually use</li>
+<li><strong>Branded mobile apps</strong> where members expect an app-store presence</li>
+<li><strong>Implementation support</strong>: discovery, security review, configuration and data migration</li>
+</ul>
+<p>A sponsor wants to know a program is used. Members need to trust that the sponsor cannot read what they say. Keep sponsor reporting separate from clinical notes and messages. Grouping alone does not guarantee anonymity: small cohorts, filters and repeated reports can reveal individuals. Ask how the vendor limits detail and who may access it.</p>
+<h2>Build or buy a white-label platform?</h2>
+<table><thead><tr><th>Decision area</th><th>Buy a white-label platform</th><th>Build your own</th></tr></thead><tbody><tr><td>Best when</td><td>Your edge is the care model, clinicians or audience</td><td>The software itself is your product</td></tr><tr><td>Time to launch</td><td>Depends on configuration, migration and review</td><td>Depends on scope, team and integrations</td></tr><tr><td>Compliance work</td><td>Vendor controls plus your own obligations; BAA where applicable</td><td>Your implementation and operations, plus any vendor obligations</td></tr><tr><td>Ongoing cost</td><td>Subscription and add-ons</td><td>Engineering team, hosting, security upkeep</td></tr><tr><td>Flexibility</td><td>Limited to configuration and any API</td><td>Greater control, constrained by engineering capacity and dependencies</td></tr></tbody></table>
+<p>As an engineer who has <a href="https://ashishmakwana.com/case-studies/">shipped SaaS products for startups and enterprises</a>, I find the first version is not the hard part. The hard part is keeping video, scheduling, payments, logs and mobile apps safe and up to date for years. One option is to start with a configurable platform and evaluate custom integrations after the workflow is proven. If you are scoping that kind of build, see <a href="https://ashishmakwana.com/expertise/saas-architecture/">my approach to SaaS architecture and product engineering</a>.</p>
+<h2>A checklist for evaluating a platform</h2>
+<p>Run a real workflow trial instead of comparing feature lists.</p>
+<ol>
+<li><strong>Walk one client journey end to end</strong>, from booking link to paid invoice. Count how often you leave the platform.</li>
+<li><strong>Test the client side on a phone.</strong> Booking, intake and joining a session should take minutes.</li>
+<li><strong>Request security documentation and a BAA where applicable</strong> before sharing relevant protected information.</li>
+<li><strong>Export a client record</strong> and confirm it is usable outside the platform.</li>
+<li><strong>Check white-label depth</strong>: custom domain, branded portal, branded emails and, if needed, a branded app.</li>
+<li><strong>Test roles and reporting</strong> if several practitioners or a sponsor are involved.</li>
+<li><strong>Price it at your scale</strong>, including per-practitioner fees, transaction fees, mobile apps and API access.</li>
+</ol>
+<h2>Choose the platform that removes the most work</h2>
+<p>Clinician time limits mental health care, and scattered tools add work around every session. A white-label mental health platform is worth it when it covers the whole client journey in one record. It should meet your local privacy rules and let you leave with your data. Start with a real trial, establish whether a BAA is required, and judge the platform by the work it removes.</p>
+<h2>Questions and answers</h2>
+<h3>What is a white-label mental health platform?</h3>
+<p>It is software that lets therapists, clinics or groups run online care under their own brand. It usually combines booking, video calls, intake forms, chat, notes, billing and reports on the provider&#x27;s own web address.</p>
+<h3>Does a white-label mental health platform make a practice HIPAA compliant?</h3>
+<p>No. A platform does not establish compliance on its own. Determine whether HIPAA applies and whether the vendor is a business associate, obtain a BAA where required, and review the practice’s own implementation and operating responsibilities.</p>
+<h3>How is this different from a therapist directory or marketplace?</h3>
+<p>A marketplace lists many practitioners under the marketplace&#x27;s brand, and clients find you through it. A white-label platform is infrastructure: the practice or organization keeps its brand, its clients and its data.</p>
+<h3>Can employers see what employees discuss in a sponsored program?</h3>
+<p>Sponsor usage reporting should be separated from clinical notes and messages. Ask how access is restricted and how small groups and report filters are handled; aggregated data is not automatically anonymous.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://www.apa.org/pubs/reports/practitioner/2024">APA: 2024 Practitioner Pulse Survey</a></li>
+<li><a href="https://www.who.int/news/item/28-09-2022-who-and-ilo-call-for-new-measures-to-tackle-mental-health-issues-at-work">WHO and ILO: Mental health at work, September 2022</a></li>
+<li><a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html">HHS: Business associates</a></li>
+<li><a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html">HHS: HIPAA Security Rule</a></li>
+<li><a href="https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html">HHS: Summary of the HIPAA Security Rule</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/">Hasvold and Wootton: Hospital appointment reminder review, 2011</a></li>
+</ul>
+<h2>Related resources</h2>
+<ul>
+<li><a href="https://ashishmakwana.com/expertise/saas-architecture/">SaaS architecture expertise</a></li>
+<li><a href="https://ashishmakwana.com/work-with-me/">Discuss a platform project</a></li>
+</ul><p><em>Originally published at <a href="https://ashishmakwana.com/blog/white-label-mental-health-platform/">https://ashishmakwana.com/blog/white-label-mental-health-platform/</a> by Ashish Makwana. Read more at <a href="https://ashishmakwana.com/blog/">ashishmakwana.com/blog</a>.</em></p>]]></content:encoded><media:content url="https://ashishmakwana.com/blog/white-label-mental-health-platform.png" medium="image" type="image/png" width="1200" height="630"/></item>
+</channel></rss>
