@@ -252,3 +252,13 @@
 .article-body blockquote{margin:24px 0;padding:20px 24px;border-left:3px solid var(--accent);background:var(--surface)}
 .article-body blockquote p:first-child{margin-top:0}
 .article-body blockquote p:last-child{margin-bottom:0}
+
+/* Syndication controls follow the editorial token palette. */
+.post-follow,.post-distribution,.post-series{border-top:1px solid var(--line);padding-block:28px;margin-top:32px}
+.distribution-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.distribution-links a,.distribution-links button{min-height:44px;display:inline-flex;align-items:center;gap:8px;font:inherit}
+.distribution-links button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:8px 14px;cursor:pointer;border-radius:4px}
+.post-follow h2,.post-distribution h2,.post-series h2{font-size:24px}
+.post-series nav{display:grid;gap:16px}
+.post-follow form{display:grid;gap:12px;max-width:420px;margin-top:20px}
+.post-follow input,.post-follow button{font:inherit;min-height:46px;padding:8px 12px}
