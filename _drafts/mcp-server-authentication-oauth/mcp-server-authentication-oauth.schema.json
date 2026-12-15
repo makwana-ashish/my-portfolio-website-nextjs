@@ -80,7 +80,7 @@
       "abstract": "Your MCP server is an OAuth **resource server**: it checks tokens, it does not issue them. For a SaaS, the hard part is not the OAuth flow. It is deciding **which tenant a token belongs to, which tools it can call, and how a customer admin revokes it**. Settle those three decisions first, then pick an authorization server.",
       "datePublished": "2026-12-13T00:00:00+05:30",
       "dateModified": "2026-12-13T00:00:00+05:30",
-      "timeRequired": "PT15M",
+      "timeRequired": "PT13M",
       "wordCount": 2999,
       "inLanguage": "en",
       "articleSection": "AI integration",

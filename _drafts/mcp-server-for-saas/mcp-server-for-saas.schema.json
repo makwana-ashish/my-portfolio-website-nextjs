@@ -80,7 +80,7 @@
       "abstract": "Build an MCP server for your SaaS if customers want to use your product from AI assistants, and your data or actions matter inside their daily work. Run it as a remote server over Streamable HTTP, protect it with OAuth, and expose a small set of task-shaped tools, not your whole API. Start read-only, then add writes.",
       "datePublished": "2026-12-09T00:00:00+05:30",
       "dateModified": "2026-12-13T00:00:00+05:30",
-      "timeRequired": "PT12M",
+      "timeRequired": "PT10M",
       "wordCount": 2382,
       "inLanguage": "en",
       "articleSection": "Applied AI & SaaS",

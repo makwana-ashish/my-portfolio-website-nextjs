@@ -80,7 +80,7 @@
       "abstract": "Multi-tenant RAG can leak data through a **tenant ID taken from the wrong place**, a **cache shared across customers**, or a **filter that silently drops results**. Choose your isolation model by blast radius and deletion cost, derive tenant membership from verified authorization context, and test for cross-tenant leaks on every build.",
       "datePublished": "2026-12-13T00:00:00+05:30",
       "dateModified": "2026-12-13T00:00:00+05:30",
-      "timeRequired": "PT15M",
+      "timeRequired": "PT13M",
       "wordCount": 2886,
       "inLanguage": "en",
       "articleSection": "AI integration",

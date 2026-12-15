@@ -29,7 +29,9 @@
         }
       ],
       "tags": [
-        "AI integration"
+        "mcp",
+        "security",
+        "saas"
       ]
     },
     {
@@ -48,7 +50,9 @@
         }
       ],
       "tags": [
-        "AI integration"
+        "ai",
+        "security",
+        "saas"
       ]
     },
     {
@@ -67,7 +71,9 @@
         }
       ],
       "tags": [
-        "Applied AI & SaaS"
+        "mcp",
+        "ai",
+        "saas"
       ]
     },
     {
@@ -86,7 +92,9 @@
         }
       ],
       "tags": [
-        "Applied AI & SaaS"
+        "ai",
+        "aws",
+        "saas"
       ]
     },
     {
@@ -105,7 +113,8 @@
         }
       ],
       "tags": [
-        "Healthtech SaaS"
+        "healthtech",
+        "saas"
       ]
     }
   ]

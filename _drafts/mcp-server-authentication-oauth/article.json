@@ -162,5 +162,14 @@
       "href": "/expertise/saas-architecture/",
       "title": "Saas architecture"
     }
-  ]
+  ],
+  "tags": [
+    "mcp",
+    "security",
+    "saas"
+  ],
+  "series": {
+    "name": "MCP & AI for SaaS",
+    "order": 2
+  }
 }

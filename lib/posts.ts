@@ -4,6 +4,7 @@ import mcpPost from '../content/mcp-server-for-saas.json' with { type: 'json' };
 import ergoPost from '../content/amazon-ergo-bedrock-saas-evaluation.json' with { type: 'json' };
 import mentalHealthPost from '../content/white-label-mental-health-platform.json' with { type: 'json' };
 export type Post = {
+  tags?: string[]; series?: { name: string; order: number };
   slug: string; title: string; seoTitle?: string; faqSchema?: boolean; description: string; category: string;
   published: string; updated: string; updatedAt?: string; draft: boolean; takeaway: string;
   sections: { id: string; title: string; tocLabel?: string; paragraphs: string[]; markdown?: string; bullets?: string[]; code?: string }[];
@@ -29,7 +30,7 @@ export function articleWordCount(post: Post) {
   return text.trim().split(/\s+/).length;
 }
 export function readingMinutes(post: Post) {
-  return Math.max(1, Math.ceil(articleWordCount(post) / 200));
+  return Math.max(1, Math.round(articleWordCount(post) / 230));
 }
 export function displayDate(date: string) { return new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`)); }
 export function postText(post: Post) {
@@ -38,3 +39,9 @@ export function postText(post: Post) {
 
 // Meaningful blog-index navigation update; never derived from build time.
 export const blogIndex = { updatedAt: '2026-12-13' };
+
+export function relatedPosts(post: Post) {
+ const tags=new Set(post.tags??[post.category]);
+ const score=(p:Post)=>(p.tags??[p.category]).filter(tag=>tags.has(tag)).length;
+ return posts.filter(p=>p.slug!==post.slug).sort((a,b)=>score(b)-score(a)||b.published.localeCompare(a.published)).slice(0,3);
+}

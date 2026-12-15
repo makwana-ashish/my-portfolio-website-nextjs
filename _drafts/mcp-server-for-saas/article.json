@@ -171,5 +171,14 @@
     }
   ],
   "updatedAt": "2026-12-13",
-  "faqSchema": true
+  "faqSchema": true,
+  "tags": [
+    "mcp",
+    "ai",
+    "saas"
+  ],
+  "series": {
+    "name": "MCP & AI for SaaS",
+    "order": 1
+  }
 }

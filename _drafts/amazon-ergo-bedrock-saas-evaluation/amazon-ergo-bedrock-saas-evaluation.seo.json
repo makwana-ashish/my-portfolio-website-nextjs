@@ -1,0 +1,84 @@
+{
+  "slug": "amazon-ergo-bedrock-saas-evaluation",
+  "canonical": "https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/",
+  "lang": "en",
+  "title": "Amazon Ergo on Bedrock: What to Test Before Switching",
+  "h1": "Amazon Ergo on Bedrock: What to Test Before Switching",
+  "metaDescription": "Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.",
+  "robots": "index, follow",
+  "category": "Applied AI & SaaS",
+  "author": "Ashish Makwana",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-09",
+  "readingTime": "9 min read",
+  "wordCount": 2039,
+  "openGraph": {
+    "og:type": "article",
+    "og:site_name": "Ashish Makwana",
+    "og:url": "https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation/",
+    "og:title": "Amazon Ergo on Bedrock: What to Test Before Switching",
+    "og:description": "Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.",
+    "og:image": "https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation.png",
+    "og:image:width": "1200",
+    "og:image:height": "630",
+    "og:image:alt": "Amazon Ergo on Bedrock: What to Test Before Switching",
+    "article:published_time": "2026-12-05T00:00:00+05:30",
+    "article:modified_time": "2026-12-09T00:00:00+05:30"
+  },
+  "twitter": {
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Amazon Ergo on Bedrock: What to Test Before Switching",
+    "twitter:description": "Evaluate Amazon Ergo on Bedrock for SaaS workflows: pricing, regional routing, tool reliability and a practical checklist before switching AI models.",
+    "twitter:image": "https://ashishmakwana.com/blog/amazon-ergo-bedrock-saas-evaluation.png"
+  },
+  "toc": [
+    {
+      "id": "takeaway",
+      "label": "The short answer"
+    },
+    {
+      "id": "what-is-amazon-ergo",
+      "label": "Ergo at a glance"
+    },
+    {
+      "id": "what-the-launch-does-and-does-not-tell-you",
+      "label": "Launch versus workload"
+    },
+    {
+      "id": "start-with-a-real-saas-workflow",
+      "label": "A concrete workflow"
+    },
+    {
+      "id": "measure-cost-per-accepted-task",
+      "label": "Cost that matters"
+    },
+    {
+      "id": "check-the-inference-boundary",
+      "label": "Regions and data"
+    },
+    {
+      "id": "bedrock-or-self-hosting",
+      "label": "Deployment choice"
+    },
+    {
+      "id": "run-a-small-repeatable-evaluation",
+      "label": "Evaluation plan"
+    },
+    {
+      "id": "keep-permissions-outside-the-model",
+      "label": "Action boundaries"
+    },
+    {
+      "id": "make-a-reversible-adoption-decision",
+      "label": "Adoption checklist"
+    },
+    {
+      "id": "questions",
+      "label": "Questions & answers"
+    },
+    {
+      "id": "references",
+      "label": "References"
+    }
+  ]
+}
