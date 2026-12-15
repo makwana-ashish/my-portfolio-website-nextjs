@@ -8,8 +8,8 @@
   "robots": "index, follow",
   "category": "AI integration",
   "author": "Ashish Makwana",
-  "datePublished": "2026-12-13",
-  "dateModified": "2026-12-13",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
   "readingTime": "13 min read",
   "wordCount": 2886,
   "openGraph": {
@@ -22,8 +22,8 @@
     "og:image:width": "1200",
     "og:image:height": "630",
     "og:image:alt": "Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost (2026 CTO Guide)",
-    "article:published_time": "2026-12-13T00:00:00+05:30",
-    "article:modified_time": "2026-12-13T00:00:00+05:30"
+    "article:published_time": "2026-12-15T00:00:00+05:30",
+    "article:modified_time": "2026-12-15T00:00:00+05:30"
   },
   "twitter": {
     "twitter:card": "summary_large_image",

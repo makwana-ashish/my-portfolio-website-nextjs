@@ -1,8 +1,8 @@
 # Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost (2026 CTO Guide)
 
 By Ashish Makwana
-Published: 2026-12-13
-Updated: 2026-12-13
+Published: 2026-12-15
+Updated: 2026-12-15
 
 A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.
 

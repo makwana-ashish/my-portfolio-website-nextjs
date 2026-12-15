@@ -2,7 +2,7 @@
 
 > Ashish Makwana is the Co-Founder and CTO of Whitestork Software, based in Ahmedabad, India, where he leads SaaS, cloud and applied-AI product engineering.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-15
 
 ### Key facts
 - Name: Ashish Makwana
@@ -123,8 +123,8 @@ Canonical URL: https://ashishmakwana.com/blog/mcp-server-authentication-oauth/
 # MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)
 
 By Ashish Makwana
-Published: 2026-12-13
-Updated: 2026-12-13
+Published: 2026-12-15
+Updated: 2026-12-15
 
 How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.
 
@@ -466,8 +466,8 @@ Canonical URL: https://ashishmakwana.com/blog/multi-tenant-rag-saas/
 # Multi-Tenant RAG for SaaS: Isolation, Permissions & Cost (2026 CTO Guide)
 
 By Ashish Makwana
-Published: 2026-12-13
-Updated: 2026-12-13
+Published: 2026-12-15
+Updated: 2026-12-15
 
 A practical guide to multi-tenant RAG: choosing an isolation model, permission-aware retrieval, filtered-search recall, tenant-safe caching, GDPR erasure and per-tenant cost.
 

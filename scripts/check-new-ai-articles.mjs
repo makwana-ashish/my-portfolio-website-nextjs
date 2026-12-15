@@ -10,7 +10,8 @@ for(const slug of ['multi-tenant-rag-saas','mcp-server-authentication-oauth']){
  const graph=JSON.parse(blocks[0][1])['@graph'];
  const article=graph.find(n=>n['@type']==='BlogPosting');
  assert.equal(article.wordCount,articleWordCount(post));assert.equal(article.timeRequired,`PT${readingMinutes(post)}M`);
- assert.equal(article.datePublished,'2026-12-13T00:00:00+05:30');
+ assert.equal(article.datePublished,`${post.published}T00:00:00+05:30`);
+ assert.equal(article.dateModified,`${post.updated}T00:00:00+05:30`);
  const faq=graph.find(n=>n['@type']==='FAQPage');assert.equal(faq.mainEntity.length,6);
  assert.deepEqual(faq.mainEntity.map(q=>({question:q.name,answer:q.acceptedAnswer.text})),post.faqs);
  for(const file of ['blog/index.html','feed.xml','sitemap.xml','llms.txt','llms-full.txt'])assert.ok((await readFile(new URL(file,out),'utf8')).includes(`/blog/${slug}/`));

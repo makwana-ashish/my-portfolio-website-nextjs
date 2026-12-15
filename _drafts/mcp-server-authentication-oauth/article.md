@@ -1,8 +1,8 @@
 # MCP Server Authentication: OAuth 2.1 for Multi-Tenant SaaS (2026 CTO Guide)
 
 By Ashish Makwana
-Published: 2026-12-13
-Updated: 2026-12-13
+Published: 2026-12-15
+Updated: 2026-12-15
 
 How to secure a remote MCP server for a multi-tenant SaaS: OAuth 2.1 roles, Client ID Metadata Documents, tenant-bound tokens, tool scopes and step-up consent.
 

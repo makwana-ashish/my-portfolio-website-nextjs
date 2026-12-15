@@ -38,7 +38,7 @@ export function postText(post: Post) {
 }
 
 // Meaningful blog-index navigation update; never derived from build time.
-export const blogIndex = { updatedAt: '2026-12-13' };
+export const blogIndex = { updatedAt: '2026-12-15' };
 
 export function relatedPosts(post: Post) {
  const tags=new Set(post.tags??[post.category]);
