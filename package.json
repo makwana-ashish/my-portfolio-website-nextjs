@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/generate-assets.mjs && next build",
+    "build": "node scripts/generate-assets.mjs && next build && node scripts/check-distribution.mjs",
     "preview": "npx serve out",
     "typecheck": "tsc --noEmit",
     "check:export": "node scripts/check-export.mjs",
@@ -12,7 +12,9 @@
     "indexnow:plan": "node scripts/indexnow.mjs --dry-run",
     "indexnow:submit": "node scripts/indexnow.mjs",
     "test:indexnow": "node --test tests/indexnow.test.mjs",
-    "check:theme": "node scripts/check-theme.mjs"
+    "check:theme": "node scripts/check-theme.mjs",
+    "new-post": "node scripts/new-post.mjs",
+    "check:distribution": "node scripts/check-distribution.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -25,6 +27,8 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "fast-xml-parser": "^5.12.1",
+    "parse5": "^8.1.1",
     "sharp": "^0.34.5",
     "typescript": "^5.9"
   },

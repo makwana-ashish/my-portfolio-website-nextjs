@@ -262,3 +262,8 @@
 .post-series nav{display:grid;gap:16px}
 .post-follow form{display:grid;gap:12px;max-width:420px;margin-top:20px}
 .post-follow input,.post-follow button{font:inherit;min-height:46px;padding:8px 12px}
+
+.distribution-links a,.distribution-links [role="status"]{overflow-wrap:anywhere;max-width:100%}
+
+.article-layout.article-layout--single{grid-template-columns:minmax(0,700px);justify-content:center}
+.site-footer>nav .rss-link span{font:inherit;letter-spacing:normal;color:inherit;margin:0}

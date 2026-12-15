@@ -14,6 +14,7 @@ const fallbacks=new Set();
 export async function generateFeeds(){
  const items=[];
  for(const p of posts){
+  if(p.hero&&!p.hero.alt.trim())throw Error(`Missing hero alt: ${p.slug}`);
   const image=absolute(`/blog/${p.slug}.png`);await access(new URL(`blog/${p.slug}.png`,root));
   const source=postText(p).replace(/^# .*\n/,'');
   if(/\[AUTHOR INPUT\]/.test(source))throw Error(`Author placeholder: ${p.slug}`);
@@ -27,7 +28,7 @@ export async function generateFeeds(){
    }
   }
   const html=renderToStaticMarkup(h(Markdown,{remarkPlugins:[remarkGfm],components:{
-   a:({href,children})=>h('a',{href:absolute(href)},children),
+   a:({href,children})=>h('a',{href:absolute(href.replace(/\.svg(?=[?#]|$)/i,'.png'))},children),
    img:({src,alt})=>{if(!alt?.trim())throw Error(`Missing alt: ${p.slug}`);return h('img',{src:absolute(String(src).replace(/\.svg(?=[?#]|$)/i,'.png')),alt});}
   }},source));
   const url=absolute(`/blog/${p.slug}/`);
